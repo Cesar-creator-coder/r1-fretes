@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="R1 Fretes">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<title>R1 Fretes</title>
+<style>
+:root{
+  --bg:#050505; --panel:#111214; --panel2:#17181b; --card:#1b1c1f; --line:#2a2b2f;
+  --red:#e10600; --red2:#ff2015; --red-dark:#b00500;
+  --text:#f5f5f4; --muted:#a8a29e; --muted2:#78716c;
+  --green:#22c55e; --green-bg:#14532d;
+  --silver:#d6d3d1;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:var(--text);font-family:"Barlow",system-ui,sans-serif}
+button,select,input,textarea{font-family:inherit}
+button,select,summary{cursor:pointer}
+button,select,input:not([type="checkbox"]){min-height:44px}
+a{color:inherit}
+svg.ic{width:22px;height:22px;flex:0 0 auto}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 340px at 50% -60px,rgba(225,6,0,.28),transparent 65%),var(--bg);border-left:1px solid #1c1c1e;border-right:1px solid #1c1c1e;position:relative;padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:520px){.app{border:none}}
+
+/* ---------- tela de início (capa) ---------- */
+#splash{position:fixed;inset:0;z-index:80;display:flex;justify-content:center;background:#000}
+#splash .inner{position:relative;width:100%;max-width:480px;overflow:hidden;display:flex;flex-direction:column}
+#splash .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+#splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 34%,rgba(0,0,0,.30) 58%,rgba(0,0,0,.94) 100%)}
+#splash .content{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:34px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+#splash .logo{width:230px;max-width:72vw;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.7))}
+#splash .s-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:1;margin-top:6px;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#splash .s-name em{font-style:italic;color:var(--red2)}
+#splash .s-tag{font-size:17px;font-weight:600;color:#fff;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#splash .grow{flex:1}
+#splash .script{font-family:"Dancing Script",cursive;font-size:34px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.85);line-height:1.1}
+#splash .equipe{color:var(--silver);letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:700;margin-top:8px}
+#splash .btn-enter{margin-top:20px;width:100%;border:none;border-radius:16px;padding:17px;background:linear-gradient(135deg,var(--red2),var(--red-dark));color:#fff;font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 34px rgba(225,6,0,.45)}
+body.entrou #splash{display:none}
+
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(5,5,5,.97) 78%,rgba(5,5,5,0))}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:#fff;display:flex;align-items:center;justify-content:center}
+.icon-btn svg{width:22px;height:22px}
+.topbar .title{flex:1;text-align:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em}
+.topbar .spacer{width:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.topbar .tlogo{height:40px;width:auto}
+.brand{text-align:center;padding:6px 16px 4px}
+.brand img{width:172px;max-width:62vw;height:auto;display:block;margin:0 auto}
+.brand .brand-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;margin-top:2px}
+.brand .brand-name em{font-style:italic;color:var(--red2)}
+.brand .tagline{color:var(--silver);font-size:14.5px;margin-top:5px;font-weight:500}
+.brand .equipe{color:var(--muted);font-size:12.5px;margin-top:2px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- views ---------- */
+.view{display:none;padding:6px 16px 10px;animation:in .22s ease}
+.view.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}}
+
+/* ---------- menu inicial ---------- */
+.cta-novo{width:100%;border:none;border-radius:16px;padding:18px;background:linear-gradient(135deg,var(--red2),var(--red-dark));color:#fff;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 10px 28px rgba(225,6,0,.35);margin:10px 0 16px}
+.cta-novo svg{width:44px;height:44px;flex:0 0 44px}
+.cta-novo .t1{font-family:"Archivo",sans-serif;font-weight:800;font-size:21px;line-height:1.05;display:block}
+.cta-novo .t2{font-size:14px;opacity:.92}
+.cta-novo .arrow{margin-left:auto;font-size:28px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:16px;padding:18px 12px 15px;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;font-size:15.5px;font-weight:600;line-height:1.2;min-height:118px;justify-content:center}
+.menu-card svg{width:34px;height:34px;color:#fff}
+.menu-card:active{border-color:var(--red)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.stat{padding:14px 8px 12px;text-align:center}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat svg{width:22px;height:22px}
+.stat .lbl{font-size:12px;color:var(--muted);line-height:1.15;margin-top:4px;font-weight:600}
+.stat .val{font-weight:700;font-size:15px;margin-top:3px}
+.stat .val.green{color:var(--green)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.chip{border:1px solid #3f1d1d;background:#180b0b;color:#fca5a5;border-radius:12px;padding:11px 6px 9px;font-size:12px;font-weight:600;text-align:center;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:5px}
+.chip svg{width:24px;height:24px;color:var(--red2)}
+.chip b{color:#fff;font-size:12.5px}
+.script-line{font-family:"Dancing Script",cursive;font-size:27px;text-align:center;margin-top:18px;color:#fff}
+.home-note{color:var(--muted2);font-size:12.5px;text-align:center;margin-top:6px}
+
+/* ---------- cartões e formulários ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+h2.ptitle{font-family:"Archivo",sans-serif;font-weight:800;font-size:19px;margin:4px 0 4px}
+p.pdate{color:var(--muted);margin:0 0 14px;font-size:14px;text-transform:capitalize}
+h3.ctitle{font-size:15px;margin:0 0 12px;font-weight:700}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{min-width:0;margin-bottom:11px}
+.field.full{grid-column:1/-1}
+.field label{display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:#101317;color:var(--text);border:1px solid #39414b;border-radius:10px;padding:12px;font-size:15px;min-height:44px;outline:none}
+.field textarea{min-height:70px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red2)}
+.checks{display:flex;flex-direction:column;gap:10px;margin:12px 0 2px}
+.checks label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer;min-height:32px}
+.checks input[type="checkbox"]{width:22px;height:22px;min-height:22px;accent-color:var(--red);flex:0 0 22px}
+.btn{width:100%;border:none;border-radius:12px;padding:13px 15px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;min-height:50px;color:#fff}
+.btn svg{width:20px;height:20px}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red-dark))}
+.btn-dark{background:var(--panel2);border:1px solid var(--line)}
+.btn-green{background:#128c4b}
+.btn-danger{background:#48202a;color:#ff9baa}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{flex:1;margin-top:0;width:auto}
+.note{background:#111519;padding:11px 12px;border-radius:9px;color:var(--muted);font-size:12.5px;margin-top:12px;line-height:1.5}
+hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dstat{background:#111519;border:1px solid var(--line);border-radius:12px;padding:13px}
+.dstat small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.dstat strong{font-size:19px;display:block;margin-top:5px;overflow-wrap:anywhere}
+.green{color:#4ade80}.redtxt{color:#f87171}
+.item{background:#111519;border:1px solid var(--line);padding:13px;border-radius:12px;margin-top:10px}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item small{color:var(--muted)}
+.item p{margin:6px 0}
+.tag{display:inline-block;background:#303740;border-radius:20px;padding:3px 9px;font-size:10.5px;font-weight:700;margin-top:6px;letter-spacing:.03em}
+.tag.ok{background:#14532d;color:#4ade80}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.55}
+.total-big{font-size:27px;font-weight:850;color:#4ade80;font-family:"Archivo",sans-serif}
+.search{width:100%;background:#101317;color:var(--text);border:1px solid #39414b;border-radius:10px;padding:12px;font-size:15px;min-height:44px;outline:none}
+.search:focus{border-color:var(--red2)}
+
+/* ---------- documento do cliente ---------- */
+.doc{background:#fff;color:#111;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.doc-head{text-align:center;padding:18px 16px 12px;border-bottom:3px solid var(--red)}
+.doc-head img{width:150px;height:auto}
+.doc-head .dn{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:24px}
+.doc-head .dn em{color:var(--red);font-style:italic}
+.doc-head .meta{font-size:14px;color:#333;margin-top:5px;line-height:1.5}
+.doc-sec h3{margin:12px 0 0;background:linear-gradient(90deg,var(--red),#ff3b30);color:#fff;font-size:15.5px;padding:8px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.doc-sec h3 svg{width:17px;height:17px}
+.doc-sec .body{padding:10px 16px 4px;font-size:15px;line-height:1.65}
+.doc-sec .body .k{color:#555}
+.doc-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}
+.doc-line b{white-space:nowrap}
+.doc-line .lk{display:flex;gap:8px;align-items:center}
+.doc-line .lk svg{width:16px;height:16px;color:var(--red)}
+.doc-total{margin:12px 16px 6px;background:linear-gradient(135deg,var(--red2),var(--red-dark));color:#fff;border-radius:10px;text-align:center;padding:12px}
+.doc-total .l{font-size:12.5px;font-weight:700;letter-spacing:.14em}
+.doc-total .v{font-family:"Archivo",sans-serif;font-weight:900;font-size:30px;line-height:1.1}
+.doc-foot{text-align:center;font-size:13.5px;color:#333;padding:10px 16px 18px;line-height:1.55}
+
+/* ---------- controle interno ---------- */
+.ci-badge{background:linear-gradient(135deg,var(--red2),var(--red-dark));border-radius:10px;text-align:center;font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.06em;font-size:19px;padding:11px;margin:4px 0 6px}
+.ci-num{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+.ci-card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 15px;margin-bottom:13px}
+.ci-card h3{margin:0 0 10px;font-size:16px;font-weight:700;border-bottom:2px solid var(--red);padding-bottom:7px;display:flex;gap:8px;align-items:center}
+.ci-card h3 svg{width:18px;height:18px;color:var(--red2)}
+.ci-line{display:flex;justify-content:space-between;gap:14px;padding:5px 0;font-size:15.5px}
+.ci-line .k{color:var(--muted);display:flex;gap:8px;align-items:center}
+.ci-line .k svg{width:17px;height:17px;color:var(--red2);flex:0 0 17px}
+.ci-line b{white-space:nowrap}
+.ci-total{background:linear-gradient(135deg,var(--red2),var(--red-dark));border-radius:10px;text-align:center;padding:11px;margin-top:10px}
+.ci-total .l{font-size:12px;font-weight:700;letter-spacing:.14em}
+.ci-total .v{font-family:"Archivo",sans-serif;font-weight:900;font-size:27px;line-height:1.1}
+.ci-lucro{background:var(--green-bg);border:1px solid #166534;border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700;gap:10px}
+.ci-lucro .v{color:#4ade80;font-size:19px;white-space:nowrap}
+.private{text-align:center;color:#f87171;font-size:13.5px;font-weight:600;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px}
+.private svg{width:15px;height:15px}
+
+/* ---------- navegação inferior ---------- */
+nav#tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:40;display:none;background:#171a1f;border-top:1px solid var(--line);padding:7px 4px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.entrou nav#tabbar{display:flex}
+nav#tabbar button{flex:1;min-width:0;background:transparent;border:none;color:var(--muted);padding:7px 2px;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;min-height:52px}
+nav#tabbar button svg{width:22px;height:22px}
+nav#tabbar button.active{color:#fff;background:#342027}
+
+/* ---------- modal e toast ---------- */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px;width:100%;max-width:400px}
+.modal .box p{margin:0 0 6px;font-size:16px;line-height:1.5}
+.modal textarea{width:100%;background:#101317;color:var(--text);border:1px solid #39414b;border-radius:10px;padding:11px;font-size:13.5px;min-height:170px;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#1f2937;border:1px solid #374151;color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:95;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;color:var(--muted2);font-size:12.5px;padding:16px 16px 4px}
+.bar-row{margin:10px 0}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;gap:10px}
+.bar-track{height:10px;background:#26262a;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--red2),#ff7a70);border-radius:99px}
+
+/* ---------- limpeza seletiva ---------- */
+.sel-item{display:flex;gap:12px;align-items:flex-start;background:#111519;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.sel-item input[type="checkbox"]{width:26px;height:26px;min-height:26px;accent-color:var(--red);flex:0 0 26px;margin-top:2px;cursor:pointer}
+.sel-item .sel-info{flex:1;min-width:0}
+.sel-item .sel-info strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.sel-item .sel-info small{color:var(--muted);display:block;margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.sel-item .sel-thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:0 0 52px;background:#0b0e11;border:1px solid var(--line)}
+.sel-item .sel-thumb-vazio{width:52px;height:52px;border-radius:8px;flex:0 0 52px;background:#0b0e11;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;font-weight:700;text-align:center}
+.sel-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.sel-tools button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:38px}
+.sel-count{color:var(--muted);font-size:13.5px;margin-top:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- fotos e vídeos ---------- */
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0e11;flex:0 0 auto}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:3px;right:3px;width:26px;height:26px;min-height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.78);color:#fff;font-size:16px;line-height:1;padding:0;z-index:2}
+.thumb .ttag{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.72);color:#fff;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:99px}
+.thumb-vazio{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-weight:600}
+.doc-fotos{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 14px}
+.doc-fotos img{width:calc(33.333% - 6px);aspect-ratio:1;object-fit:cover;border-radius:8px}
+
+/* ---------- impressão do documento do cliente ---------- */
+@media print{
+  body{background:#fff}
+  #splash,nav#tabbar,.topbar,.btn,.btnrow,.foot,.toast,.modal{display:none!important}
+  .app{border:none;padding:0;max-width:none;background:#fff}
+  .view{display:none!important}
+  #view-documento{display:block!important}
+  .doc{box-shadow:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= TELA DE INÍCIO ======= -->
+<div id="splash">
+  <div class="inner">
+    <img class="bg" src="assets/moto-hero.webp" alt="Moto esportiva preta com detalhes vermelhos em uma cidade à noite">
+    <div class="shade"></div>
+    <div class="content">
+      <img class="logo" src="assets/logo-r1.png" alt="Logo R1">
+      <div class="s-name"><em>R1</em> FRETES</div>
+      <div class="s-tag">Fretes, Entregas e Transporte</div>
+      <div class="grow"></div>
+      <div class="script">Conectando Destinos</div>
+      <div class="equipe">Equipe R1 · Assis-SP</div>
+      <button class="btn-enter" id="btn-entrar">Entrar no aplicativo
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="app" style="visibility:hidden">
+
+  <!-- ======= MENU INICIAL ======= -->
+  <section class="view" id="view-menu">
+    <div class="topbar">
+      <button class="icon-btn" data-go="inicio" aria-label="Visão geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="title" style="display:flex;justify-content:center"><img class="tlogo" src="assets/logo-r1.png" alt="R1 Fretes"></div>
+      <button class="icon-btn" data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z"/></svg></button>
+    </div>
+    <div class="brand" style="padding-top:0">
+      <div class="brand-name"><em>R1</em> FRETES</div>
+      <div class="tagline">Fretes, Entregas e Transporte</div>
+    </div>
+
+    <button class="cta-novo" data-go="orcamento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg>
+      <span><span class="t1">Novo Orçamento</span><span class="t2">Calcule seu frete agora</span></span>
+      <span class="arrow">›</span>
+    </button>
+
+    <div class="grid">
+      <button class="menu-card" data-go="servicos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3.5 2"/></svg>
+        Histórico de Serviços
+      </button>
+      <button class="menu-card" data-go="clientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7h18"/></svg>
+        Clientes e Pastas
+      </button>
+      <button class="menu-card" data-go="financeiro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+        Controle Financeiro
+      </button>
+      <button class="menu-card" data-go="ajustes" data-ajuste="moto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z"/></svg>
+        Configurações da Moto
+      </button>
+      <button class="menu-card" data-go="ajustes" data-ajuste="precos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 9.2c-.6-1-1.9-1.4-3.5-1.4-2 0-3.4 1-3.4 2.4 0 3.4 7 1.7 7 4.6 0 1.4-1.5 2.4-3.6 2.4-1.7 0-3-.6-3.7-1.6"/></svg>
+        Configurações de Preços
+      </button>
+      <button class="menu-card" data-go="relatorios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/></svg>
+        Relatórios
+      </button>
+      <button class="menu-card" data-go="exportar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
+        Exportar Documentos
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <div class="lbl">Serviços Realizados</div><div class="val" id="m-count">0</div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+        <div class="lbl">Recebidos</div><div class="val green" id="m-recebido">R$ 0,00</div>
+      </div>
+      <div class="stat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/><path d="m13 6 4-3 3 3"/></svg>
+        <div class="lbl">Lucro Estimado</div><div class="val green" id="m-lucro">R$ 0,00</div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg><b>Motofrete</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Coletas e Entregas</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><b>Viagens Intermunicipais</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><b>Viagens Interestaduais</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 21h14M15 10h2a2 2 0 0 1 2 2v4a1.8 1.8 0 0 0 3.6 0V9.5L20 6"/><path d="M8 8h4"/></svg><b>Combustível</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.5 5l1.5 1.5 2.5-2.6a4.2 4.2 0 0 1-5.3 5.6L8 17.7A2.1 2.1 0 0 1 5 14.7z"/></svg><b>Manutenção</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 9 5M19 19 15 5"/><path d="M12 4v3M12 11v3M12 18v2" stroke-dasharray="3 3"/></svg><b>Pedágios</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><b>Lucro</b></div>
+      <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><b>PDF</b></div>
+    </div>
+    <div class="script-line">Conectando Destinos</div>
+    <p class="home-note">Equipe R1 · Assis-SP</p>
+  </section>
+
+  <!-- ======= INÍCIO / VISÃO GERAL ======= -->
+  <section class="view" id="view-inicio">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Visão Geral</div><div class="spacer"></div></div>
+    <p class="pdate" id="today"></p>
+    <div class="dstats">
+      <div class="dstat"><small>Recebido</small><strong class="green" id="sRecebido">R$ 0,00</strong></div>
+      <div class="dstat"><small>Despesas reais</small><strong class="redtxt" id="sDespesas">R$ 0,00</strong></div>
+      <div class="dstat"><small>Resultado realizado</small><strong id="sResultado">R$ 0,00</strong></div>
+      <div class="dstat"><small>A receber</small><strong id="sReceber">R$ 0,00</strong></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 class="ctitle">Resumo operacional</h3>
+      <div class="dstats">
+        <div class="dstat"><small>Serviços cadastrados</small><strong id="sServicos">0</strong></div>
+        <div class="dstat"><small>Em andamento</small><strong id="sAndamento">0</strong></div>
+        <div class="dstat"><small>Quilômetros realizados</small><strong id="sKm">0 km</strong></div>
+        <div class="dstat"><small>Orçamentos</small><strong id="sOrcamentos">0</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Últimos serviços</h3>
+      <div id="ultimos"></div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Atalhos</h3>
+      <div class="btnrow" style="margin-top:0">
+        <button class="btn btn-red" data-go="servicos">+ Novo serviço</button>
+        <button class="btn btn-dark" data-go="despesas">+ Nova despesa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= SERVIÇOS ======= -->
+  <section class="view" id="view-servicos">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Serviços</div><div class="spacer"></div></div>
+    <div class="card">
+      <h3 class="ctitle" id="tituloServico">Cadastrar serviço</h3>
+      <form id="formServico">
+        <input type="hidden" id="servicoId">
+        <div class="fgrid">
+          <div class="field"><label>Data</label><input type="date" id="svData" required></div>
+          <div class="field"><label>Horário</label><input type="time" id="svHora"></div>
+          <div class="field full"><label>Tipo de serviço</label>
+            <select id="svTipo">
+              <option>Motofrete</option>
+              <option>Mototáxi particular</option>
+              <option>Viagem intermunicipal</option>
+              <option>Coleta expressa</option>
+              <option>Entrega rápida</option>
+              <option>Diligência empresarial</option>
+              <option>Outro serviço</option>
+            </select>
+          </div>
+          <div class="field"><label>Cliente</label><input id="svCliente" placeholder="Nome do cliente"></div>
+          <div class="field"><label>Telefone</label><input id="svTelefone" placeholder="WhatsApp"></div>
+          <div class="field"><label>Origem</label><input id="svOrigem" placeholder="Local de saída"></div>
+          <div class="field"><label>Destino</label><input id="svDestino" placeholder="Local de chegada"></div>
+          <div class="field"><label>Km previstos</label><input type="number" min="0" step="0.1" id="svKmPrev" value="0"></div>
+          <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="svKmReal" value="0"></div>
+          <div class="field"><label>Valor combinado (R$)</label><input type="number" min="0" step="0.01" id="svValor" value="0"></div>
+          <div class="field"><label>Valor recebido (R$)</label><input type="number" min="0" step="0.01" id="svRecebido" value="0"></div>
+          <div class="field"><label>Status</label>
+            <select id="svStatus">
+              <option>Orçamento</option>
+              <option>Agendado</option>
+              <option>Em andamento</option>
+              <option>Concluído</option>
+              <option>Cancelado</option>
+            </select>
+          </div>
+          <div class="field"><label>Pagamento</label>
+            <select id="svPagamento">
+              <option>PIX</option>
+              <option>Dinheiro</option>
+              <option>Cartão</option>
+              <option>Transferência</option>
+              <option>A receber</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field full"><label>Observações</label><textarea id="svObs" placeholder="Detalhes do serviço..."></textarea></div>
+        </div>
+        <div style="margin-top:2px">
+          <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin-bottom:6px">Fotos e vídeo do serviço (opcional)</label>
+          <div class="btnrow" style="margin-top:0">
+            <label class="btn btn-dark" for="svFotoInput" style="margin-top:0">Tirar / anexar foto</label>
+            <label class="btn btn-dark" for="svVideoInput" style="margin-top:0">Filmar / anexar vídeo</label>
+          </div>
+          <input type="file" id="svFotoInput" accept="image/*" capture="environment" multiple style="display:none">
+          <input type="file" id="svVideoInput" accept="video/*" capture="camcorder" style="display:none">
+          <div class="thumbs" id="svMidias"></div>
+          <p class="note" style="margin-top:8px">Foto da fachada, do objeto ou da entrega, só quando precisar. As fotos entram no documento do cliente; o vídeo fica guardado na pasta do cliente. Toque no × pra remover uma mídia antes de salvar.</p>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit">Salvar serviço</button>
+          <button class="btn btn-dark" type="button" id="btnLimparServico">Limpar</button>
+        </div>
+      </form>
+      <div class="note">O valor combinado é a previsão da receita. Somente o campo "valor recebido" entra no dinheiro efetivamente recebido.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Histórico de serviços</h3>
+      <input class="search" id="buscaServico" placeholder="Buscar cliente, destino ou serviço...">
+      <div id="listaServicos"></div>
+    </div>
+  </section>
+
+  <!-- ======= CLIENTES (PASTAS) ======= -->
+  <section class="view" id="view-clientes">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Clientes</div><div class="spacer"></div></div>
+    <p style="color:var(--muted);font-size:14px;margin:2px 0 10px">Cada cliente tem a sua pasta: todos os serviços dele, com dia, horário, valores, fotos e vídeos, num lugar só. Abra a pasta pra ver tudo que já foi feito pra ele.</p>
+    <button class="btn btn-dark" data-go="limpeza" style="margin:0 0 12px">Escolher o que apagar desta lista</button>
+    <input class="search" id="buscaCliente" placeholder="Buscar cliente...">
+    <div id="listaClientes" style="margin-top:12px"></div>
+  </section>
+
+  <!-- ======= DESPESAS ======= -->
+  <section class="view" id="view-despesas">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Despesas</div><div class="spacer"></div></div>
+    <div class="card">
+      <h3 class="ctitle" id="tituloDespesa">Lançar despesa</h3>
+      <form id="formDespesa">
+        <input type="hidden" id="despesaId">
+        <div class="fgrid">
+          <div class="field"><label>Data</label><input type="date" id="dpData" required></div>
+          <div class="field"><label>Valor (R$)</label><input type="number" id="dpValor" min="0.01" step="0.01" required></div>
+          <div class="field"><label>Categoria</label>
+            <select id="dpCategoria">
+              <option>Combustível</option>
+              <option>Pedágio</option>
+              <option>Manutenção</option>
+              <option>Alimentação</option>
+              <option>Estacionamento</option>
+              <option>Documentação</option>
+              <option>Equipamentos</option>
+              <option>Outras despesas</option>
+            </select>
+          </div>
+          <div class="field"><label>Pagamento</label>
+            <select id="dpPagamento">
+              <option>PIX</option>
+              <option>Dinheiro</option>
+              <option>Cartão</option>
+              <option>Transferência</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field full"><label>Descrição</label><input id="dpDescricao" placeholder="Ex.: Abastecimento gasolina"></div>
+          <div class="field full"><label>Odômetro (opcional)</label><input type="number" id="dpOdometro" min="0" placeholder="Quilometragem da moto"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit">Salvar despesa</button>
+          <button class="btn btn-dark" type="button" id="btnLimparDespesa">Limpar</button>
+        </div>
+      </form>
+      <div class="note">Registre aqui somente despesas efetivamente pagas. Custos estimados por quilômetro não são lançados automaticamente.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Histórico de despesas</h3>
+      <div id="listaDespesas"></div>
+    </div>
+  </section>
+
+  <!-- ======= ORÇAMENTO ======= -->
+  <section class="view" id="view-orcamento">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Calculadora de Orçamento</div><div class="spacer"></div></div>
+    <div class="card">
+      <h3 class="ctitle">Dados da viagem</h3>
+      <div class="fgrid">
+        <div class="field"><label>Cliente</label><input id="qCliente" placeholder="Nome do cliente"></div>
+        <div class="field"><label>Telefone (WhatsApp)</label><input id="qTelefone" placeholder="(18) 99999-9999"></div>
+        <div class="field"><label>Origem</label><input id="qOrigem" placeholder="Ex.: Assis - SP"></div>
+        <div class="field"><label>Destino</label><input id="qDestino" placeholder="Ex.: Marília - SP"></div>
+        <div class="field full"><label>Tipo de serviço</label>
+          <select id="qTipo">
+            <option>Motofrete - Transporte de Documentos</option>
+            <option>Coletas e Entregas</option>
+            <option>Viagem Intermunicipal</option>
+            <option>Viagem Interestadual</option>
+            <option>Transporte de Medicamentos</option>
+            <option>Outro serviço</option>
+          </select>
+        </div>
+        <div class="field"><label>Km de ida</label><input type="number" id="qIda" value="100" min="0"></div>
+        <div class="field"><label>Km de retorno</label><input type="number" id="qVolta" value="100" min="0"></div>
+        <div class="field"><label>Preço por km ida (R$)</label><input type="number" id="qPrecoIda" value="1.80" min="0" step="0.05"></div>
+        <div class="field"><label>Preço por km volta (R$)</label><input type="number" id="qPrecoVolta" value="0.80" min="0" step="0.05"></div>
+        <div class="field"><label>Pedágio cobrado (R$)</label><input type="number" id="qPedagio" value="0" min="0" step="0.01"></div>
+        <div class="field"><label>Adicionais (R$)</label><input type="number" id="qAdicional" value="0" min="0" step="0.01"></div>
+        <div class="field full"><label>Tempo estimado</label><input id="qTempo" placeholder="Ex.: ~ 6h30"></div>
+      </div>
+      <hr class="sep">
+      <div class="checks">
+        <label><input type="checkbox" id="qRetorna" checked> Vou rodar o retorno</label>
+        <label><input type="checkbox" id="qCobraVolta" checked> Cobrar o retorno do cliente</label>
+      </div>
+      <button class="btn btn-red" type="button" id="btnCalcular">Calcular orçamento</button>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Resultado do orçamento</h3>
+      <div style="color:var(--muted);font-size:14px">Valor previsto para apresentar ao cliente</div>
+      <div class="total-big" id="qResultado" style="margin-top:6px">R$ 0,00</div>
+      <hr class="sep">
+      <div class="itemtop"><span>Distância rodada</span><strong id="qKmReal">0 km</strong></div>
+      <div class="itemtop" style="margin-top:6px"><span>Distância cobrada</span><strong id="qKmCobrados">0 km</strong></div>
+      <div class="itemtop" style="margin-top:6px"><span>Receita por distância</span><strong id="qReceitaDist">R$ 0,00</strong></div>
+      <div class="itemtop" style="margin-top:6px"><span>Pedágios</span><strong id="qPedagioRes">R$ 0,00</strong></div>
+      <div class="itemtop" style="margin-top:6px"><span>Adicionais</span><strong id="qAdicionalRes">R$ 0,00</strong></div>
+      <div class="btnrow">
+        <button class="btn btn-green" id="btnWhatsOrc" type="button">Enviar no WhatsApp</button>
+        <button class="btn btn-dark" id="btnCopiarOrc" type="button">Copiar texto</button>
+      </div>
+      <div class="btnrow">
+        <button class="btn btn-dark" id="btnDocOrc" type="button">Orçamento do Cliente</button>
+        <button class="btn btn-dark" id="btnInternoOrc" type="button">Controle Interno</button>
+      </div>
+      <button class="btn btn-red" id="btnConverter" type="button">Criar serviço com este orçamento</button>
+      <div class="note">O orçamento não é contabilizado como dinheiro recebido. O registro só entra no financeiro quando você cadastrar o serviço e informar o valor efetivamente recebido.</div>
+    </div>
+  </section>
+
+  <!-- ======= ORÇAMENTO DO CLIENTE (DOCUMENTO) ======= -->
+  <section class="view" id="view-documento">
+    <div class="topbar"><button class="icon-btn" id="btn-doc-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Orçamento do Cliente</div><button class="icon-btn" id="btn-doc-share" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button></div>
+    <div class="doc" id="doc-cliente"></div>
+    <button class="btn btn-green" id="btn-doc-whats">Enviar no WhatsApp do cliente</button>
+    <div class="btnrow">
+      <button class="btn btn-dark" id="btn-doc-baixar">Baixar documento</button>
+      <button class="btn btn-dark" id="btn-doc-interno">Controle Interno</button>
+    </div>
+    <p class="note">Este é o documento do cliente: mostra só o serviço e os valores, sem custos e sem lucro. Pra imprimir ou salvar em PDF, use a impressão do aparelho com esta tela aberta. O controle interno é separado, só seu.</p>
+  </section>
+
+  <!-- ======= CONTROLE INTERNO ======= -->
+  <section class="view" id="view-interno">
+    <div class="topbar"><button class="icon-btn" id="btn-interno-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Interno</div><div class="spacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
+    <div class="brand" style="padding-top:0"><img src="assets/logo-r1.png" alt="Logo R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
+    <div id="doc-interno"></div>
+    <button class="btn btn-dark" id="btn-interno-doc">Ver Orçamento do Cliente</button>
+    <button class="btn btn-green" id="btn-interno-whats">Enviar no meu WhatsApp (interno)</button>
+    <p class="note">Este controle é só seu: tem custos e lucro. O envio acima é separado do WhatsApp do cliente — não mande este pro cliente.</p>
+  </section>
+
+  <!-- ======= FINANCEIRO ======= -->
+  <section class="view" id="view-financeiro">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Financeiro</div><div class="spacer"></div></div>
+    <div class="dstats">
+      <div class="dstat"><small>Total combinado</small><strong id="fin-combinado">R$ 0,00</strong></div>
+      <div class="dstat"><small>Recebido</small><strong class="green" id="fin-recebido">R$ 0,00</strong></div>
+      <div class="dstat"><small>Despesas reais</small><strong class="redtxt" id="fin-despesas">R$ 0,00</strong></div>
+      <div class="dstat"><small>Resultado realizado</small><strong id="fin-resultado">R$ 0,00</strong></div>
+      <div class="dstat"><small>A receber</small><strong id="fin-receber">R$ 0,00</strong></div>
+      <div class="dstat"><small>Lucro estimado (serviços)</small><strong class="green" id="fin-lucro">R$ 0,00</strong></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 class="ctitle">Por serviço</h3>
+      <div id="fin-list"></div>
+    </div>
+  </section>
+
+  <!-- ======= RELATÓRIOS ======= -->
+  <section class="view" id="view-relatorios">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Relatórios Financeiros</div><div class="spacer"></div></div>
+    <div class="card">
+      <div class="field" style="margin:0"><label>Período do relatório</label>
+        <select id="relPeriodo">
+          <option value="hoje">Hoje</option>
+          <option value="semana">Esta semana</option>
+          <option value="mes" selected>Este mês</option>
+          <option value="ano">Este ano</option>
+          <option value="tudo">Todo o período</option>
+        </select>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Resultado do período</h3>
+      <div class="dstats">
+        <div class="dstat"><small>Recebido</small><strong class="green" id="rRecebido">R$ 0,00</strong></div>
+        <div class="dstat"><small>Despesas</small><strong class="redtxt" id="rDespesas">R$ 0,00</strong></div>
+        <div class="dstat"><small>Resultado</small><strong id="rResultado">R$ 0,00</strong></div>
+        <div class="dstat"><small>Previsto</small><strong id="rPrevisto">R$ 0,00</strong></div>
+        <div class="dstat"><small>A receber</small><strong id="rReceber">R$ 0,00</strong></div>
+        <div class="dstat"><small>Serviços concluídos</small><strong id="rQuantidade">0</strong></div>
+        <div class="dstat"><small>Km realizados</small><strong id="rKm">0 km</strong></div>
+        <div class="dstat"><small>Ticket médio recebido</small><strong id="rTicket">R$ 0,00</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Despesas por categoria</h3>
+      <div id="rCategorias"></div>
+    </div>
+  </section>
+
+  <!-- ======= EXPORTAR ======= -->
+  <section class="view" id="view-exportar">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Exportar Documentos</div><div class="spacer"></div></div>
+    <p style="color:var(--muted);font-size:14px;margin:2px 0 4px">Baixe o orçamento de cada serviço como documento de texto, pronto pra guardar ou mandar pro cliente.</p>
+    <div id="exp-list"></div>
+    <button class="btn btn-dark" id="btn-export-csv">Baixar relatório completo (CSV)</button>
+  </section>
+
+  <!-- ======= AJUSTES ======= -->
+  <section class="view" id="view-ajustes">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Ajustes do Aplicativo</div><div class="spacer"></div></div>
+    <div class="card" id="ajuste-moto">
+      <h3 class="ctitle">Minha motocicleta</h3>
+      <div class="fgrid">
+        <div class="field full"><label>Modelo da moto</label><input id="cfgMoto" value="Yamaha FZ25 2021"></div>
+        <div class="field"><label>Gasolina (R$/litro)</label><input type="number" id="cfgGasolina" value="6.62" step="0.01"></div>
+        <div class="field"><label>Consumo (km/l)</label><input type="number" id="cfgConsumo" value="25" step="0.1"></div>
+        <div class="field"><label>Manutenção/desgaste (R$/km)</label><input type="number" id="cfgManutencao" value="0.35" step="0.01"></div>
+        <div class="field"><label>Documentação/reserva (R$/km)</label><input type="number" id="cfgDocumentacao" value="0.028" step="0.001"></div>
+        <div class="field full"><label>Meta diária (R$)</label><input type="number" id="cfgMeta" value="250" step="1"></div>
+      </div>
+      <p class="note" id="moto-preview" style="margin-top:2px"></p>
+      <button class="btn btn-red" id="btnSalvarMoto">Salvar configurações da moto</button>
+    </div>
+    <div class="card" id="ajuste-precos">
+      <h3 class="ctitle">Preços do orçamento</h3>
+      <div class="fgrid">
+        <div class="field"><label>Preço por km de ida (R$)</label><input type="number" id="cfgPrecoIda" value="1.80" step="0.05" min="0"></div>
+        <div class="field"><label>Preço por km de volta (R$)</label><input type="number" id="cfgPrecoVolta" value="0.80" step="0.05" min="0"></div>
+        <div class="field full"><label>Validade do orçamento (dias)</label><input type="number" id="cfgValidade" value="7" step="1" min="1"></div>
+      </div>
+      <button class="btn btn-red" id="btnSalvarPrecos">Salvar preços</button>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Backup e segurança dos dados</h3>
+      <p style="color:var(--muted);font-size:14px;margin:0">Seus serviços, despesas, configurações, fotos e vídeos ficam salvos automaticamente neste aparelho e continuam lá quando você fecha e abre o aplicativo. Mesmo assim, faça backup de vez em quando: é ele que devolve tudo se trocar de aparelho.</p>
+      <div class="btnrow">
+        <button class="btn btn-red" id="btnBackup">Baixar backup</button>
+        <button class="btn btn-dark" id="btnRestaurar">Restaurar backup</button>
+      </div>
+      <input type="file" id="arquivoBackup" accept=".json,application/json" style="display:none">
+      <hr class="sep">
+      <button class="btn btn-dark" id="btnCSV" style="margin-top:0">Exportar serviços CSV</button>
+      <div class="note">Guarde o arquivo de backup em um lugar seguro: é ele que devolve seus dados se você trocar de aparelho ou limpar o navegador. O backup inclui as fotos; vídeos muito grandes (acima de 10 MB) ficam só no aparelho.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Limpeza e espaço</h3>
+      <p style="color:var(--muted);font-size:14px;margin:0">Libere espaço sem perder o que você quer guardar. Na limpeza seletiva você marca um por um o que vai apagar: cliente, serviço, despesa, foto ou vídeo. O que não estiver marcado continua salvo.</p>
+      <button class="btn btn-red" data-go="limpeza">Escolher o que apagar</button>
+      <hr class="sep">
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 4px">Opções que apagam tudo de uma vez (só use se tiver certeza):</p>
+      <button class="btn btn-dark" id="btnLimparMidias">Apagar TODAS as fotos e vídeos</button>
+      <button class="btn btn-danger" id="btnApagarTudo">Apagar TODOS os dados do aplicativo</button>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Sobre</h3>
+      <strong>R1 FRETES</strong>
+      <p style="color:var(--muted);margin:6px 0 2px">Fretes, Entregas e Transporte · Equipe R1 · Assis-SP</p>
+      <span class="script-line" style="font-size:22px;display:block;text-align:left;margin-top:4px">Conectando Destinos</span>
+    </div>
+  </section>
+
+  <!-- ======= LIMPEZA SELETIVA ======= -->
+  <section class="view" id="view-limpeza">
+    <div class="topbar"><button class="icon-btn" data-go="ajustes" aria-label="Voltar aos ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Escolher o que apagar</div><div class="spacer"></div></div>
+    <p style="color:var(--muted);font-size:14.5px;margin:2px 0 12px;line-height:1.55">Marque <strong style="color:#fff">só o que você quer apagar</strong>, confira a quantidade e confirme. O que <strong style="color:#fff">não</strong> estiver marcado fica salvo, do jeito que está. Nada é apagado antes da sua confirmação.</p>
+
+    <div class="card">
+      <h3 class="ctitle">Clientes (pastas inteiras)</h3>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">Apagar um cliente aqui apaga a pasta dele inteira: todos os serviços, fotos e vídeos dele. Se quer guardar algum serviço dele, não marque o cliente — apague só o serviço na lista abaixo.</p>
+      <div class="sel-tools" style="margin-top:10px">
+        <button type="button" data-limp-todos="clientes">Marcar todos</button>
+        <button type="button" data-limp-nenhum="clientes">Desmarcar todos</button>
+      </div>
+      <div id="limp-clientes"></div>
+      <p class="sel-count" id="limp-clientes-count">Nenhum cliente marcado.</p>
+      <button class="btn btn-danger" id="btnDelClientesSel" disabled>Apagar clientes marcados</button>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle">Serviços</h3>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">Apague só os serviços que você escolher. As fotos e vídeos daquele serviço vão junto; os outros serviços do mesmo cliente ficam salvos.</p>
+      <div class="sel-tools" style="margin-top:10px">
+        <button type="button" data-limp-todos="servicos">Marcar todos</button>
+        <button type="button" data-limp-nenhum="servicos">Desmarcar todos</button>
+      </div>
+      <div id="limp-servicos"></div>
+      <p class="sel-count" id="limp-servicos-count">Nenhum serviço marcado.</p>
+      <button class="btn btn-danger" id="btnDelServicosSel" disabled>Apagar serviços marcados</button>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle">Despesas</h3>
+      <div class="sel-tools">
+        <button type="button" data-limp-todos="despesas">Marcar todos</button>
+        <button type="button" data-limp-nenhum="despesas">Desmarcar todos</button>
+      </div>
+      <div id="limp-despesas"></div>
+      <p class="sel-count" id="limp-despesas-count">Nenhuma despesa marcada.</p>
+      <button class="btn btn-danger" id="btnDelDespesasSel" disabled>Apagar despesas marcadas</button>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle">Fotos e vídeos</h3>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">Apague só as fotos e vídeos que você escolher, pra liberar espaço. O serviço continua salvo, sem aquela mídia.</p>
+      <div class="sel-tools" style="margin-top:10px">
+        <button type="button" data-limp-todos="midias">Marcar todos</button>
+        <button type="button" data-limp-nenhum="midias">Desmarcar todos</button>
+      </div>
+      <div id="limp-midias"></div>
+      <p class="sel-count" id="limp-midias-count">Nenhuma foto ou vídeo marcado.</p>
+      <button class="btn btn-danger" id="btnDelMidiasSel" disabled>Apagar fotos e vídeos marcados</button>
+    </div>
+
+    <button class="btn btn-dark" data-go="ajustes">Voltar aos Ajustes</button>
+  </section>
+
+  <p class="foot">R1 Fretes · Fretes, Entregas e Transporte · Equipe R1 — Conectando Destinos</p>
+</div>
+
+<!-- ======= NAVEGAÇÃO INFERIOR ======= -->
+<nav id="tabbar">
+  <button data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Início</button>
+  <button data-go="servicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg>Serviços</button>
+  <button data-go="despesas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Despesas</button>
+  <button data-go="orcamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7.5h6M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"/></svg>Orçamento</button>
+  <button data-go="relatorios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Relatórios</button>
+  <button data-go="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.2"/><circle cx="10" cy="16" r="2.2"/></svg>Ajustes</button>
+</nav>
+
+<!-- ======= MODAIS ======= -->
+<div class="modal" id="modal-confirm">
+  <div class="box">
+    <p id="confirm-msg"></p>
+    <div class="btnrow">
+      <button class="btn btn-dark" id="confirm-nao">Cancelar</button>
+      <button class="btn btn-danger" id="confirm-sim">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal-copy">
+  <div class="box">
+    <p><strong>Copie o texto do orçamento:</strong></p>
+    <textarea id="copy-text" readonly></textarea>
+    <button class="btn btn-red" id="copy-fechar">Fechar</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= R1 FRETES — base: código R1 Moto Viagem do usuário ================= */
+var $ = function(id){ return document.getElementById(id); };
+var hojeISO = function(){
+  var d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+};
+var horaAtual = function(){
+  var d = new Date();
+  return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+};
+var dinheiro = function(n){
+  return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+};
+var numero = function(id){ return Math.max(0, Number($(id).value)||0); };
+var ler = function(id){ var el=$(id); return el?el.value:""; };
+var textoSeguro = function(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+};
+var fmtData = function(iso){
+  if(!iso) return "";
+  var p = String(iso).split("-");
+  return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : iso;
+};
+function idNovo(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+
+/* ---------- dados (memória da sessão) ---------- */
+var dados = {
+  servicos: [],
+  despesas: [],
+  midias: [],
+  seq: 124,
+  config: {
+    moto: "Yamaha FZ25 2021",
+    gasolina: 6.62,
+    consumo: 25,
+    manutencao: 0.35,
+    documentacao: 0.028,
+    meta: 250,
+    precoIda: 1.80,
+    precoVolta: 0.80,
+    validade: 7
+  }
+};
+/* Serviço de exemplo, igual ao da imagem: Assis-SP → São Paulo-SP */
+dados.servicos.push({
+  id: "exemplo123", numero: 123,
+  data: "2026-11-22", hora: "08:00",
+  tipo: "Motofrete", tipoDoc: "Motofrete - Transporte de Documentos",
+  cliente: "João da Silva", telefone: "(18) 99697-5086",
+  origem: "Assis - SP", destino: "São Paulo - SP",
+  kmPrev: 450, kmReal: 450,
+  valor: 748.50, recebido: 748.50,
+  status: "Concluído", pagamento: "PIX",
+  obs: "", pedagio: 48.50, adicional: 25, tempo: "~ 6h30"
+});
+
+function salvar(){ atualizarTudo(); persistir(); }
+
+/* ---------- salvamento no aparelho (IndexedDB) ---------- */
+var DB_NOME = "r1fretes-db";
+var dbPromessa = null;
+function abrirDB(){
+  if(dbPromessa) return dbPromessa;
+  var p = new Promise(function(res, rej){
+    var req;
+    try{ req = indexedDB.open(DB_NOME, 1); }
+    catch(e){ rej(e); return; }
+    req.onupgradeneeded = function(){
+      var db = req.result;
+      if(!db.objectStoreNames.contains("estado")) db.createObjectStore("estado");
+      if(!db.objectStoreNames.contains("midias")) db.createObjectStore("midias");
+      if(!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs");
+    };
+    req.onsuccess = function(){
+      var db = req.result;
+      db.onversionchange = function(){ try{ db.close(); }catch(e){} if(dbPromessa === p) dbPromessa = null; };
+      res(db);
+    };
+    req.onerror = function(){ rej(req.error); };
+    req.onblocked = function(){ rej(new Error("Banco de dados bloqueado por outra aba.")); };
+  });
+  dbPromessa = p;
+  p.catch(function(){ if(dbPromessa === p) dbPromessa = null; });
+  return p;
+}
+function idbSet(loja, chave, valor){
+  return abrirDB().then(function(db){
+    return new Promise(function(res, rej){
+      var tx = db.transaction(loja, "readwrite");
+      tx.objectStore(loja).put(valor, chave);
+      tx.oncomplete = function(){ res(true); };
+      tx.onerror = function(){ rej(tx.error); };
+      tx.onabort = function(){ rej(tx.error || new Error("Gravação interrompida.")); };
+    });
+  }).then(function(){ return true; }, function(){ return false; });
+}
+function idbGet(loja, chave){
+  return abrirDB().then(function(db){
+    return new Promise(function(res, rej){
+      var rq = db.transaction(loja, "readonly").objectStore(loja).get(chave);
+      rq.onsuccess = function(){ res(rq.result); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  }).catch(function(){ return undefined; });
+}
+function idbDel(loja, chave){
+  return abrirDB().then(function(db){
+    return new Promise(function(res){
+      var tx = db.transaction(loja, "readwrite");
+      tx.objectStore(loja).delete(chave);
+      tx.oncomplete = function(){ res(); };
+      tx.onerror = function(){ res(); };
+    });
+  }).catch(function(){});
+}
+function idbLimpar(loja){
+  return abrirDB().then(function(db){
+    return new Promise(function(res){
+      var tx = db.transaction(loja, "readwrite");
+      tx.objectStore(loja).clear();
+      tx.oncomplete = function(){ res(); };
+      tx.onerror = function(){ res(); };
+    });
+  }).catch(function(){});
+}
+/* A gravação começa na hora (sem espera) e as escritas são enfileiradas,
+   pra uma nunca atropelar a outra. Se o usuário salvar antes de a carga
+   inicial terminar, a escrita fica marcada e é feita logo depois da carga,
+   com os dados mesclados — nada é sobrescrito nem perdido. */
+var cargaPronta = false;
+var cargaPendente = false;
+var configAlterada = false;
+var filaGravacao = Promise.resolve();
+var falhaSalvarAvisada = false;
+function avisarFalhaSalvar(){
+  if(falhaSalvarAvisada) return;
+  falhaSalvarAvisada = true;
+  aviso("Não foi possível salvar no aparelho. Confira se o navegador não está no modo anônimo e se há espaço livre: sem salvar, os dados se perdem ao fechar o aplicativo.");
+}
+function gravarEstado(){
+  filaGravacao = filaGravacao.then(function(){
+    return idbSet("estado", "dados", dados);
+  }).then(function(ok){
+    if(ok === false) avisarFalhaSalvar();
+  });
+  return filaGravacao;
+}
+function persistir(){
+  if(!cargaPronta){ cargaPendente = true; return; }
+  gravarEstado();
+}
+
+/* ---------- toast e confirmação ---------- */
+var toastTimer = null;
+function aviso(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+var confirmCb = null;
+function confirmar(msg, cb){
+  $("confirm-msg").textContent = msg;
+  confirmCb = cb;
+  $("modal-confirm").classList.add("show");
+}
+$("confirm-sim").addEventListener("click", function(){
+  $("modal-confirm").classList.remove("show");
+  if(confirmCb) confirmCb();
+  confirmCb = null;
+});
+$("confirm-nao").addEventListener("click", function(){
+  $("modal-confirm").classList.remove("show");
+  confirmCb = null;
+});
+$("copy-fechar").addEventListener("click", function(){ $("modal-copy").classList.remove("show"); });
+
+/* ---------- navegação ---------- */
+var NAVMAP = ["inicio","servicos","despesas","orcamento","relatorios","ajustes"];
+function ir(pagina){
+  var views = document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++) views[i].classList.toggle("active", views[i].id === "view-"+pagina);
+  var btns = document.querySelectorAll("#tabbar button");
+  for(var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-go") === pagina);
+  if(pagina === "relatorios") renderRelatorio();
+  if(pagina === "servicos") renderServicos();
+  if(pagina === "despesas") renderDespesas();
+  if(pagina === "exportar") renderExportar();
+  if(pagina === "financeiro") renderFinanceiro();
+  if(pagina === "clientes") renderClientes();
+  if(pagina === "limpeza") renderLimpeza();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-go]");
+  if(!t) return;
+  ir(t.getAttribute("data-go"));
+  if(t.getAttribute("data-ajuste") === "moto") setTimeout(function(){ var el=$("ajuste-moto"); if(el) el.scrollIntoView({block:"start"}); }, 60);
+  if(t.getAttribute("data-ajuste") === "precos") setTimeout(function(){ var el=$("ajuste-precos"); if(el) el.scrollIntoView({block:"start"}); }, 60);
+});
+$("btn-entrar").addEventListener("click", function(){
+  document.body.classList.add("entrou");
+  $("app").style.visibility = "visible";
+  ir("menu");
+});
+
+function atualizarTudo(){
+  atualizarInicio();
+  atualizarMenu();
+  renderServicos();
+  renderDespesas();
+  renderRelatorio();
+}
+
+/* ---------- tela de início / visão geral ---------- */
+function totaisGerais(){
+  var s = dados.servicos, d = dados.despesas;
+  return {
+    recebido: s.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0),
+    despesas: d.reduce(function(a,x){ return a + Number(x.valor||0); }, 0),
+    previsto: s.reduce(function(a,x){ return a + Number(x.valor||0); }, 0),
+    km: s.reduce(function(a,x){ return a + Number(x.kmReal||0); }, 0)
+  };
+}
+function atualizarInicio(){
+  var s = dados.servicos, t = totaisGerais();
+  var receber = s.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  $("today").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+  $("sRecebido").textContent = dinheiro(t.recebido);
+  $("sDespesas").textContent = dinheiro(t.despesas);
+  $("sResultado").textContent = dinheiro(t.recebido - t.despesas);
+  $("sReceber").textContent = dinheiro(receber);
+  $("sServicos").textContent = s.length;
+  $("sAndamento").textContent = s.filter(function(x){ return x.status === "Em andamento"; }).length;
+  $("sKm").textContent = t.km.toLocaleString("pt-BR") + " km";
+  $("sOrcamentos").textContent = s.filter(function(x){ return x.status === "Orçamento"; }).length;
+  var ult = s.slice().sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); }).slice(0,4);
+  $("ultimos").innerHTML = ult.length ? ult.map(function(x){
+    return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
+      '<small>'+textoSeguro(x.cliente||"Sem cliente")+' · '+textoSeguro(x.destino||"Destino não informado")+'</small><br>'+
+      '<span class="tag'+(x.status==="Concluído"?' ok':'')+'">'+textoSeguro(x.status)+'</span></div>';
+  }).join("") : '<div class="empty">Nenhum serviço cadastrado ainda.</div>';
+}
+function atualizarMenu(){
+  var concluidos = dados.servicos.filter(function(x){ return x.status === "Concluído"; });
+  var lucro = dados.servicos.reduce(function(a,x){ return a + lucroServico(x); }, 0);
+  $("m-count").textContent = concluidos.length;
+  $("m-recebido").textContent = dinheiro(totaisGerais().recebido);
+  $("m-lucro").textContent = dinheiro(lucro);
+}
+
+/* ---------- custos e lucro (Controle Interno) ---------- */
+function kmServico(x){ return Number(x.kmReal||0) || Number(x.kmPrev||0); }
+function custosServico(x){
+  var km = kmServico(x), c = dados.config;
+  var comb = c.consumo > 0 ? (km / c.consumo) * c.gasolina : 0;
+  var manut = km * c.manutencao;
+  var ped = Number(x.pedagio||0);
+  var outros = km * c.documentacao;
+  return { km: km, combustivel: comb, manutencao: manut, pedagios: ped, outros: outros, total: comb + manut + ped + outros };
+}
+function lucroServico(x){ return Number(x.valor||0) - custosServico(x).total; }
+
+/* ---------- serviços ---------- */
+var pendenteDoc = null;
+function limparServico(){
+  pendenteDoc = null;
+  $("formServico").reset();
+  $("servicoId").value = "";
+  $("svData").value = hojeISO();
+  $("svHora").value = horaAtual();
+  $("svKmPrev").value = 0;
+  $("svKmReal").value = 0;
+  $("svValor").value = 0;
+  $("svRecebido").value = 0;
+  $("tituloServico").textContent = "Cadastrar serviço";
+  midiasForm = [];
+  midiasRemovidasForm = [];
+  renderMidiasForm();
+}
+$("btnLimparServico").addEventListener("click", limparServico);
+$("formServico").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = ler("servicoId");
+  var valor = numero("svValor");
+  var recebido = numero("svRecebido");
+  var gravar = function(){
+    var anterior = null;
+    dados.servicos.forEach(function(x){ if(x.id === id) anterior = x; });
+    var item = {
+      id: id || idNovo(),
+      numero: anterior ? anterior.numero : (pendenteDoc ? pendenteDoc.numero : dados.seq++),
+      data: ler("svData"), hora: ler("svHora"), tipo: ler("svTipo"),
+      cliente: ler("svCliente").trim(), telefone: ler("svTelefone").trim(),
+      origem: ler("svOrigem").trim(), destino: ler("svDestino").trim(),
+      kmPrev: numero("svKmPrev"), kmReal: numero("svKmReal"),
+      valor: valor, recebido: recebido,
+      status: ler("svStatus"), pagamento: ler("svPagamento"),
+      obs: ler("svObs").trim(),
+      pedagio: anterior ? Number(anterior.pedagio||0) : (pendenteDoc ? pendenteDoc.pedagio : 0),
+      adicional: anterior ? Number(anterior.adicional||0) : (pendenteDoc ? pendenteDoc.adicional : 0),
+      tempo: anterior ? (anterior.tempo||"") : (pendenteDoc ? pendenteDoc.tempo : ""),
+      tipoDoc: anterior ? (anterior.tipoDoc||"") : (pendenteDoc ? pendenteDoc.tipoDoc : "")
+    };
+    if(!anterior && pendenteDoc) dados.seq = Math.max(dados.seq, pendenteDoc.numero + 1);
+    var index = dados.servicos.findIndex(function(x){ return x.id === id; });
+    if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
+    aplicarMidiasForm(item.id);
+    salvar();
+    limparServico();
+    aviso("Serviço salvo com sucesso!");
+  };
+  if(recebido > valor && valor > 0){
+    confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
+  } else gravar();
+});
+function renderServicos(){
+  var busca = (ler("buscaServico")||"").toLowerCase();
+  var lista = dados.servicos.slice()
+    .sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); })
+    .filter(function(x){ return [x.cliente,x.destino,x.tipo,x.status].join(" ").toLowerCase().indexOf(busca) >= 0; });
+  $("listaServicos").innerHTML = lista.length ? lista.map(function(x){
+    return '<div class="item">'+
+      '<div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
+      '<small>'+fmtData(x.data)+' '+textoSeguro(x.hora||"")+' · '+textoSeguro(x.cliente||"Sem cliente")+'</small>'+
+      '<p>'+textoSeguro(x.origem||"Origem")+' → '+textoSeguro(x.destino||"Destino")+'</p>'+
+      '<small>Recebido: '+dinheiro(x.recebido)+' · Km: '+Number(x.kmReal||0)+'</small><br>'+
+      '<span class="tag'+(x.status==="Concluído"?' ok':'')+'">'+textoSeguro(x.status)+'</span>'+
+      '<div class="btnrow">'+
+        '<button class="btn btn-dark" data-acao="doc" data-id="'+x.id+'">Orçamento</button>'+
+        '<button class="btn btn-dark" data-acao="interno" data-id="'+x.id+'">Interno</button>'+
+      '</div>'+
+      '<div class="btnrow">'+
+        '<button class="btn btn-dark" data-acao="editar" data-id="'+x.id+'">Editar</button>'+
+        '<button class="btn btn-danger" data-acao="excluir" data-id="'+x.id+'">Excluir</button>'+
+      '</div></div>';
+  }).join("") : '<div class="empty">Nenhum serviço encontrado.</div>';
+}
+$("buscaServico").addEventListener("input", renderServicos);
+$("listaServicos").addEventListener("click", function(e){
+  var b = e.target.closest("[data-acao]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-acao");
+  var x = null;
+  dados.servicos.forEach(function(s){ if(s.id === id) x = s; });
+  if(acao === "editar" && x) editarServico(x);
+  if(acao === "excluir") confirmar("Deseja excluir este serviço?", function(){
+    removerMidiasDoServico(id);
+    dados.servicos = dados.servicos.filter(function(s){ return s.id !== id; });
+    salvar(); aviso("Serviço excluído.");
+  });
+  if(acao === "doc" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("documento"); renderDocumento(); }
+  if(acao === "interno" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("interno"); renderInterno(); }
+});
+function editarServico(x){
+  var mapa = { servicoId:"id", svData:"data", svHora:"hora", svTipo:"tipo", svCliente:"cliente",
+    svTelefone:"telefone", svOrigem:"origem", svDestino:"destino", svKmPrev:"kmPrev", svKmReal:"kmReal",
+    svValor:"valor", svRecebido:"recebido", svStatus:"status", svPagamento:"pagamento", svObs:"obs" };
+  Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
+  $("tituloServico").textContent = "Editar serviço";
+  carregarMidiasForm(x.id);
+  ir("servicos");
+  window.scrollTo(0,0);
+}
+
+/* ---------- despesas ---------- */
+function limparDespesa(){
+  $("formDespesa").reset();
+  $("despesaId").value = "";
+  $("dpData").value = hojeISO();
+  $("tituloDespesa").textContent = "Lançar despesa";
+}
+$("btnLimparDespesa").addEventListener("click", limparDespesa);
+$("formDespesa").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = ler("despesaId");
+  var item = {
+    id: id || idNovo(),
+    data: ler("dpData"), valor: numero("dpValor"),
+    categoria: ler("dpCategoria"), pagamento: ler("dpPagamento"),
+    descricao: ler("dpDescricao").trim(), odometro: numero("dpOdometro")
+  };
+  var index = dados.despesas.findIndex(function(x){ return x.id === id; });
+  if(index >= 0) dados.despesas[index] = item; else dados.despesas.push(item);
+  salvar();
+  limparDespesa();
+  aviso("Despesa registrada!");
+});
+function renderDespesas(){
+  var lista = dados.despesas.slice().sort(function(a,b){ return b.data.localeCompare(a.data); });
+  $("listaDespesas").innerHTML = lista.length ? lista.map(function(x){
+    return '<div class="item">'+
+      '<div class="itemtop"><strong>'+textoSeguro(x.categoria)+'</strong><strong class="redtxt">'+dinheiro(x.valor)+'</strong></div>'+
+      '<small>'+fmtData(x.data)+' · '+textoSeguro(x.pagamento)+'</small>'+
+      '<p>'+textoSeguro(x.descricao||"Sem descrição")+'</p>'+
+      (x.odometro ? '<small>Odômetro: '+x.odometro+' km</small>' : '')+
+      '<div class="btnrow">'+
+        '<button class="btn btn-dark" data-desp="editar" data-id="'+x.id+'">Editar</button>'+
+        '<button class="btn btn-danger" data-desp="excluir" data-id="'+x.id+'">Excluir</button>'+
+      '</div></div>';
+  }).join("") : '<div class="empty">Nenhuma despesa lançada.</div>';
+}
+$("listaDespesas").addEventListener("click", function(e){
+  var b = e.target.closest("[data-desp]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-desp");
+  if(acao === "excluir") confirmar("Deseja excluir esta despesa?", function(){
+    dados.despesas = dados.despesas.filter(function(x){ return x.id !== id; });
+    salvar(); aviso("Despesa excluída.");
+  });
+  if(acao === "editar"){
+    var x = null;
+    dados.despesas.forEach(function(d){ if(d.id === id) x = d; });
+    if(!x) return;
+    var mapa = { despesaId:"id", dpData:"data", dpValor:"valor", dpCategoria:"categoria",
+      dpPagamento:"pagamento", dpDescricao:"descricao", dpOdometro:"odometro" };
+    Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
+    $("tituloDespesa").textContent = "Editar despesa";
+    ir("despesas");
+    window.scrollTo(0,0);
+  }
+});
+/* ---------- calculadora de orçamento ---------- */
+var ultimoOrcamento = null;
+function calcularOrcamento(){
+  var ida = numero("qIda"), volta = numero("qVolta");
+  var retorna = $("qRetorna").checked, cobra = $("qCobraVolta").checked;
+  var kmReal = ida + (retorna ? volta : 0);
+  var kmCobrados = ida + (cobra ? volta : 0);
+  var receitaIda = ida * numero("qPrecoIda");
+  var receitaVolta = cobra ? volta * numero("qPrecoVolta") : 0;
+  var pedagio = numero("qPedagio"), adicional = numero("qAdicional");
+  var frete = receitaIda + receitaVolta;
+  var total = frete + pedagio + adicional;
+  ultimoOrcamento = {
+    numero: dados.seq,
+    data: hojeISO(),
+    cliente: ler("qCliente").trim(), telefone: ler("qTelefone").trim(),
+    origem: ler("qOrigem").trim(), destino: ler("qDestino").trim(),
+    tipoDoc: ler("qTipo"), tempo: ler("qTempo").trim(),
+    ida: ida, volta: volta, retorna: retorna, cobra: cobra,
+    kmReal: kmReal, kmCobrados: kmCobrados, frete: frete,
+    pedagio: pedagio, adicional: adicional, total: total,
+    servicoId: null
+  };
+  $("qResultado").textContent = dinheiro(total);
+  $("qKmReal").textContent = kmReal + " km";
+  $("qKmCobrados").textContent = kmCobrados + " km";
+  $("qReceitaDist").textContent = dinheiro(frete);
+  $("qPedagioRes").textContent = dinheiro(pedagio);
+  $("qAdicionalRes").textContent = dinheiro(adicional);
+  return ultimoOrcamento;
+}
+["qIda","qVolta","qPrecoIda","qPrecoVolta","qPedagio","qAdicional","qCliente","qTelefone","qOrigem","qDestino","qTipo","qTempo"].forEach(function(id){
+  $(id).addEventListener("input", calcularOrcamento);
+  $(id).addEventListener("change", calcularOrcamento);
+});
+$("qRetorna").addEventListener("change", calcularOrcamento);
+$("qCobraVolta").addEventListener("change", calcularOrcamento);
+$("btnCalcular").addEventListener("click", function(){
+  calcularOrcamento();
+  aviso("Orçamento calculado: " + dinheiro(ultimoOrcamento.total));
+});
+
+function mapsLinks(origem, destino){
+  var o = encodeURIComponent(origem||""), d = encodeURIComponent(destino||"");
+  return {
+    origem: "https://www.google.com/maps/search/?api=1&query=" + o,
+    destino: "https://www.google.com/maps/search/?api=1&query=" + d,
+    rota: "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d
+  };
+}
+/* Documento unificado: serve pro orçamento calculado e pros serviços salvos */
+var docAtual = null, docOrigem = "orcamento";
+function docDeServico(x){
+  var c = custosServico(x);
+  var pedagio = Number(x.pedagio||0), adicional = Number(x.adicional||0);
+  return {
+    numero: x.numero || 0, data: x.data,
+    cliente: x.cliente||"", telefone: x.telefone||"",
+    origem: x.origem||"", destino: x.destino||"",
+    tipoDoc: x.tipoDoc || x.tipo || "", tempo: x.tempo || "",
+    distancia: c.km, frete: Number(x.valor||0) - pedagio - adicional,
+    pedagio: pedagio, adicional: adicional, total: Number(x.valor||0),
+    custos: c, servicoId: x.id
+  };
+}
+function docDoOrcamento(){
+  var v = calcularOrcamento();
+  var kmCustos = v.kmReal;
+  var fake = { kmReal: kmCustos, kmPrev: 0, pedagio: v.pedagio };
+  var c = custosServico(fake);
+  return {
+    numero: v.numero, data: v.data,
+    cliente: v.cliente, telefone: v.telefone,
+    origem: v.origem, destino: v.destino,
+    tipoDoc: v.tipoDoc, tempo: v.tempo,
+    distancia: v.kmCobrados, frete: v.frete,
+    pedagio: v.pedagio, adicional: v.adicional, total: v.total,
+    custos: c, servicoId: null
+  };
+}
+function textoOrcamento(d){
+  var m = mapsLinks(d.origem, d.destino);
+  return "R1 FRETES\nORÇAMENTO Nº " + String(d.numero||0).padStart(6,"0") + "\n" +
+    "Data: " + fmtData(d.data) + "\n\n" +
+    "Cliente: " + (d.cliente||"Não informado") + "\n\n" +
+    "PERCURSO\nOrigem: " + (d.origem||"Não informada") + "\nDestino: " + (d.destino||"Não informado") +
+    "\nDistância: " + d.distancia + " km" + (d.tempo ? "\nTempo estimado: " + d.tempo : "") + "\n\n" +
+    "Serviço: " + d.tipoDoc + "\n\n" +
+    "VALORES\nFrete: " + dinheiro(d.frete) + "\nPedágios: " + dinheiro(d.pedagio) +
+    "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n\n" +
+    "Coleta no mapa: " + m.origem + "\nEntrega no mapa: " + m.destino + "\nRota: " + m.rota + "\n\n" +
+    "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Equipe R1!\nR1 Fretes · Conectando Destinos";
+}
+function copiarTexto(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ aviso("Texto copiado!"); }, function(){
+      $("copy-text").value = txt; $("modal-copy").classList.add("show");
+    });
+  } else {
+    $("copy-text").value = txt; $("modal-copy").classList.add("show");
+  }
+}
+function enviarWhats(d){
+  var fone = (d.telefone||"").replace(/\D/g,"");
+  var url = "https://wa.me/" + (fone.length >= 10 ? "55" + fone : "") + "?text=" + encodeURIComponent(textoOrcamento(d));
+  window.open(url, "_blank");
+}
+$("btnCopiarOrc").addEventListener("click", function(){ copiarTexto(textoOrcamento(docDoOrcamento())); });
+$("btnWhatsOrc").addEventListener("click", function(){ enviarWhats(docDoOrcamento()); });
+$("btnDocOrc").addEventListener("click", function(){ docAtual = docDoOrcamento(); docOrigem = "orcamento"; ir("documento"); renderDocumento(); });
+$("btnInternoOrc").addEventListener("click", function(){ docAtual = docDoOrcamento(); docOrigem = "orcamento"; ir("interno"); renderInterno(); });
+$("btnConverter").addEventListener("click", function(){
+  var v = calcularOrcamento();
+  limparServico();
+  var tipoSimples = "Viagem intermunicipal";
+  if(v.tipoDoc.indexOf("Interestadual") >= 0) tipoSimples = "Viagem intermunicipal";
+  if(v.tipoDoc.indexOf("Coletas") >= 0) tipoSimples = "Coleta expressa";
+  if(v.tipoDoc.indexOf("Motofrete") >= 0) tipoSimples = "Motofrete";
+  $("svTipo").value = tipoSimples;
+  $("svCliente").value = v.cliente;
+  $("svTelefone").value = v.telefone;
+  $("svOrigem").value = v.origem;
+  $("svDestino").value = v.destino;
+  $("svKmPrev").value = v.kmReal;
+  $("svKmReal").value = v.kmReal;
+  $("svValor").value = v.total.toFixed(2);
+  $("svStatus").value = "Orçamento";
+  pendenteDoc = { numero: v.numero, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc };
+  ir("servicos");
+  window.scrollTo(0,0);
+  aviso("Orçamento levado pro cadastro de serviço. Confira e toque em Salvar serviço.");
+});
+
+/* ---------- documento do cliente ---------- */
+var IC = {
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  moto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg>',
+  money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15.5 9.2c-.6-1-1.9-1.4-3.5-1.4-2 0-3.4 1-3.4 2.4 0 3.4 7 1.7 7 4.6 0 1.4-1.5 2.4-3.6 2.4-1.7 0-3-.6-3.7-1.6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>',
+  fuel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15M3 21h14M15 10h2a2 2 0 0 1 2 2v4a1.8 1.8 0 0 0 3.6 0V9.5L20 6"/><path d="M8 8h4"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.5 5l1.5 1.5 2.5-2.6a4.2 4.2 0 0 1-5.3 5.6L8 17.7A2.1 2.1 0 0 1 5 14.7z"/></svg>',
+  road: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 9 5M19 19 15 5"/><path d="M12 4v3M12 11v3M12 18v2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8 20h8M10 17h4l.5 3h-5z"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>'
+};
+function renderDocumento(){
+  var d = docAtual; if(!d) return;
+  $("doc-cliente").innerHTML =
+    '<div class="doc-head"><img src="assets/logo-r1.png" alt="Logo R1"><div class="dn"><em>R1</em> FRETES</div>'+
+    '<div class="meta">Orçamento Nº: ' + String(d.numero||0).padStart(6,"0") + '<br>Data: ' + fmtData(d.data) + '</div></div>'+
+    '<div class="doc-sec"><h3>' + IC.user + ' Cliente</h3><div class="body"><b>' + textoSeguro(d.cliente||"Não informado") + '</b>' +
+      (d.telefone ? '<br>' + textoSeguro(d.telefone) : '') + '</div></div>'+
+    '<div class="doc-sec"><h3>' + IC.pin + ' Percurso</h3><div class="body">' +
+      'Origem: <b>' + textoSeguro(d.origem||"—") + '</b><br>Destino: <b>' + textoSeguro(d.destino||"—") + '</b><br>' +
+      'Distância Estimada: <b>' + d.distancia + ' km</b>' +
+      (d.tempo ? '<br>Tempo Estimado: <b>' + textoSeguro(d.tempo) + '</b>' : '') + '</div></div>'+
+    '<div class="doc-sec"><h3>' + IC.moto + ' Serviço</h3><div class="body">' + textoSeguro(d.tipoDoc||"—") + '</div></div>'+
+    '<div class="doc-sec"><h3>' + IC.money + ' Valores do Serviço</h3><div class="body">' +
+      '<div class="doc-line"><span class="lk">' + IC.money + ' Frete:</span><b>' + dinheiro(d.frete) + '</b></div>' +
+      '<div class="doc-line"><span class="lk">' + IC.road + ' Pedágios:</span><b>' + dinheiro(d.pedagio) + '</b></div>' +
+      '<div class="doc-line"><span class="lk">' + IC.plus + ' Adicionais:</span><b>' + dinheiro(d.adicional) + '</b></div></div></div>'+
+    '<div class="doc-total"><div class="l">VALOR TOTAL</div><div class="v">' + dinheiro(d.total) + '</div></div>'+
+    '<div class="doc-foot">Orçamento válido por ' + dados.config.validade + ' dias.<br><b>Obrigado por escolher a Equipe R1!</b></div>';
+  var fotosDoc = midiasDoServico(d.servicoId).filter(function(m){ return m.tipo === "foto"; });
+  if(fotosDoc.length){
+    var sec = document.createElement("div");
+    sec.className = "doc-sec";
+    sec.innerHTML = '<h3>Fotos do serviço</h3><div class="doc-fotos">' + fotosDoc.map(function(m){
+      var src = fotoCache[m.id] || "";
+      if(!src) carregarFoto(m.id, function(){ if(docAtual) renderDocumento(); });
+      return src ? '<img src="' + src + '" alt="Foto do serviço">' : '';
+    }).join("") + '</div>';
+    var rodape = $("doc-cliente").querySelector(".doc-foot");
+    if(rodape) $("doc-cliente").insertBefore(sec, rodape); else $("doc-cliente").appendChild(sec);
+  }
+}
+function baixar(nome, conteudo, tipo){
+  var blob = new Blob([conteudo], {type: tipo || "text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+$("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","exportar","clientes"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
+$("btn-doc-share").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
+$("btn-doc-whats").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
+$("btn-doc-baixar").addEventListener("click", function(){
+  if(!docAtual) return;
+  baixar("orcamento-r1-" + String(docAtual.numero||0).padStart(6,"0") + ".txt", textoOrcamento(docAtual));
+  aviso("Documento do orçamento baixado");
+});
+$("btn-doc-interno").addEventListener("click", function(){ ir("interno"); renderInterno(); });
+
+/* ---------- controle interno ---------- */
+function renderInterno(){
+  var d = docAtual; if(!d) return;
+  var c = d.custos, lucro = d.total - c.total;
+  $("doc-interno").innerHTML =
+    '<div class="ci-badge">CONTROLE INTERNO</div><div class="ci-num">Serviço Nº: ' + String(d.numero||0).padStart(6,"0") + '</div>'+
+    '<div class="ci-card"><h3>' + IC.list + ' Dados do Serviço</h3>'+
+      '<div class="ci-line"><span class="k">' + IC.user + ' Cliente:</span><b>' + textoSeguro(d.cliente||"—") + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.pin + ' Origem:</span><b>' + textoSeguro(d.origem||"—") + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.pin + ' Destino:</span><b>' + textoSeguro(d.destino||"—") + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.road + ' Distância:</span><b>' + c.km + ' km</b></div></div>'+
+    '<div class="ci-card"><h3>' + IC.pin + ' Custos Estimados</h3>'+
+      '<div class="ci-line"><span class="k">' + IC.fuel + ' Combustível:</span><b>' + dinheiro(c.combustivel) + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.wrench + ' Manutenção:</span><b>' + dinheiro(c.manutencao) + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.road + ' Pedágios:</span><b>' + dinheiro(c.pedagios) + '</b></div>'+
+      '<div class="ci-line"><span class="k">' + IC.plus + ' Outros Custos:</span><b>' + dinheiro(c.outros) + '</b></div>'+
+      '<div class="ci-total"><div class="l">CUSTO TOTAL</div><div class="v">' + dinheiro(c.total) + '</div></div></div>'+
+    '<div class="ci-card"><h3>' + IC.trophy + ' Resultado</h3>'+
+      '<div class="ci-line"><span class="k">' + IC.money + ' Valor Cobrado:</span><b>' + dinheiro(d.total) + '</b></div>'+
+      '<div class="ci-lucro"><span>Lucro Estimado:</span><span class="v">' + dinheiro(lucro) + '</span></div>'+
+      '<p class="private">' + IC.lock + ' Informação Privada</p></div>';
+}
+$("btn-interno-voltar").addEventListener("click", function(){ ir("documento"); renderDocumento(); });
+$("btn-interno-doc").addEventListener("click", function(){ ir("documento"); renderDocumento(); });
+
+/* ---------- financeiro ---------- */
+function renderFinanceiro(){
+  var t = totaisGerais();
+  var receber = dados.servicos.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  var lucro = dados.servicos.reduce(function(a,x){ return a + lucroServico(x); }, 0);
+  $("fin-combinado").textContent = dinheiro(t.previsto);
+  $("fin-recebido").textContent = dinheiro(t.recebido);
+  $("fin-despesas").textContent = dinheiro(t.despesas);
+  $("fin-resultado").textContent = dinheiro(t.recebido - t.despesas);
+  $("fin-receber").textContent = dinheiro(receber);
+  $("fin-lucro").textContent = dinheiro(lucro);
+  $("fin-list").innerHTML = dados.servicos.length ? dados.servicos.slice()
+    .sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); })
+    .map(function(x){
+      var c = custosServico(x);
+      return '<div class="item"><div class="itemtop"><strong>' + textoSeguro(x.cliente||"Sem cliente") + '</strong><strong>' + dinheiro(x.valor) + '</strong></div>'+
+        '<small>' + textoSeguro(x.origem||"") + ' → ' + textoSeguro(x.destino||"") + '</small>'+
+        '<div class="itemtop" style="margin-top:6px"><span>Custos estimados</span><strong class="redtxt">' + dinheiro(c.total) + '</strong></div>'+
+        '<div class="itemtop" style="margin-top:4px"><span>Lucro estimado</span><strong class="green">' + dinheiro(Number(x.valor||0) - c.total) + '</strong></div></div>';
+    }).join("") : '<div class="empty">Sem serviços ainda.</div>';
+}
+
+/* ---------- relatórios ---------- */
+function inicioSemana(data){
+  var d = new Date(data + "T12:00:00");
+  var dia = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - dia);
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function renderRelatorio(){
+  var periodo = ler("relPeriodo") || "mes";
+  var agora = hojeISO();
+  var inicio = "0000-00-00", fim = "9999-99-99";
+  if(periodo === "hoje") inicio = fim = agora;
+  if(periodo === "semana") inicio = inicioSemana(agora);
+  if(periodo === "mes") inicio = agora.slice(0,7) + "-01";
+  if(periodo === "ano") inicio = agora.slice(0,4) + "-01-01";
+  var serv = dados.servicos.filter(function(x){ return x.data >= inicio && x.data <= fim; });
+  var desp = dados.despesas.filter(function(x){ return x.data >= inicio && x.data <= fim; });
+  var recebido = serv.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0);
+  var despesas = desp.reduce(function(a,x){ return a + Number(x.valor||0); }, 0);
+  var previsto = serv.reduce(function(a,x){ return a + Number(x.valor||0); }, 0);
+  var receber = serv.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  var concluidos = serv.filter(function(x){ return x.status === "Concluído"; });
+  var km = serv.reduce(function(a,x){ return a + Number(x.kmReal||0); }, 0);
+  var ticket = concluidos.length ? recebido / concluidos.length : 0;
+  $("rRecebido").textContent = dinheiro(recebido);
+  $("rDespesas").textContent = dinheiro(despesas);
+  $("rResultado").textContent = dinheiro(recebido - despesas);
+  $("rPrevisto").textContent = dinheiro(previsto);
+  $("rReceber").textContent = dinheiro(receber);
+  $("rQuantidade").textContent = concluidos.length;
+  $("rKm").textContent = km.toLocaleString("pt-BR") + " km";
+  $("rTicket").textContent = dinheiro(ticket);
+  var categorias = {};
+  desp.forEach(function(x){ categorias[x.categoria] = (categorias[x.categoria]||0) + Number(x.valor||0); });
+  var pares = Object.keys(categorias).map(function(k){ return [k, categorias[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  var maxCat = pares.length ? pares[0][1] : 1;
+  $("rCategorias").innerHTML = pares.length ? pares.map(function(par){
+    var pct = Math.min(100, Math.round(par[1] / maxCat * 100));
+    return '<div class="bar-row"><div class="bl"><span>' + textoSeguro(par[0]) + '</span><b>' + dinheiro(par[1]) + '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+  }).join("") : '<div class="empty">Sem despesas neste período.</div>';
+}
+$("relPeriodo").addEventListener("change", renderRelatorio);
+
+/* ---------- exportar ---------- */
+function renderExportar(){
+  var el = $("exp-list");
+  el.innerHTML = dados.servicos.length ? dados.servicos.slice()
+    .sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); })
+    .map(function(x){
+      return '<div class="ci-card"><div class="ci-line"><span class="k">Nº ' + String(x.numero||0).padStart(6,"0") + ' · ' + textoSeguro(x.cliente||"Sem cliente") + '</span><b>' + dinheiro(x.valor) + '</b></div>'+
+        '<div class="ci-line"><span class="k">' + textoSeguro(x.origem||"") + ' → ' + textoSeguro(x.destino||"") + '</span></div>'+
+        '<div class="btnrow"><button class="btn btn-dark" data-exp="doc" data-id="' + x.id + '">Ver orçamento</button>'+
+        '<button class="btn btn-dark" data-exp="baixar" data-id="' + x.id + '">Baixar documento</button></div></div>';
+    }).join("") : '<div class="empty">Nenhum documento pra exportar ainda.</div>';
+}
+$("exp-list").addEventListener("click", function(e){
+  var b = e.target.closest("[data-exp]"); if(!b) return;
+  var id = b.getAttribute("data-id"), x = null;
+  dados.servicos.forEach(function(s){ if(s.id === id) x = s; });
+  if(!x) return;
+  if(b.getAttribute("data-exp") === "baixar"){
+    baixar("orcamento-r1-" + String(x.numero||0).padStart(6,"0") + ".txt", textoOrcamento(docDeServico(x)));
+    aviso("Documento baixado");
+  } else {
+    docAtual = docDeServico(x); docOrigem = "exportar"; ir("documento"); renderDocumento();
+  }
+});
+function csvServicos(){
+  var cabecalho = ["Data","Hora","Tipo","Cliente","Origem","Destino","Km realizados","Valor combinado","Recebido","Status","Pagamento"];
+  var linhas = dados.servicos.map(function(x){
+    return [x.data, x.hora, x.tipo, x.cliente, x.origem, x.destino, x.kmReal, x.valor, x.recebido, x.status, x.pagamento];
+  });
+  return [cabecalho].concat(linhas).map(function(l){
+    return l.map(function(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }).join(";");
+  }).join("\n");
+}
+$("btn-export-csv").addEventListener("click", function(){
+  baixar("R1_Servicos_" + hojeISO() + ".csv", "\uFEFF" + csvServicos(), "text/csv;charset=utf-8");
+  aviso("Relatório CSV baixado");
+});
+
+/* ---------- ajustes ---------- */
+function carregarConfig(){
+  var c = dados.config;
+  $("cfgMoto").value = c.moto;
+  $("cfgGasolina").value = c.gasolina;
+  $("cfgConsumo").value = c.consumo;
+  $("cfgManutencao").value = c.manutencao;
+  $("cfgDocumentacao").value = c.documentacao;
+  $("cfgMeta").value = c.meta;
+  $("cfgPrecoIda").value = c.precoIda;
+  $("cfgPrecoVolta").value = c.precoVolta;
+  $("cfgValidade").value = c.validade;
+  $("qPrecoIda").value = c.precoIda;
+  $("qPrecoVolta").value = c.precoVolta;
+  motoPreview();
+}
+function motoPreview(){
+  var cons = Number($("cfgConsumo").value) || dados.config.consumo;
+  var gas = Number($("cfgGasolina").value) || dados.config.gasolina;
+  var man = Number($("cfgManutencao").value) || 0;
+  var doc = Number($("cfgDocumentacao").value) || 0;
+  var c100 = cons > 0 ? (100 / cons) * gas + 100 * man + 100 * doc : 0;
+  $("moto-preview").textContent = "Rodar 100 km custa cerca de " + dinheiro(c100) + " (combustível + manutenção + reserva). É esse custo que entra no Controle Interno de cada serviço.";
+}
+["cfgConsumo","cfgGasolina","cfgManutencao","cfgDocumentacao"].forEach(function(id){ $(id).addEventListener("input", motoPreview); });
+$("btnSalvarMoto").addEventListener("click", function(){
+  configAlterada = true;
+  dados.config.moto = ler("cfgMoto");
+  dados.config.gasolina = numero("cfgGasolina");
+  dados.config.consumo = numero("cfgConsumo") || dados.config.consumo;
+  dados.config.manutencao = numero("cfgManutencao");
+  dados.config.documentacao = numero("cfgDocumentacao");
+  dados.config.meta = numero("cfgMeta");
+  salvar();
+  aviso("Configurações da moto salvas!");
+});
+$("btnSalvarPrecos").addEventListener("click", function(){
+  configAlterada = true;
+  dados.config.precoIda = numero("cfgPrecoIda");
+  dados.config.precoVolta = numero("cfgPrecoVolta");
+  dados.config.validade = Math.max(1, Math.round(numero("cfgValidade") || 7));
+  $("qPrecoIda").value = dados.config.precoIda;
+  $("qPrecoVolta").value = dados.config.precoVolta;
+  calcularOrcamento();
+  salvar();
+  aviso("Preços salvos!");
+});
+
+/* ---------- backup ---------- */
+$("btnBackup").addEventListener("click", function(){
+  var copia = JSON.parse(JSON.stringify(dados));
+  copia.midiasDados = {};
+  var promessas = (dados.midias || []).map(function(m){
+    if(m.tipo === "foto"){
+      if(fotoCache[m.id]){ copia.midiasDados[m.id] = fotoCache[m.id]; return Promise.resolve(); }
+      return idbGet("midias", m.id).then(function(u){ if(u) copia.midiasDados[m.id] = u; });
+    }
+    return idbGet("blobs", m.id).then(function(blob){
+      if(!blob || blob.size > 10 * 1024 * 1024) return;
+      return new Promise(function(res){
+        var fr = new FileReader();
+        fr.onload = function(){ copia.midiasDados[m.id] = fr.result; res(); };
+        fr.onerror = function(){ res(); };
+        fr.readAsDataURL(blob);
+      });
+    });
+  });
+  Promise.all(promessas).then(function(){
+    baixar("R1_Fretes_Backup_" + hojeISO() + ".json", JSON.stringify(copia, null, 2), "application/json");
+    aviso("Backup baixado");
+  });
+});
+$("btnCSV").addEventListener("click", function(){
+  baixar("R1_Servicos_" + hojeISO() + ".csv", "\uFEFF" + csvServicos(), "text/csv;charset=utf-8");
+  aviso("CSV baixado");
+});
+$("btnRestaurar").addEventListener("click", function(){ $("arquivoBackup").click(); });
+$("arquivoBackup").addEventListener("change", function(event){
+  var arquivo = event.target.files[0];
+  if(!arquivo) return;
+  var leitor = new FileReader();
+  leitor.onload = function(){
+    try{
+      var novo = JSON.parse(leitor.result);
+      if(!Array.isArray(novo.servicos) || !Array.isArray(novo.despesas) || !novo.config) throw new Error("incompatível");
+      confirmar("Restaurar este backup? Os dados atuais serão substituídos.", function(){
+        var base = dados.config;
+        dados = {
+          servicos: novo.servicos || [],
+          despesas: novo.despesas || [],
+          midias: novo.midias || [],
+          seq: novo.seq || 124,
+          config: Object.assign({}, base, novo.config || {})
+        };
+        dados.servicos.forEach(function(x){ if(x.numero && x.numero >= dados.seq) dados.seq = x.numero + 1; });
+        fotoCache = {};
+        var gravacoes = [];
+        if(novo.midiasDados){
+          Object.keys(novo.midiasDados).forEach(function(mid){
+            var url = novo.midiasDados[mid];
+            var meta = null;
+            dados.midias.forEach(function(m){ if(m.id === mid) meta = m; });
+            if(meta && meta.tipo === "video"){
+              gravacoes.push(fetch(url).then(function(r){ return r.blob(); }).then(function(b){ return idbSet("blobs", mid, b); }).catch(function(){}));
+            } else {
+              fotoCache[mid] = url;
+              gravacoes.push(idbSet("midias", mid, url));
+            }
+          });
+        }
+        Promise.all(gravacoes).then(function(){
+          carregarConfig();
+          salvar();
+          calcularOrcamento();
+          aviso("Backup restaurado!");
+        });
+      });
+    }catch(err){
+      aviso("Não foi possível restaurar. Verifique se o arquivo é um backup válido do R1.");
+    }
+    event.target.value = "";
+  };
+  leitor.readAsText(arquivo);
+});
+
+/* ---------- fotos e vídeos dos serviços ---------- */
+var fotoCache = {}, fotoBuscando = {}, videoCache = {};
+var midiasForm = [], midiasRemovidasForm = [];
+function midiasDoServico(servicoId){
+  if(!servicoId) return [];
+  return (dados.midias || []).filter(function(m){ return m.servicoId === servicoId; });
+}
+function carregarFoto(id, depois){
+  if(fotoCache[id]){ if(depois) depois(); return; }
+  if(fotoBuscando[id]) return;
+  fotoBuscando[id] = true;
+  idbGet("midias", id).then(function(url){
+    fotoBuscando[id] = false;
+    if(url){ fotoCache[id] = url; if(depois) depois(); }
+  });
+}
+function comprimirFoto(arquivo){
+  return new Promise(function(res){
+    var url = URL.createObjectURL(arquivo);
+    var img = new Image();
+    img.onload = function(){
+      var maior = Math.max(img.width, img.height) || 1;
+      var escala = Math.min(1, 1280 / maior);
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * escala);
+      cv.height = Math.round(img.height * escala);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      res(cv.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+$("svFotoInput").addEventListener("change", function(e){
+  var arquivos = Array.prototype.slice.call(e.target.files || []);
+  e.target.value = "";
+  arquivos.forEach(function(arq){
+    comprimirFoto(arq).then(function(dataUrl){
+      if(dataUrl){ midiasForm.push({ tempId: idNovo(), tipo: "foto", dataUrl: dataUrl, nova: true }); renderMidiasForm(); }
+      else aviso("Não foi possível ler essa foto.");
+    });
+  });
+});
+$("svVideoInput").addEventListener("change", function(e){
+  var arq = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!arq) return;
+  midiasForm.push({ tempId: idNovo(), tipo: "video", blob: arq, nova: true });
+  renderMidiasForm();
+  aviso("Vídeo anexado. Ele entra ao salvar o serviço.");
+});
+function renderMidiasForm(){
+  var box = $("svMidias");
+  if(!box) return;
+  if(!midiasForm.length){ box.innerHTML = ""; return; }
+  box.innerHTML = midiasForm.map(function(m, i){
+    var conteudo;
+    if(m.tipo === "foto"){
+      var src = m.nova ? m.dataUrl : (fotoCache[m.id] || "");
+      if(!m.nova && !src) carregarFoto(m.id, renderMidiasForm);
+      conteudo = src ? '<img src="' + src + '" alt="Foto do serviço">' : '<div class="thumb-vazio">Foto</div>';
+    } else {
+      conteudo = '<div class="thumb-vazio">Vídeo</div>';
+    }
+    return '<div class="thumb">' + conteudo + '<span class="ttag">' + (m.tipo === "foto" ? "Foto" : "Vídeo") + '</span>' +
+      '<button type="button" data-midia-rem="' + i + '" aria-label="Remover mídia">×</button></div>';
+  }).join("");
+}
+$("svMidias").addEventListener("click", function(e){
+  var b = e.target.closest("[data-midia-rem]"); if(!b) return;
+  var i = Number(b.getAttribute("data-midia-rem"));
+  var m = midiasForm[i]; if(!m) return;
+  confirmar("Remover esta " + (m.tipo === "foto" ? "foto" : "vídeo") + " do serviço?", function(){
+    midiasForm.splice(i, 1);
+    if(!m.nova) midiasRemovidasForm.push(m.id);
+    renderMidiasForm();
+  });
+});
+function carregarMidiasForm(servicoId){
+  midiasForm = midiasDoServico(servicoId).map(function(m){ return { id: m.id, tipo: m.tipo, nova: false }; });
+  midiasRemovidasForm = [];
+  renderMidiasForm();
+}
+function aplicarMidiasForm(servicoId){
+  midiasRemovidasForm.forEach(function(id){ excluirMidia(id); });
+  midiasRemovidasForm = [];
+  midiasForm.forEach(function(m){
+    if(!m.nova) return;
+    var id = idNovo();
+    dados.midias.push({ id: id, servicoId: servicoId, tipo: m.tipo, criadoEm: new Date().toISOString() });
+    if(m.tipo === "foto"){ fotoCache[id] = m.dataUrl; idbSet("midias", id, m.dataUrl); }
+    else idbSet("blobs", id, m.blob);
+    m.nova = false; m.id = id; delete m.dataUrl; delete m.blob;
+  });
+}
+function excluirMidia(id){
+  dados.midias = (dados.midias || []).filter(function(m){ return m.id !== id; });
+  delete fotoCache[id];
+  if(videoCache[id]){ URL.revokeObjectURL(videoCache[id]); delete videoCache[id]; }
+  idbDel("midias", id);
+  idbDel("blobs", id);
+}
+function removerMidiasDoServico(servicoId){
+  midiasDoServico(servicoId).forEach(function(m){ excluirMidia(m.id); });
+}
+
+/* ---------- clientes (pastas) ---------- */
+function chaveCliente(nome){ return (nome || "").trim().toLowerCase() || "sem cliente"; }
+function nomeCliente(nome){ return (nome || "").trim() || "Sem cliente"; }
+function renderClientes(){
+  var busca = (ler("buscaCliente") || "").toLowerCase();
+  var grupos = {};
+  dados.servicos.forEach(function(x){
+    var k = chaveCliente(x.cliente);
+    if(!grupos[k]) grupos[k] = { nome: nomeCliente(x.cliente), servicos: [] };
+    grupos[k].servicos.push(x);
+  });
+  var chaves = Object.keys(grupos)
+    .filter(function(k){ return grupos[k].nome.toLowerCase().indexOf(busca) >= 0; })
+    .sort(function(a, b){ return grupos[a].nome.localeCompare(grupos[b].nome); });
+  $("listaClientes").innerHTML = chaves.length ? chaves.map(function(k){
+    var g = grupos[k];
+    var total = g.servicos.reduce(function(a, x){ return a + Number(x.valor || 0); }, 0);
+    var servs = g.servicos.slice()
+      .sort(function(a, b){ return (b.data + b.hora).localeCompare(a.data + a.hora); })
+      .map(function(x){
+        var mids = midiasDoServico(x.id);
+        var thumbs = mids.map(function(m){
+          if(m.tipo === "foto"){
+            var src = fotoCache[m.id] || "";
+            if(!src) carregarFoto(m.id, renderClientes);
+            return '<div class="thumb">' + (src ? '<img src="' + src + '" alt="Foto do serviço">' : '<div class="thumb-vazio">Foto</div>') +
+              '<span class="ttag">Foto</span><button type="button" data-midia-del="' + m.id + '" aria-label="Apagar foto">×</button></div>';
+          }
+          return '<div class="thumb"><div class="thumb-vazio">Vídeo</div><span class="ttag">Vídeo</span><button type="button" data-midia-del="' + m.id + '" aria-label="Apagar vídeo">×</button></div>';
+        }).join("");
+        return '<div class="item">' +
+          '<div class="itemtop"><strong>' + textoSeguro(x.tipo) + '</strong><strong>' + dinheiro(x.valor) + '</strong></div>' +
+          '<small>' + fmtData(x.data) + (x.hora ? ' às ' + textoSeguro(x.hora) : '') + ' · ' + textoSeguro(x.origem || "Origem") + ' → ' + textoSeguro(x.destino || "Destino") + '</small><br>' +
+          '<span class="tag' + (x.status === "Concluído" ? ' ok' : '') + '">' + textoSeguro(x.status) + '</span>' +
+          (thumbs ? '<div class="thumbs">' + thumbs + '</div>' : '') +
+          '<div class="btnrow">' +
+            '<button class="btn btn-dark" data-cli="doc" data-id="' + x.id + '">Orçamento</button>' +
+            '<button class="btn btn-dark" data-cli="interno" data-id="' + x.id + '">Interno</button>' +
+          '</div>' +
+          '<div class="btnrow">' +
+            '<button class="btn btn-dark" data-cli="editar" data-id="' + x.id + '">Editar</button>' +
+            '<button class="btn btn-danger" data-cli="excluir" data-id="' + x.id + '">Excluir serviço</button>' +
+          '</div></div>';
+      }).join("");
+    return '<div class="card">' +
+      '<div class="itemtop"><h3 class="ctitle" style="margin:0">' + textoSeguro(g.nome) + '</h3><strong>' + dinheiro(total) + '</strong></div>' +
+      '<small style="color:var(--muted)">' + g.servicos.length + ' serviço(s) na pasta</small>' +
+      servs +
+      '<div class="btnrow"><button class="btn btn-danger" data-pasta-del="' + encodeURIComponent(k) + '">Apagar pasta inteira deste cliente</button></div>' +
+      '</div>';
+  }).join("") : '<div class="empty">Nenhum cliente ainda. Os clientes aparecem aqui automaticamente conforme você cadastra os serviços.</div>';
+}
+$("buscaCliente").addEventListener("input", renderClientes);
+$("listaClientes").addEventListener("click", function(e){
+  var dm = e.target.closest("[data-midia-del]");
+  if(dm){
+    var mid = dm.getAttribute("data-midia-del");
+    confirmar("Apagar esta mídia da pasta do cliente?", function(){
+      excluirMidia(mid); salvar(); renderClientes(); aviso("Mídia apagada.");
+    });
+    return;
+  }
+  var dp = e.target.closest("[data-pasta-del]");
+  if(dp){
+    var chave = decodeURIComponent(dp.getAttribute("data-pasta-del"));
+    confirmar("Apagar a pasta INTEIRA deste cliente? Todos os serviços, fotos e vídeos dele serão apagados. Se quer apagar só alguns itens, cancele e use Ajustes > Escolher o que apagar.", function(){
+      dados.servicos.filter(function(x){ return chaveCliente(x.cliente) === chave; })
+        .forEach(function(x){ removerMidiasDoServico(x.id); });
+      dados.servicos = dados.servicos.filter(function(x){ return chaveCliente(x.cliente) !== chave; });
+      salvar(); renderClientes(); aviso("Pasta do cliente apagada.");
+    });
+    return;
+  }
+  var b = e.target.closest("[data-cli]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-cli");
+  var x = null;
+  dados.servicos.forEach(function(s){ if(s.id === id) x = s; });
+  if(!x) return;
+  if(acao === "doc"){ docAtual = docDeServico(x); docOrigem = "clientes"; ir("documento"); renderDocumento(); }
+  if(acao === "interno"){ docAtual = docDeServico(x); docOrigem = "clientes"; ir("interno"); renderInterno(); }
+  if(acao === "editar") editarServico(x);
+  if(acao === "excluir") confirmar("Deseja excluir este serviço?", function(){
+    removerMidiasDoServico(id);
+    dados.servicos = dados.servicos.filter(function(s){ return s.id !== id; });
+    salvar(); renderClientes(); aviso("Serviço excluído.");
+  });
+});
+
+/* ---------- WhatsApp interno (separado do cliente) ---------- */
+function textoInterno(d){
+  var c = d.custos, lucro = d.total - c.total;
+  return "R1 FRETES — CONTROLE INTERNO (só meu)\n" +
+    "Serviço Nº " + String(d.numero || 0).padStart(6, "0") + " · " + fmtData(d.data) + "\n" +
+    "Cliente: " + (d.cliente || "—") + "\n" +
+    "Origem: " + (d.origem || "—") + "\nDestino: " + (d.destino || "—") + "\n" +
+    "Distância: " + c.km + " km\n\n" +
+    "CUSTOS\nCombustível: " + dinheiro(c.combustivel) + "\nManutenção: " + dinheiro(c.manutencao) +
+    "\nPedágios: " + dinheiro(c.pedagios) + "\nOutros custos: " + dinheiro(c.outros) +
+    "\nCusto total: " + dinheiro(c.total) + "\n\n" +
+    "Valor cobrado: " + dinheiro(d.total) + "\nLucro estimado: " + dinheiro(lucro);
+}
+$("btn-interno-whats").addEventListener("click", function(){
+  if(!docAtual) return;
+  window.open("https://wa.me/?text=" + encodeURIComponent(textoInterno(docAtual)), "_blank");
+});
+
+/* ---------- limpeza seletiva: escolher o que apagar ---------- */
+function marcados(classe){
+  var els = document.querySelectorAll("." + classe + ":checked");
+  var vals = [];
+  for(var i = 0; i < els.length; i++) vals.push(els[i].value);
+  return vals;
+}
+function atualizarContadoresLimpeza(){
+  var grupos = [
+    { classe: "limp-cli", count: "limp-clientes-count", btn: "btnDelClientesSel", um: "1 cliente marcado.", muitos: " clientes marcados." },
+    { classe: "limp-srv", count: "limp-servicos-count", btn: "btnDelServicosSel", um: "1 serviço marcado.", muitos: " serviços marcados." },
+    { classe: "limp-desp", count: "limp-despesas-count", btn: "btnDelDespesasSel", um: "1 despesa marcada.", muitos: " despesas marcadas." },
+    { classe: "limp-mid", count: "limp-midias-count", btn: "btnDelMidiasSel", um: "1 foto/vídeo marcado.", muitos: " fotos/vídeos marcados." }
+  ];
+  grupos.forEach(function(g){
+    var n = marcados(g.classe).length;
+    var cEl = $(g.count), bEl = $(g.btn);
+    if(cEl) cEl.textContent = n === 0 ? cEl.getAttribute("data-vazio") || cEl.textContent : (n === 1 ? g.um : n + g.muitos);
+    if(bEl) bEl.disabled = n === 0;
+  });
+}
+function renderLimpeza(){
+  /* clientes agrupados */
+  var grupos = {};
+  dados.servicos.forEach(function(x){
+    var k = chaveCliente(x.cliente);
+    if(!grupos[k]) grupos[k] = { nome: nomeCliente(x.cliente), servicos: [] };
+    grupos[k].servicos.push(x);
+  });
+  var chaves = Object.keys(grupos).sort(function(a, b){ return grupos[a].nome.localeCompare(grupos[b].nome); });
+  $("limp-clientes-count").setAttribute("data-vazio", "Nenhum cliente marcado.");
+  $("limp-clientes").innerHTML = chaves.length ? chaves.map(function(k){
+    var g = grupos[k];
+    var total = g.servicos.reduce(function(a, x){ return a + Number(x.valor || 0); }, 0);
+    return '<label class="sel-item"><input type="checkbox" class="limp-cli" value="' + textoSeguro(encodeURIComponent(k)) + '">' +
+      '<span class="sel-info"><strong>' + textoSeguro(g.nome) + '</strong>' +
+      '<small>' + g.servicos.length + ' serviço(s) na pasta · Total ' + dinheiro(total) + ' · apaga a pasta inteira</small></span></label>';
+  }).join("") : '<div class="empty">Nenhum cliente ainda.</div>';
+
+  /* serviços */
+  var servs = dados.servicos.slice().sort(function(a, b){ return (b.data + b.hora).localeCompare(a.data + a.hora); });
+  $("limp-servicos-count").setAttribute("data-vazio", "Nenhum serviço marcado.");
+  $("limp-servicos").innerHTML = servs.length ? servs.map(function(x){
+    var nMid = midiasDoServico(x.id).length;
+    return '<label class="sel-item"><input type="checkbox" class="limp-srv" value="' + x.id + '">' +
+      '<span class="sel-info"><strong>' + textoSeguro(x.tipo) + ' · ' + dinheiro(x.valor) + '</strong>' +
+      '<small>' + fmtData(x.data) + (x.hora ? ' às ' + textoSeguro(x.hora) : '') + ' · ' + textoSeguro(x.cliente || "Sem cliente") + '<br>' +
+      textoSeguro(x.origem || "Origem") + ' → ' + textoSeguro(x.destino || "Destino") + ' · ' + textoSeguro(x.status) + (nMid ? ' · ' + nMid + ' foto(s)/vídeo(s) vão junto' : '') + '</small></span></label>';
+  }).join("") : '<div class="empty">Nenhum serviço ainda.</div>';
+
+  /* despesas */
+  var desps = dados.despesas.slice().sort(function(a, b){ return b.data.localeCompare(a.data); });
+  $("limp-despesas-count").setAttribute("data-vazio", "Nenhuma despesa marcada.");
+  $("limp-despesas").innerHTML = desps.length ? desps.map(function(x){
+    return '<label class="sel-item"><input type="checkbox" class="limp-desp" value="' + x.id + '">' +
+      '<span class="sel-info"><strong>' + textoSeguro(x.categoria) + ' · ' + dinheiro(x.valor) + '</strong>' +
+      '<small>' + fmtData(x.data) + ' · ' + textoSeguro(x.descricao || "Sem descrição") + ' · ' + textoSeguro(x.pagamento) + '</small></span></label>';
+  }).join("") : '<div class="empty">Nenhuma despesa lançada.</div>';
+
+  renderLimpezaMidias();
+  atualizarContadoresLimpeza();
+}
+function renderLimpezaMidias(){
+  var box = $("limp-midias");
+  if(!box) return;
+  $("limp-midias-count").setAttribute("data-vazio", "Nenhuma foto ou vídeo marcado.");
+  var mids = (dados.midias || []).slice();
+  if(!mids.length){ box.innerHTML = '<div class="empty">Nenhuma foto ou vídeo salvo.</div>'; atualizarContadoresLimpeza(); return; }
+  var marcadosAntes = {};
+  marcados("limp-mid").forEach(function(id){ marcadosAntes[id] = true; });
+  box.innerHTML = mids.map(function(m){
+    var serv = null;
+    dados.servicos.forEach(function(s){ if(s.id === m.servicoId) serv = s; });
+    var titulo = serv ? (serv.tipo + ' · ' + (serv.cliente || "Sem cliente")) : "Serviço não encontrado";
+    var detalhe = serv ? (fmtData(serv.data) + (serv.hora ? ' às ' + textoSeguro(serv.hora) : '')) : "";
+    var thumb;
+    if(m.tipo === "foto"){
+      var src = fotoCache[m.id] || "";
+      if(!src) carregarFoto(m.id, renderLimpezaMidias);
+      thumb = src ? '<img class="sel-thumb" src="' + src + '" alt="Foto do serviço">' : '<span class="sel-thumb-vazio">Foto</span>';
+    } else {
+      thumb = '<span class="sel-thumb-vazio">Vídeo</span>';
+    }
+    return '<label class="sel-item"><input type="checkbox" class="limp-mid" value="' + m.id + '"' + (marcadosAntes[m.id] ? ' checked' : '') + '>' + thumb +
+      '<span class="sel-info"><strong>' + (m.tipo === "foto" ? "Foto" : "Vídeo") + ' · ' + textoSeguro(titulo) + '</strong>' +
+      '<small>' + textoSeguro(detalhe) + ' · o serviço continua salvo, só esta mídia sai</small></span></label>';
+  }).join("");
+  atualizarContadoresLimpeza();
+}
+$("view-limpeza").addEventListener("change", function(e){
+  if(e.target && ("" + e.target.className).indexOf("limp-") === 0) atualizarContadoresLimpeza();
+});
+$("view-limpeza").addEventListener("click", function(e){
+  var todos = e.target.closest("[data-limp-todos]");
+  var nenhum = e.target.closest("[data-limp-nenhum]");
+  var mapa = { clientes: "limp-cli", servicos: "limp-srv", despesas: "limp-desp", midias: "limp-mid" };
+  if(todos){
+    var classeT = mapa[todos.getAttribute("data-limp-todos")];
+    document.querySelectorAll("." + classeT).forEach(function(c){ c.checked = true; });
+    atualizarContadoresLimpeza();
+  }
+  if(nenhum){
+    var classeN = mapa[nenhum.getAttribute("data-limp-nenhum")];
+    document.querySelectorAll("." + classeN).forEach(function(c){ c.checked = false; });
+    atualizarContadoresLimpeza();
+  }
+});
+$("btnDelClientesSel").addEventListener("click", function(){
+  var sel = marcados("limp-cli").map(function(v){ return decodeURIComponent(v); });
+  if(!sel.length){ aviso("Marque pelo menos um cliente pra apagar."); return; }
+  var nServ = dados.servicos.filter(function(x){ return sel.indexOf(chaveCliente(x.cliente)) >= 0; }).length;
+  confirmar("Apagar " + sel.length + " cliente(s) marcado(s)? Isso apaga " + nServ + " serviço(s), com as fotos e vídeos deles. Os clientes NÃO marcados ficam salvos.", function(){
+    sel.forEach(function(chave){
+      dados.servicos.filter(function(x){ return chaveCliente(x.cliente) === chave; })
+        .forEach(function(x){ removerMidiasDoServico(x.id); });
+    });
+    dados.servicos = dados.servicos.filter(function(x){ return sel.indexOf(chaveCliente(x.cliente)) < 0; });
+    salvar(); renderLimpeza(); aviso(sel.length + " cliente(s) apagado(s). O resto ficou salvo.");
+  });
+});
+$("btnDelServicosSel").addEventListener("click", function(){
+  var sel = marcados("limp-srv");
+  if(!sel.length){ aviso("Marque pelo menos um serviço pra apagar."); return; }
+  confirmar("Apagar " + sel.length + " serviço(s) marcado(s), com as fotos e vídeos deles? Os serviços NÃO marcados ficam salvos.", function(){
+    sel.forEach(function(id){ removerMidiasDoServico(id); });
+    dados.servicos = dados.servicos.filter(function(x){ return sel.indexOf(x.id) < 0; });
+    salvar(); renderLimpeza(); aviso(sel.length + " serviço(s) apagado(s). O resto ficou salvo.");
+  });
+});
+$("btnDelDespesasSel").addEventListener("click", function(){
+  var sel = marcados("limp-desp");
+  if(!sel.length){ aviso("Marque pelo menos uma despesa pra apagar."); return; }
+  confirmar("Apagar " + sel.length + " despesa(s) marcada(s)? As despesas NÃO marcadas ficam salvas.", function(){
+    dados.despesas = dados.despesas.filter(function(x){ return sel.indexOf(x.id) < 0; });
+    salvar(); renderLimpeza(); aviso(sel.length + " despesa(s) apagada(s). O resto ficou salvo.");
+  });
+});
+$("btnDelMidiasSel").addEventListener("click", function(){
+  var sel = marcados("limp-mid");
+  if(!sel.length){ aviso("Marque pelo menos uma foto ou vídeo pra apagar."); return; }
+  confirmar("Apagar " + sel.length + " foto(s)/vídeo(s) marcado(s)? Os serviços continuam salvos e as mídias NÃO marcadas ficam guardadas.", function(){
+    sel.forEach(function(id){ excluirMidia(id); });
+    salvar(); renderLimpeza(); aviso(sel.length + " foto(s)/vídeo(s) apagado(s). O resto ficou salvo.");
+  });
+});
+
+/* ---------- limpeza e espaço ---------- */
+$("btnLimparMidias").addEventListener("click", function(){
+  confirmar("Apagar TODAS as fotos e vídeos de todos os serviços? Os serviços continuam salvos.", function(){
+    (dados.midias || []).slice().forEach(function(m){ excluirMidia(m.id); });
+    dados.midias = [];
+    fotoCache = {}; videoCache = {};
+    idbLimpar("midias"); idbLimpar("blobs");
+    salvar(); aviso("Fotos e vídeos apagados.");
+  });
+});
+$("btnApagarTudo").addEventListener("click", function(){
+  confirmar("Apagar TODOS os dados do aplicativo (serviços, despesas, fotos, vídeos e configurações)? Não dá pra desfazer.", function(){
+    dados = {
+      servicos: [], despesas: [], midias: [], seq: 124,
+      config: { moto: "Yamaha FZ25 2021", gasolina: 6.62, consumo: 25, manutencao: 0.35, documentacao: 0.028, meta: 250, precoIda: 1.80, precoVolta: 0.80, validade: 7 }
+    };
+    fotoCache = {}; videoCache = {};
+    idbLimpar("midias"); idbLimpar("blobs");
+    carregarConfig();
+    limparServico();
+    limparDespesa();
+    salvar();
+    calcularOrcamento();
+    aviso("Todos os dados foram apagados.");
+    ir("menu");
+  });
+});
+
+/* ---------- inicialização ---------- */
+$("svData").value = hojeISO();
+$("svHora").value = horaAtual();
+$("dpData").value = hojeISO();
+/* Pede ao sistema pra não apagar os dados salvos por falta de espaço/uso. */
+if(navigator.storage && navigator.storage.persist){
+  navigator.storage.persist().catch(function(){});
+}
+function mesclarListas(atual, salvo){
+  var mapa = {};
+  (salvo || []).forEach(function(x){ if(x && x.id) mapa[x.id] = x; });
+  (atual || []).forEach(function(x){ if(x && x.id) mapa[x.id] = x; });
+  return Object.keys(mapa).map(function(k){ return mapa[k]; });
+}
+idbGet("estado", "dados").then(function(salvo){
+  if(salvo && Array.isArray(salvo.servicos)){
+    var base = dados.config;
+    if(cargaPendente){
+      /* O usuário salvou algo antes de a carga terminar: junta o que estava
+         guardado com o estado atual, sem perder nenhum dos dois lados. */
+      dados = {
+        servicos: mesclarListas(dados.servicos, salvo.servicos),
+        despesas: mesclarListas(dados.despesas, salvo.despesas),
+        midias: mesclarListas(dados.midias, salvo.midias),
+        seq: Math.max(dados.seq || 124, salvo.seq || 124),
+        config: configAlterada ? Object.assign({}, base, dados.config) : Object.assign({}, base, salvo.config || {})
+      };
+    } else {
+      dados = {
+        servicos: salvo.servicos || [],
+        despesas: salvo.despesas || [],
+        midias: salvo.midias || [],
+        seq: salvo.seq || 124,
+        config: Object.assign({}, base, salvo.config || {})
+      };
+    }
+  }
+  cargaPronta = true;
+  carregarConfig();
+  atualizarTudo();
+  calcularOrcamento();
+  if(cargaPendente){ cargaPendente = false; gravarEstado(); }
+});
+</script>
+</body>
+</html>
