@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="R1 Fretes">
-<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,10 +235,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
 <!-- ======= TELA DE INÍCIO ======= -->
 <div id="splash">
   <div class="inner">
-    <img class="bg" src="assets/moto-hero.webp" alt="Moto esportiva preta com detalhes vermelhos em uma cidade à noite">
+    <img class="bg" src="moto-hero.webp" alt="Moto esportiva preta com detalhes vermelhos em uma cidade à noite">
     <div class="shade"></div>
     <div class="content">
-      <img class="logo" src="assets/logo-r1.png" alt="Logo R1">
+      <img class="logo" src="logo-r1.png" alt="Logo R1">
       <div class="s-name"><em>R1</em> FRETES</div>
       <div class="s-tag">Fretes, Entregas e Transporte</div>
       <div class="grow"></div>
@@ -257,7 +257,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <section class="view" id="view-menu">
     <div class="topbar">
       <button class="icon-btn" data-go="inicio" aria-label="Visão geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="title" style="display:flex;justify-content:center"><img class="tlogo" src="assets/logo-r1.png" alt="R1 Fretes"></div>
+      <div class="title" style="display:flex;justify-content:center"><img class="tlogo" src="logo-r1.png" alt="R1 Fretes"></div>
       <button class="icon-btn" data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z"/></svg></button>
     </div>
     <div class="brand" style="padding-top:0">
@@ -568,7 +568,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <!-- ======= CONTROLE INTERNO ======= -->
   <section class="view" id="view-interno">
     <div class="topbar"><button class="icon-btn" id="btn-interno-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Interno</div><div class="spacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
-    <div class="brand" style="padding-top:0"><img src="assets/logo-r1.png" alt="Logo R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
+    <div class="brand" style="padding-top:0"><img src="logo-r1.png" alt="Logo R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
     <div id="doc-interno"></div>
     <button class="btn btn-dark" id="btn-interno-doc">Ver Orçamento do Cliente</button>
     <button class="btn btn-green" id="btn-interno-whats">Enviar no meu WhatsApp (interno)</button>
@@ -1350,7 +1350,7 @@ var IC = {
 function renderDocumento(){
   var d = docAtual; if(!d) return;
   $("doc-cliente").innerHTML =
-    '<div class="doc-head"><img src="assets/logo-r1.png" alt="Logo R1"><div class="dn"><em>R1</em> FRETES</div>'+
+    '<div class="doc-head"><img src="logo-r1.png" alt="Logo R1"><div class="dn"><em>R1</em> FRETES</div>'+
     '<div class="meta">Orçamento Nº: ' + String(d.numero||0).padStart(6,"0") + '<br>Data: ' + fmtData(d.data) + '</div></div>'+
     '<div class="doc-sec"><h3>' + IC.user + ' Cliente</h3><div class="body"><b>' + textoSeguro(d.cliente||"Não informado") + '</b>' +
       (d.telefone ? '<br>' + textoSeguro(d.telefone) : '') + '</div></div>'+
