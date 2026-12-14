@@ -285,6 +285,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
         Controle Financeiro
       </button>
+      <button class="menu-card" data-go="lojas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>
+        Diárias e Lojas
+      </button>
       <button class="menu-card" data-go="ajustes" data-ajuste="moto">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z"/></svg>
         Configurações da Moto
@@ -480,8 +484,12 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Outro</option>
             </select>
           </div>
-          <div class="field full"><label>Descrição</label><input id="dpDescricao" placeholder="Ex.: Abastecimento gasolina"></div>
-          <div class="field full"><label>Odômetro (opcional)</label><input type="number" id="dpOdometro" min="0" placeholder="Quilometragem da moto"></div>
+          <div class="field full"><label>O que foi</label><select id="dpTipo"></select></div>
+          <div class="field full"><label>Observação — o que foi feito</label><input id="dpDescricao" placeholder="Ex.: Troquei o óleo e o filtro"></div>
+          <div class="field"><label>Odômetro / km da moto</label><input type="number" id="dpOdometro" min="0" placeholder="Ex.: 20500"></div>
+          <div class="field"><label>Litros (só combustível)</label><input type="number" id="dpLitros" min="0" step="0.01" placeholder="Ex.: 10,5"></div>
+          <div class="field"><label>Próxima troca no km (opcional)</label><input type="number" id="dpProximaKm" min="0" placeholder="Ex.: 21500"></div>
+          <div class="field"><label>Próxima troca na data (opcional)</label><input type="date" id="dpProximaData"></div>
         </div>
         <div class="btnrow">
           <button class="btn btn-red" type="submit">Salvar despesa</button>
@@ -489,6 +497,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
         </div>
       </form>
       <div class="note">Registre aqui somente despesas efetivamente pagas. Custos estimados por quilômetro não são lançados automaticamente.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Próximas manutenções</h3>
+      <div id="alertasManutencao"></div>
     </div>
     <div class="card">
       <h3 class="ctitle">Histórico de despesas</h3>
@@ -576,6 +588,84 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <p class="note">Este controle é só seu: tem custos e lucro. O envio acima é separado do WhatsApp do cliente — não mande este pro cliente.</p>
   </section>
 
+
+  <!-- ======= DIÁRIAS E LOJAS ======= -->
+  <section class="view" id="view-lojas">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Diárias e Lojas</div><div class="spacer"></div></div>
+    <p style="color:var(--muted);font-size:14.5px;margin:2px 0 12px;line-height:1.55">Controle seu, de autônomo: diária, entregas, extras e o que cada loja ainda tem que te pagar. Separado dos fretes.</p>
+    <div class="card">
+      <div class="field" style="margin:0"><label>Período</label>
+        <select id="ljPeriodo">
+          <option value="hoje">Hoje</option>
+          <option value="semana">Esta semana</option>
+          <option value="mes" selected>Este mês</option>
+          <option value="tudo">Todo o período</option>
+        </select>
+      </div>
+      <div class="dstats" style="margin-top:12px">
+        <div class="dstat"><small>A receber das lojas</small><strong class="redtxt" id="ljReceber">R$ 0,00</strong></div>
+        <div class="dstat"><small>Já recebido</small><strong class="green" id="ljRecebido">R$ 0,00</strong></div>
+        <div class="dstat"><small>Entregas no período</small><strong id="ljEntregas">0</strong></div>
+        <div class="dstat"><small>Diárias no período</small><strong id="ljDiarias">0</strong></div>
+      </div>
+      <h3 class="ctitle" style="margin-top:16px">Quem me deve</h3>
+      <div id="ljQuemDeve"></div>
+      <div class="field full" style="margin-top:12px"><label>Minha chave Pix (vai na cobrança do WhatsApp)</label><input id="ljPix" placeholder="Sua chave Pix"></div>
+      <div class="btnrow">
+        <button class="btn btn-dark" type="button" id="btnSalvarPix">Salvar chave Pix</button>
+        <button class="btn btn-red" type="button" id="btnFecharPeriodo">Marcar período como recebido</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle" id="tituloLancLoja">Registrar entrega</h3>
+      <form id="formLancLoja">
+        <input type="hidden" id="ljLancId">
+        <div class="fgrid">
+          <div class="field"><label>Data</label><input type="date" id="ljData" required></div>
+          <div class="field"><label>Loja</label><select id="ljLoja"></select></div>
+          <div class="field"><label>Tipo</label>
+            <select id="ljTipo"><option>Entrega</option><option>Diária</option></select>
+          </div>
+          <div class="field"><label>Valor (R$)</label><input type="number" id="ljValor" min="0" step="0.01" required></div>
+          <div class="field"><label>Extra chuva/espera/retorno (R$)</label><input type="number" id="ljExtra" min="0" step="0.01" value="0"></div>
+          <div class="field"><label>Já recebi (R$)</label><input type="number" id="ljRecebidoValor" min="0" step="0.01" value="0"></div>
+          <div class="field full"><label>Observação</label><input id="ljObs" placeholder="Ex.: Entrega no bairro tal, pagou na hora"></div>
+          <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ljIncluirDiaria" style="width:auto"> Incluir a diária desta loja neste dia (se ainda não tiver)</label></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit">Salvar</button>
+          <button class="btn btn-dark" type="button" id="btnLimparLancLoja">Limpar</button>
+        </div>
+        <div class="note">Se já recebeu tudo, coloque o valor total em “Já recebi”. Se ficou para depois, deixe 0 e ele entra no “Quem me deve”.</div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle" id="tituloLoja">Cadastrar loja</h3>
+      <form id="formLoja">
+        <input type="hidden" id="lojaId">
+        <div class="fgrid">
+          <div class="field"><label>Nome da loja</label><input id="lojaNome" required placeholder="Ex.: Pizzaria do Centro"></div>
+          <div class="field"><label>WhatsApp da loja</label><input id="lojaTelefone" placeholder="(18) 99999-9999"></div>
+          <div class="field"><label>Diária (R$)</label><input type="number" id="lojaDiaria" min="0" step="0.01" value="0"></div>
+          <div class="field"><label>Valor por entrega (R$)</label><input type="number" id="lojaValorEntrega" min="0" step="0.01" value="0"></div>
+          <div class="field full"><label>Observação</label><input id="lojaObs" placeholder="Ex.: Acerto toda segunda"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit">Salvar loja</button>
+          <button class="btn btn-dark" type="button" id="btnLimparLoja">Limpar</button>
+        </div>
+      </form>
+      <div id="listaLojas" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="ctitle">Lançamentos do período</h3>
+      <div id="listaLancLoja"></div>
+    </div>
+  </section>
+
   <!-- ======= FINANCEIRO ======= -->
   <section class="view" id="view-financeiro">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Financeiro</div><div class="spacer"></div></div>
@@ -586,6 +676,11 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <div class="dstat"><small>Resultado realizado</small><strong id="fin-resultado">R$ 0,00</strong></div>
       <div class="dstat"><small>A receber</small><strong id="fin-receber">R$ 0,00</strong></div>
       <div class="dstat"><small>Lucro estimado (serviços)</small><strong class="green" id="fin-lucro">R$ 0,00</strong></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3 class="ctitle">Entrada, gasto e o que sobrou</h3>
+      <div id="fin-resumo-periodos"></div>
+      <p class="note">Entrada = fretes recebidos + diárias e entregas recebidas. Gasto = despesas lançadas.</p>
     </div>
     <div class="card" style="margin-top:12px">
       <h3 class="ctitle">Por serviço</h3>
@@ -618,6 +713,15 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="dstat"><small>Serviços concluídos</small><strong id="rQuantidade">0</strong></div>
         <div class="dstat"><small>Km realizados</small><strong id="rKm">0 km</strong></div>
         <div class="dstat"><small>Ticket médio recebido</small><strong id="rTicket">R$ 0,00</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Diárias e lojas no período</h3>
+      <div class="dstats">
+        <div class="dstat"><small>Recebido das lojas</small><strong class="green" id="rLojaRecebido">R$ 0,00</strong></div>
+        <div class="dstat"><small>A receber das lojas</small><strong class="redtxt" id="rLojaReceber">R$ 0,00</strong></div>
+        <div class="dstat"><small>Entregas</small><strong id="rLojaEntregas">0</strong></div>
+        <div class="dstat"><small>Diárias</small><strong id="rLojaDiarias">0</strong></div>
       </div>
     </div>
     <div class="card">
@@ -808,6 +912,8 @@ function idNovo(){ return Date.now().toString(36)+Math.random().toString(36).sli
 var dados = {
   servicos: [],
   despesas: [],
+  lojas: [],
+  lojaLancamentos: [],
   midias: [],
   seq: 124,
   config: {
@@ -819,7 +925,8 @@ var dados = {
     meta: 250,
     precoIda: 1.80,
     precoVolta: 0.80,
-    validade: 7
+    validade: 7,
+    pix: ""
   }
 };
 /* Serviço de exemplo, igual ao da imagem: Assis-SP → São Paulo-SP */
@@ -969,6 +1076,7 @@ function ir(pagina){
   if(pagina === "financeiro") renderFinanceiro();
   if(pagina === "clientes") renderClientes();
   if(pagina === "limpeza") renderLimpeza();
+  if(pagina === "lojas") renderLojas();
   window.scrollTo(0,0);
 }
 document.addEventListener("click", function(e){
@@ -990,21 +1098,22 @@ function atualizarTudo(){
   renderServicos();
   renderDespesas();
   renderRelatorio();
+  if(typeof renderLojas === "function") renderLojas();
 }
 
 /* ---------- tela de início / visão geral ---------- */
 function totaisGerais(){
   var s = dados.servicos, d = dados.despesas;
   return {
-    recebido: s.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0),
+    recebido: s.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0) + lojaTotais().recebido,
     despesas: d.reduce(function(a,x){ return a + Number(x.valor||0); }, 0),
-    previsto: s.reduce(function(a,x){ return a + Number(x.valor||0); }, 0),
+    previsto: s.reduce(function(a,x){ return a + Number(x.valor||0); }, 0) + lojaTotais().total,
     km: s.reduce(function(a,x){ return a + Number(x.kmReal||0); }, 0)
   };
 }
 function atualizarInicio(){
   var s = dados.servicos, t = totaisGerais();
-  var receber = s.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  var receber = s.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0) + lojaTotais().receber;
   $("today").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
   $("sRecebido").textContent = dinheiro(t.recebido);
   $("sDespesas").textContent = dinheiro(t.despesas);
@@ -1147,6 +1256,10 @@ function limparDespesa(){
   $("formDespesa").reset();
   $("despesaId").value = "";
   $("dpData").value = hojeISO();
+$("ljData").value = hojeISO();
+$("ljIncluirDiaria").checked = true;
+atualizarTiposDespesa("");
+  atualizarTiposDespesa("");
   $("tituloDespesa").textContent = "Lançar despesa";
 }
 $("btnLimparDespesa").addEventListener("click", limparDespesa);
@@ -1156,8 +1269,9 @@ $("formDespesa").addEventListener("submit", function(e){
   var item = {
     id: id || idNovo(),
     data: ler("dpData"), valor: numero("dpValor"),
-    categoria: ler("dpCategoria"), pagamento: ler("dpPagamento"),
-    descricao: ler("dpDescricao").trim(), odometro: numero("dpOdometro")
+    categoria: ler("dpCategoria"), tipo: ler("dpTipo"), pagamento: ler("dpPagamento"),
+    descricao: ler("dpDescricao").trim(), odometro: numero("dpOdometro"),
+    litros: numero("dpLitros"), proximaKm: numero("dpProximaKm"), proximaData: ler("dpProximaData")
   };
   var index = dados.despesas.findIndex(function(x){ return x.id === id; });
   if(index >= 0) dados.despesas[index] = item; else dados.despesas.push(item);
@@ -1166,13 +1280,17 @@ $("formDespesa").addEventListener("submit", function(e){
   aviso("Despesa registrada!");
 });
 function renderDespesas(){
+  renderAlertasManutencao();
   var lista = dados.despesas.slice().sort(function(a,b){ return b.data.localeCompare(a.data); });
   $("listaDespesas").innerHTML = lista.length ? lista.map(function(x){
     return '<div class="item">'+
-      '<div class="itemtop"><strong>'+textoSeguro(x.categoria)+'</strong><strong class="redtxt">'+dinheiro(x.valor)+'</strong></div>'+
+      '<div class="itemtop"><strong>'+textoSeguro(x.categoria+(x.tipo?" - "+x.tipo:""))+'</strong><strong class="redtxt">'+dinheiro(x.valor)+'</strong></div>'+
       '<small>'+fmtData(x.data)+' · '+textoSeguro(x.pagamento)+'</small>'+
-      '<p>'+textoSeguro(x.descricao||"Sem descrição")+'</p>'+
-      (x.odometro ? '<small>Odômetro: '+x.odometro+' km</small>' : '')+
+      '<p>'+textoSeguro(x.descricao||"Sem observação")+'</p>'+
+      (x.odometro ? '<small>Km da moto: '+x.odometro+' km</small><br>' : '')+
+      (x.litros ? '<small>Litros: '+x.litros+'</small><br>' : '')+
+      (x.proximaKm ? '<small>Próxima troca: '+x.proximaKm+' km</small><br>' : '')+
+      (x.proximaData ? '<small>Próxima troca: '+fmtData(x.proximaData)+'</small><br>' : '')+
       '<div class="btnrow">'+
         '<button class="btn btn-dark" data-desp="editar" data-id="'+x.id+'">Editar</button>'+
         '<button class="btn btn-danger" data-desp="excluir" data-id="'+x.id+'">Excluir</button>'+
@@ -1191,8 +1309,10 @@ $("listaDespesas").addEventListener("click", function(e){
     dados.despesas.forEach(function(d){ if(d.id === id) x = d; });
     if(!x) return;
     var mapa = { despesaId:"id", dpData:"data", dpValor:"valor", dpCategoria:"categoria",
-      dpPagamento:"pagamento", dpDescricao:"descricao", dpOdometro:"odometro" };
+      dpPagamento:"pagamento", dpDescricao:"descricao", dpOdometro:"odometro",
+      dpLitros:"litros", dpProximaKm:"proximaKm", dpProximaData:"proximaData" };
     Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
+    atualizarTiposDespesa(x.tipo || "");
     $("tituloDespesa").textContent = "Editar despesa";
     ir("despesas");
     window.scrollTo(0,0);
@@ -1424,7 +1544,7 @@ $("btn-interno-doc").addEventListener("click", function(){ ir("documento"); rend
 /* ---------- financeiro ---------- */
 function renderFinanceiro(){
   var t = totaisGerais();
-  var receber = dados.servicos.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  var receber = dados.servicos.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0) + lojaTotais().receber;
   var lucro = dados.servicos.reduce(function(a,x){ return a + lucroServico(x); }, 0);
   $("fin-combinado").textContent = dinheiro(t.previsto);
   $("fin-recebido").textContent = dinheiro(t.recebido);
@@ -1432,6 +1552,7 @@ function renderFinanceiro(){
   $("fin-resultado").textContent = dinheiro(t.recebido - t.despesas);
   $("fin-receber").textContent = dinheiro(receber);
   $("fin-lucro").textContent = dinheiro(lucro);
+  renderResumoPeriodos();
   $("fin-list").innerHTML = dados.servicos.length ? dados.servicos.slice()
     .sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); })
     .map(function(x){
@@ -1460,10 +1581,15 @@ function renderRelatorio(){
   if(periodo === "ano") inicio = agora.slice(0,4) + "-01-01";
   var serv = dados.servicos.filter(function(x){ return x.data >= inicio && x.data <= fim; });
   var desp = dados.despesas.filter(function(x){ return x.data >= inicio && x.data <= fim; });
-  var recebido = serv.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0);
+  var lj = lojaTotais(inicio, fim);
+  var recebido = serv.reduce(function(a,x){ return a + Number(x.recebido||0); }, 0) + lj.recebido;
   var despesas = desp.reduce(function(a,x){ return a + Number(x.valor||0); }, 0);
-  var previsto = serv.reduce(function(a,x){ return a + Number(x.valor||0); }, 0);
-  var receber = serv.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0);
+  var previsto = serv.reduce(function(a,x){ return a + Number(x.valor||0); }, 0) + lj.total;
+  var receber = serv.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0) + lj.receber;
+  $("rLojaRecebido").textContent = dinheiro(lj.recebido);
+  $("rLojaReceber").textContent = dinheiro(lj.receber);
+  $("rLojaEntregas").textContent = lj.entregas;
+  $("rLojaDiarias").textContent = lj.diarias;
   var concluidos = serv.filter(function(x){ return x.status === "Concluído"; });
   var km = serv.reduce(function(a,x){ return a + Number(x.kmReal||0); }, 0);
   var ticket = concluidos.length ? recebido / concluidos.length : 0;
@@ -1476,7 +1602,7 @@ function renderRelatorio(){
   $("rKm").textContent = km.toLocaleString("pt-BR") + " km";
   $("rTicket").textContent = dinheiro(ticket);
   var categorias = {};
-  desp.forEach(function(x){ categorias[x.categoria] = (categorias[x.categoria]||0) + Number(x.valor||0); });
+  desp.forEach(function(x){ var k = x.categoria + (x.tipo ? " - " + x.tipo : ""); categorias[k] = (categorias[k]||0) + Number(x.valor||0); });
   var pares = Object.keys(categorias).map(function(k){ return [k, categorias[k]]; }).sort(function(a,b){ return b[1]-a[1]; });
   var maxCat = pares.length ? pares[0][1] : 1;
   $("rCategorias").innerHTML = pares.length ? pares.map(function(par){
@@ -1515,9 +1641,20 @@ function csvServicos(){
   var linhas = dados.servicos.map(function(x){
     return [x.data, x.hora, x.tipo, x.cliente, x.origem, x.destino, x.kmReal, x.valor, x.recebido, x.status, x.pagamento];
   });
-  return [cabecalho].concat(linhas).map(function(l){
-    return l.map(function(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }).join(";");
-  }).join("\n");
+  var esc = function(l){ return l.map(function(v){ return '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"'; }).join(";"); };
+  var out = [cabecalho].concat(linhas).map(esc);
+  out.push(""); out.push(esc(["DIÁRIAS E LOJAS"]));
+  out.push(esc(["Data","Loja","Tipo","Valor","Extra","Recebido","A receber","Observação"]));
+  (dados.lojaLancamentos||[]).forEach(function(x){
+    out.push(esc([x.data, x.lojaNome, x.tipo, x.valor, x.extra||0, x.recebido||0,
+      Math.max(0,(Number(x.valor||0)+Number(x.extra||0))-Number(x.recebido||0)), x.obs||""]));
+  });
+  out.push(""); out.push(esc(["DESPESAS"]));
+  out.push(esc(["Data","Categoria","O que foi","Valor","Pagamento","Km da moto","Litros","Observação"]));
+  (dados.despesas||[]).forEach(function(x){
+    out.push(esc([x.data, x.categoria, x.tipo||"", x.valor, x.pagamento, x.odometro||"", x.litros||"", x.descricao||""]));
+  });
+  return out.join("\n");
 }
 $("btn-export-csv").addEventListener("click", function(){
   baixar("R1_Servicos_" + hojeISO() + ".csv", "\uFEFF" + csvServicos(), "text/csv;charset=utf-8");
@@ -1614,6 +1751,8 @@ $("arquivoBackup").addEventListener("change", function(event){
         dados = {
           servicos: novo.servicos || [],
           despesas: novo.despesas || [],
+          lojas: novo.lojas || [],
+          lojaLancamentos: novo.lojaLancamentos || [],
           midias: novo.midias || [],
           seq: novo.seq || 124,
           config: Object.assign({}, base, novo.config || {})
@@ -2021,8 +2160,8 @@ $("btnLimparMidias").addEventListener("click", function(){
 $("btnApagarTudo").addEventListener("click", function(){
   confirmar("Apagar TODOS os dados do aplicativo (serviços, despesas, fotos, vídeos e configurações)? Não dá pra desfazer.", function(){
     dados = {
-      servicos: [], despesas: [], midias: [], seq: 124,
-      config: { moto: "Yamaha FZ25 2021", gasolina: 6.62, consumo: 25, manutencao: 0.35, documentacao: 0.028, meta: 250, precoIda: 1.80, precoVolta: 0.80, validade: 7 }
+      servicos: [], despesas: [], lojas: [], lojaLancamentos: [], midias: [], seq: 124,
+      config: { moto: "Yamaha FZ25 2021", gasolina: 6.62, consumo: 25, manutencao: 0.35, documentacao: 0.028, meta: 250, precoIda: 1.80, precoVolta: 0.80, validade: 7, pix: "" }
     };
     fotoCache = {}; videoCache = {};
     idbLimpar("midias"); idbLimpar("blobs");
@@ -2034,6 +2173,248 @@ $("btnApagarTudo").addEventListener("click", function(){
     aviso("Todos os dados foram apagados.");
     ir("menu");
   });
+});
+
+
+/* ---------- diárias e lojas + despesas detalhadas ---------- */
+var TIPOS_DESPESA = {
+  "Combustível": ["Gasolina comum","Gasolina aditivada","Etanol","Outro combustível"],
+  "Manutenção": ["Óleo","Pneu dianteiro","Pneu traseiro","Relação (corrente, coroa e pinhão)","Freio","Filtro de ar","Vela","Bateria","Revisão","Embreagem","Suspensão","Elétrica","Outra manutenção"],
+  "Pedágio": ["Pedágio"],
+  "Alimentação": ["Alimentação"],
+  "Estacionamento": ["Estacionamento"],
+  "Documentação": ["IPVA","Licenciamento","Seguro","Multa","Outra documentação"],
+  "Equipamentos": ["Capacete","Bag / mochila","Capa de chuva","Suporte de celular","Outro equipamento"],
+  "Outras despesas": ["Lavagem","Outra despesa"]
+};
+function atualizarTiposDespesa(selecionado){
+  var cat = ler("dpCategoria") || "Combustível";
+  var tipos = TIPOS_DESPESA[cat] || ["Outro"];
+  $("dpTipo").innerHTML = tipos.map(function(x){
+    return '<option'+(x===selecionado?' selected':'')+'>'+textoSeguro(x)+'</option>';
+  }).join("");
+}
+$("dpCategoria").addEventListener("change", function(){ atualizarTiposDespesa(""); });
+function maiorOdometro(){
+  var m = 0;
+  (dados.despesas||[]).forEach(function(x){ if(Number(x.odometro||0) > m) m = Number(x.odometro); });
+  return m;
+}
+function renderAlertasManutencao(){
+  var el = $("alertasManutencao"); if(!el) return;
+  var kmAtual = maiorOdometro(), hoje = hojeISO();
+  var itens = (dados.despesas||[]).filter(function(x){ return x.proximaKm || x.proximaData; })
+    .sort(function(a,b){ return String(a.proximaData||"9999").localeCompare(String(b.proximaData||"9999")); });
+  if(!itens.length){ el.innerHTML = '<div class="empty">Nenhuma próxima manutenção marcada. Ao lançar óleo, pneu etc., preencha “próxima troca”.</div>'; return; }
+  el.innerHTML = itens.map(function(x){
+    var aviso = "";
+    if(x.proximaKm && kmAtual){
+      var falta = Number(x.proximaKm) - kmAtual;
+      aviso = falta <= 0 ? ' <span class="tag">já passou do km</span>' : (falta <= 300 ? ' <span class="tag">faltam '+falta+' km</span>' : ' <span class="tag ok">faltam '+falta+' km</span>');
+    }
+    if(x.proximaData && x.proximaData <= hoje) aviso += ' <span class="tag">data chegou</span>';
+    return '<div class="item"><div class="itemtop"><strong>'+textoSeguro((x.tipo||x.categoria))+'</strong>'+aviso+'</div>'+
+      '<small>Última: '+fmtData(x.data)+(x.odometro?' · '+x.odometro+' km':'')+
+      (x.proximaKm?' · próxima: '+x.proximaKm+' km':'')+
+      (x.proximaData?' · próxima: '+fmtData(x.proximaData):'')+'</small>'+
+      (x.descricao?'<p>'+textoSeguro(x.descricao)+'</p>':'')+'</div>';
+  }).join("");
+}
+function periodoLimites(periodo){
+  var agora = hojeISO(), inicio = "0000-00-00", fim = "9999-99-99";
+  if(periodo === "hoje") inicio = fim = agora;
+  if(periodo === "semana") inicio = inicioSemana(agora);
+  if(periodo === "mes") inicio = agora.slice(0,7) + "-01";
+  if(periodo === "ano") inicio = agora.slice(0,4) + "-01-01";
+  return {inicio: inicio, fim: fim};
+}
+function lojaLancTotal(x){ return Number(x.valor||0) + Number(x.extra||0); }
+function lojaTotais(inicio, fim){
+  var lista = (dados.lojaLancamentos||[]).filter(function(x){
+    return (!inicio || x.data >= inicio) && (!fim || x.data <= fim);
+  });
+  var total = 0, recebido = 0, entregas = 0, diarias = 0;
+  lista.forEach(function(x){
+    total += lojaLancTotal(x); recebido += Number(x.recebido||0);
+    if(x.tipo === "Diária") diarias++; else entregas++;
+  });
+  return {lista: lista, total: total, recebido: recebido,
+          receber: Math.max(0, total - recebido), entregas: entregas, diarias: diarias};
+}
+function resumoPeriodo(periodo){
+  var lim = periodoLimites(periodo);
+  var entrada = dados.servicos.filter(function(x){ return x.data>=lim.inicio && x.data<=lim.fim; })
+    .reduce(function(a,x){ return a + Number(x.recebido||0); }, 0) + lojaTotais(lim.inicio, lim.fim).recebido;
+  var gasto = dados.despesas.filter(function(x){ return x.data>=lim.inicio && x.data<=lim.fim; })
+    .reduce(function(a,x){ return a + Number(x.valor||0); }, 0);
+  return {entrada: entrada, gasto: gasto, sobrou: entrada - gasto};
+}
+function renderResumoPeriodos(){
+  var el = $("fin-resumo-periodos"); if(!el) return;
+  el.innerHTML = [["Hoje","hoje"],["Esta semana","semana"],["Este mês","mes"]].map(function(par){
+    var r = resumoPeriodo(par[1]);
+    return '<div class="item"><div class="itemtop"><strong>'+par[0]+'</strong><strong class="'+(r.sobrou>=0?'green':'redtxt')+'">Sobrou '+dinheiro(r.sobrou)+'</strong></div>'+
+      '<small>Entrou '+dinheiro(r.entrada)+' · Gastou '+dinheiro(r.gasto)+'</small></div>';
+  }).join("");
+}
+function lojaPorId(id){
+  var achou = null;
+  (dados.lojas||[]).forEach(function(x){ if(x.id === id) achou = x; });
+  return achou;
+}
+function limparLoja(){
+  $("formLoja").reset(); $("lojaId").value = "";
+  $("tituloLoja").textContent = "Cadastrar loja";
+}
+function limparLancLoja(){
+  $("formLancLoja").reset(); $("ljLancId").value = "";
+  $("ljData").value = hojeISO(); $("ljExtra").value = 0; $("ljRecebidoValor").value = 0;
+  $("ljIncluirDiaria").checked = true;
+  $("tituloLancLoja").textContent = "Registrar entrega";
+  preencherValorEntrega();
+}
+function preencherValorEntrega(){
+  if($("ljLancId").value) return;
+  var loja = lojaPorId(ler("ljLoja")); if(!loja) return;
+  $("ljValor").value = ler("ljTipo") === "Diária" ? (loja.diaria||0) : (loja.valorEntrega||0);
+}
+function renderLojas(){
+  if(!$("view-lojas")) return;
+  if(!Array.isArray(dados.lojas)) dados.lojas = [];
+  if(!Array.isArray(dados.lojaLancamentos)) dados.lojaLancamentos = [];
+  var selAtual = ler("ljLoja");
+  $("ljLoja").innerHTML = dados.lojas.length ? dados.lojas.map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===selAtual?' selected':'')+'>'+textoSeguro(x.nome)+'</option>';
+  }).join("") : '<option value="">Cadastre uma loja abaixo</option>';
+  if(!$("ljData").value) $("ljData").value = hojeISO();
+  if(document.activeElement !== $("ljPix")) $("ljPix").value = (dados.config && dados.config.pix) || "";
+  var lim = periodoLimites(ler("ljPeriodo") || "mes");
+  var tot = lojaTotais(lim.inicio, lim.fim);
+  $("ljReceber").textContent = dinheiro(tot.receber);
+  $("ljRecebido").textContent = dinheiro(tot.recebido);
+  $("ljEntregas").textContent = tot.entregas;
+  $("ljDiarias").textContent = tot.diarias;
+  var deve = {};
+  (dados.lojaLancamentos||[]).forEach(function(x){
+    var falta = lojaLancTotal(x) - Number(x.recebido||0);
+    if(falta > 0.004){
+      if(!deve[x.lojaId]) deve[x.lojaId] = {nome: x.lojaNome || "Loja", valor: 0, qtd: 0};
+      deve[x.lojaId].valor += falta; deve[x.lojaId].qtd++;
+    }
+  });
+  var chaves = Object.keys(deve);
+  $("ljQuemDeve").innerHTML = chaves.length ? chaves.map(function(k){
+    var d = deve[k], loja = lojaPorId(k);
+    var tel = loja ? String(loja.telefone||"").replace(/\D/g,"") : "";
+    var msg = "Olá, " + d.nome + "! Passando para fechar o acerto das diárias e entregas. " +
+      "Total a receber: " + dinheiro(d.valor) + "." +
+      ((dados.config && dados.config.pix) ? " Minha chave Pix: " + dados.config.pix + "." : "") +
+      " Obrigado!";
+    var btn = tel ? '<a class="btn btn-green" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/55'+tel+'?text='+encodeURIComponent(msg)+'">Cobrar no WhatsApp</a>' : '';
+    return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(d.nome)+'</strong><strong class="redtxt">'+dinheiro(d.valor)+'</strong></div>'+
+      '<small>'+d.qtd+' lançamento(s) em aberto</small>'+(btn?'<div class="btnrow">'+btn+'</div>':'')+'</div>';
+  }).join("") : '<div class="empty">Ninguém te devendo. Tudo recebido.</div>';
+  $("listaLojas").innerHTML = dados.lojas.length ? dados.lojas.map(function(x){
+    return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.nome)+'</strong><strong>'+dinheiro(x.diaria)+' diária</strong></div>'+
+      '<small>Entrega: '+dinheiro(x.valorEntrega)+(x.telefone?' · '+textoSeguro(x.telefone):'')+'</small>'+
+      (x.obs?'<p>'+textoSeguro(x.obs)+'</p>':'')+
+      '<div class="btnrow"><button class="btn btn-dark" data-loja="editar" data-id="'+x.id+'">Editar</button>'+
+      '<button class="btn btn-danger" data-loja="excluir" data-id="'+x.id+'">Excluir</button></div></div>';
+  }).join("") : '<div class="empty">Nenhuma loja cadastrada ainda.</div>';
+  var lista = tot.lista.slice().sort(function(a,b){ return b.data.localeCompare(a.data); });
+  $("listaLancLoja").innerHTML = lista.length ? lista.map(function(x){
+    var falta = lojaLancTotal(x) - Number(x.recebido||0);
+    return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.tipo)+' · '+textoSeguro(x.lojaNome||"")+'</strong><strong>'+dinheiro(lojaLancTotal(x))+'</strong></div>'+
+      '<small>'+fmtData(x.data)+(Number(x.extra||0)?' · extra '+dinheiro(x.extra):'')+
+      ' · recebido '+dinheiro(x.recebido||0)+
+      (falta>0.004?' · <span class="redtxt">falta '+dinheiro(falta)+'</span>':' · <span class="green">recebido</span>')+'</small>'+
+      (x.obs?'<p>'+textoSeguro(x.obs)+'</p>':'')+
+      '<div class="btnrow">'+
+      (falta>0.004?'<button class="btn btn-green" data-lanc="receber" data-id="'+x.id+'">Marcar recebido</button>':'')+
+      '<button class="btn btn-dark" data-lanc="editar" data-id="'+x.id+'">Editar</button>'+
+      '<button class="btn btn-danger" data-lanc="excluir" data-id="'+x.id+'">Excluir</button></div></div>';
+  }).join("") : '<div class="empty">Nenhum lançamento neste período.</div>';
+}
+$("ljPeriodo").addEventListener("change", renderLojas);
+$("ljLoja").addEventListener("change", preencherValorEntrega);
+$("ljTipo").addEventListener("change", preencherValorEntrega);
+$("btnSalvarPix").addEventListener("click", function(){
+  configAlterada = true;
+  dados.config.pix = ler("ljPix").trim();
+  salvar(); aviso("Chave Pix salva!");
+});
+$("btnFecharPeriodo").addEventListener("click", function(){
+  var lim = periodoLimites(ler("ljPeriodo") || "mes");
+  var abertos = (dados.lojaLancamentos||[]).filter(function(x){
+    return x.data>=lim.inicio && x.data<=lim.fim && lojaLancTotal(x)-Number(x.recebido||0) > 0.004;
+  });
+  if(!abertos.length){ aviso("Nada em aberto neste período."); return; }
+  confirmar("Marcar "+abertos.length+" lançamento(s) deste período como recebido?", function(){
+    abertos.forEach(function(x){ x.recebido = lojaLancTotal(x); });
+    salvar(); aviso("Período marcado como recebido!");
+  });
+});
+$("formLoja").addEventListener("submit", function(e){
+  e.preventDefault();
+  var id = ler("lojaId");
+  var item = { id: id || idNovo(), nome: ler("lojaNome").trim(), telefone: ler("lojaTelefone").trim(),
+    diaria: numero("lojaDiaria"), valorEntrega: numero("lojaValorEntrega"), obs: ler("lojaObs").trim() };
+  var i = dados.lojas.findIndex(function(x){ return x.id === id; });
+  if(i >= 0) dados.lojas[i] = item; else dados.lojas.push(item);
+  salvar(); limparLoja(); preencherValorEntrega(); aviso("Loja salva!");
+});
+$("btnLimparLoja").addEventListener("click", limparLoja);
+$("listaLojas").addEventListener("click", function(e){
+  var b = e.target.closest("[data-loja]"); if(!b) return;
+  var id = b.getAttribute("data-id"), x = lojaPorId(id); if(!x) return;
+  if(b.getAttribute("data-loja") === "excluir"){
+    confirmar("Excluir a loja "+x.nome+"? Os lançamentos dela continuam salvos.", function(){
+      dados.lojas = dados.lojas.filter(function(l){ return l.id !== id; });
+      salvar(); aviso("Loja excluída.");
+    });
+  } else {
+    $("lojaId").value = x.id; $("lojaNome").value = x.nome; $("lojaTelefone").value = x.telefone||"";
+    $("lojaDiaria").value = x.diaria||0; $("lojaValorEntrega").value = x.valorEntrega||0; $("lojaObs").value = x.obs||"";
+    $("tituloLoja").textContent = "Editar loja"; window.scrollTo(0,0);
+  }
+});
+$("formLancLoja").addEventListener("submit", function(e){
+  e.preventDefault();
+  var loja = lojaPorId(ler("ljLoja"));
+  if(!loja){ aviso("Cadastre uma loja primeiro."); return; }
+  var id = ler("ljLancId");
+  var item = { id: id || idNovo(), data: ler("ljData"), lojaId: loja.id, lojaNome: loja.nome,
+    tipo: ler("ljTipo"), valor: numero("ljValor"), extra: numero("ljExtra"),
+    recebido: numero("ljRecebidoValor"), obs: ler("ljObs").trim() };
+  var i = dados.lojaLancamentos.findIndex(function(x){ return x.id === id; });
+  if(i >= 0) dados.lojaLancamentos[i] = item; else dados.lojaLancamentos.push(item);
+  if(!id && item.tipo === "Entrega" && $("ljIncluirDiaria").checked && Number(loja.diaria||0) > 0){
+    var jaTem = dados.lojaLancamentos.some(function(x){
+      return x.lojaId === loja.id && x.data === item.data && x.tipo === "Diária";
+    });
+    if(!jaTem) dados.lojaLancamentos.push({ id: idNovo(), data: item.data, lojaId: loja.id,
+      lojaNome: loja.nome, tipo: "Diária", valor: Number(loja.diaria||0), extra: 0, recebido: 0, obs: "" });
+  }
+  salvar(); limparLancLoja(); aviso("Lançamento salvo!");
+});
+$("btnLimparLancLoja").addEventListener("click", limparLancLoja);
+$("listaLancLoja").addEventListener("click", function(e){
+  var b = e.target.closest("[data-lanc]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-lanc"), x = null;
+  (dados.lojaLancamentos||[]).forEach(function(l){ if(l.id === id) x = l; });
+  if(!x) return;
+  if(acao === "receber"){ x.recebido = lojaLancTotal(x); salvar(); aviso("Marcado como recebido!"); }
+  if(acao === "excluir") confirmar("Excluir este lançamento?", function(){
+    dados.lojaLancamentos = dados.lojaLancamentos.filter(function(l){ return l.id !== id; });
+    salvar(); aviso("Lançamento excluído.");
+  });
+  if(acao === "editar"){
+    $("ljLancId").value = x.id; $("ljData").value = x.data; $("ljLoja").value = x.lojaId;
+    $("ljTipo").value = x.tipo; $("ljValor").value = x.valor; $("ljExtra").value = x.extra||0;
+    $("ljRecebidoValor").value = x.recebido||0; $("ljObs").value = x.obs||"";
+    $("ljIncluirDiaria").checked = false;
+    $("tituloLancLoja").textContent = "Editar lançamento"; window.scrollTo(0,0);
+  }
 });
 
 /* ---------- inicialização ---------- */
@@ -2059,6 +2440,8 @@ idbGet("estado", "dados").then(function(salvo){
       dados = {
         servicos: mesclarListas(dados.servicos, salvo.servicos),
         despesas: mesclarListas(dados.despesas, salvo.despesas),
+        lojas: mesclarListas(dados.lojas, salvo.lojas),
+        lojaLancamentos: mesclarListas(dados.lojaLancamentos, salvo.lojaLancamentos),
         midias: mesclarListas(dados.midias, salvo.midias),
         seq: Math.max(dados.seq || 124, salvo.seq || 124),
         config: configAlterada ? Object.assign({}, base, dados.config) : Object.assign({}, base, salvo.config || {})
@@ -2067,6 +2450,8 @@ idbGet("estado", "dados").then(function(salvo){
       dados = {
         servicos: salvo.servicos || [],
         despesas: salvo.despesas || [],
+        lojas: salvo.lojas || [],
+        lojaLancamentos: salvo.lojaLancamentos || [],
         midias: salvo.midias || [],
         seq: salvo.seq || 124,
         config: Object.assign({}, base, salvo.config || {})
