@@ -260,6 +260,20 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .weather-source{color:#888;font-size:11px;text-align:center;margin-top:10px}
 @media(max-width:380px){.weather-clock{font-size:34px}.weather-temp{font-size:52px}.weather-icon{width:76px;height:76px;flex-basis:76px}.weather-actions{flex-wrap:wrap}.weather-actions input{flex-basis:100%}}
 
+
+/* ===== Adicional de chuva opcional ===== */
+.rain-box{background:#101010;border:1px solid #333;border-radius:16px;padding:14px;margin:14px 0}
+.rain-title{font-weight:900;font-size:15px;margin-bottom:4px}
+.rain-hint{color:var(--muted);font-size:13px;line-height:1.4;margin-bottom:11px}
+.rain-opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rain-opt{background:#0b0b0b;color:#fff;border:1px solid #3a3a3a;border-radius:14px;padding:12px 5px;cursor:pointer;text-align:center;font-family:inherit;min-height:72px}
+.rain-opt b{display:block;font-size:14px;margin-bottom:5px}
+.rain-opt span{display:block;color:#aaa;font-size:11.5px;line-height:1.35}
+.rain-opt.active{border-color:#e11d2e;background:rgba(225,29,46,.16);box-shadow:0 0 0 1px #e11d2e inset}
+.rain-opt.active span{color:#ffd7dc}
+.rain-explain{color:#bbb;font-size:13px;line-height:1.45;margin-top:11px}
+@media(max-width:380px){.rain-opt b{font-size:13px}.rain-opt span{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -609,6 +623,17 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <label><input type="checkbox" id="qRetorna" checked> Vou rodar o retorno</label>
         <label><input type="checkbox" id="qCobraVolta" checked> Cobrar o retorno do cliente</label>
       </div>
+
+      <div class="rain-box">
+        <div class="rain-title">Adicional de chuva — opcional</div>
+        <div class="rain-hint" id="qChuvaDica">Você escolhe: sem adicional, chuva leve ou chuva forte. Nada é cobrado automaticamente.</div>
+        <div class="rain-opts">
+          <button class="rain-opt active" type="button" data-chuva="none"><b>Sem adicional</b><span>Preço normal</span></button>
+          <button class="rain-opt" type="button" data-chuva="leve"><b>Chuva leve</b><span id="qChuvaLeveLabel">10% · mínimo R$ 5,00</span></button>
+          <button class="rain-opt" type="button" data-chuva="forte"><b>Chuva forte</b><span id="qChuvaForteLabel">20% · mínimo R$ 10,00</span></button>
+        </div>
+        <div class="rain-explain" id="qChuvaExplica">Sem adicional ligado, o orçamento fica no preço normal.</div>
+      </div>
       <button class="btn btn-red" type="button" id="btnCalcular">Calcular orçamento</button>
     </div>
     <div class="card">
@@ -620,6 +645,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <div class="itemtop" style="margin-top:6px"><span>Distância cobrada</span><strong id="qKmCobrados">0 km</strong></div>
       <div class="itemtop" style="margin-top:6px"><span>Receita por distância</span><strong id="qReceitaDist">R$ 0,00</strong></div>
       <div class="itemtop" style="margin-top:6px"><span>Pedágios</span><strong id="qPedagioRes">R$ 0,00</strong></div>
+      <div class="itemtop" style="margin-top:6px"><span id="qChuvaResLabel">Adicional de chuva</span><strong id="qChuvaRes">R$ 0,00</strong></div>
       <div class="itemtop" style="margin-top:6px"><span>Adicionais</span><strong id="qAdicionalRes">R$ 0,00</strong></div>
       <div class="btnrow">
         <button class="btn btn-green" id="btnWhatsOrc" type="button">Enviar no WhatsApp</button>
@@ -828,6 +854,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="field"><label>Preço por km de ida (R$)</label><input type="number" id="cfgPrecoIda" value="1.80" step="0.05" min="0"></div>
         <div class="field"><label>Preço por km de volta (R$)</label><input type="number" id="cfgPrecoVolta" value="0.80" step="0.05" min="0"></div>
         <div class="field full"><label>Validade do orçamento (dias)</label><input type="number" id="cfgValidade" value="7" step="1" min="1"></div>
+        <div class="field"><label>Chuva leve — porcentagem (%)</label><input type="number" id="cfgChuvaLevePct" value="10" step="1" min="0"></div>
+        <div class="field"><label>Chuva leve — valor mínimo (R$)</label><input type="number" id="cfgChuvaLeveMin" value="5" step="0.50" min="0"></div>
+        <div class="field"><label>Chuva forte — porcentagem (%)</label><input type="number" id="cfgChuvaFortePct" value="20" step="1" min="0"></div>
+        <div class="field"><label>Chuva forte — valor mínimo (R$)</label><input type="number" id="cfgChuvaForteMin" value="10" step="0.50" min="0"></div>
       </div>
       <button class="btn btn-red" id="btnSalvarPrecos">Salvar preços</button>
     </div>
@@ -994,6 +1024,10 @@ var dados = {
     precoIda: 1.80,
     precoVolta: 0.80,
     validade: 7,
+    chuvaLevePct: 10,
+    chuvaLeveMin: 5,
+    chuvaFortePct: 20,
+    chuvaForteMin: 10,
     pix: ""
   }
 };
@@ -1256,6 +1290,10 @@ $("formServico").addEventListener("submit", function(e){
       obs: ler("svObs").trim(),
       pedagio: anterior ? Number(anterior.pedagio||0) : (pendenteDoc ? pendenteDoc.pedagio : 0),
       adicional: anterior ? Number(anterior.adicional||0) : (pendenteDoc ? pendenteDoc.adicional : 0),
+      adicionalChuva: anterior ? Number(anterior.adicionalChuva||0) : (pendenteDoc ? Number(pendenteDoc.adicionalChuva||0) : 0),
+      chuvaModo: anterior ? (anterior.chuvaModo||"none") : (pendenteDoc ? (pendenteDoc.chuvaModo||"none") : "none"),
+      chuvaPct: anterior ? Number(anterior.chuvaPct||0) : (pendenteDoc ? Number(pendenteDoc.chuvaPct||0) : 0),
+      chuvaMinimo: anterior ? Number(anterior.chuvaMinimo||0) : (pendenteDoc ? Number(pendenteDoc.chuvaMinimo||0) : 0),
       tempo: anterior ? (anterior.tempo||"") : (pendenteDoc ? pendenteDoc.tempo : ""),
       tipoDoc: anterior ? (anterior.tipoDoc||"") : (pendenteDoc ? pendenteDoc.tipoDoc : "")
     };
@@ -1388,6 +1426,30 @@ $("listaDespesas").addEventListener("click", function(e){
 });
 /* ---------- calculadora de orçamento ---------- */
 var ultimoOrcamento = null;
+var chuvaModo = "none";
+function configChuva(){
+  var c = dados.config || {};
+  return {
+    levePct: c.chuvaLevePct != null ? Number(c.chuvaLevePct) : 10,
+    leveMin: c.chuvaLeveMin != null ? Number(c.chuvaLeveMin) : 5,
+    fortePct: c.chuvaFortePct != null ? Number(c.chuvaFortePct) : 20,
+    forteMin: c.chuvaForteMin != null ? Number(c.chuvaForteMin) : 10
+  };
+}
+function rotuloChuva(modo, pct, minimo){
+  if(modo === "leve") return "Adicional de chuva leve (" + pct + "%, mínimo " + dinheiro(minimo) + ")";
+  if(modo === "forte") return "Adicional de chuva forte (" + pct + "%, mínimo " + dinheiro(minimo) + ")";
+  return "Adicional de chuva";
+}
+function atualizarBotoesChuva(){
+  var cfg = configChuva();
+  var leve = $("qChuvaLeveLabel"), forte = $("qChuvaForteLabel");
+  if(leve) leve.textContent = cfg.levePct + "% · mínimo " + dinheiro(cfg.leveMin);
+  if(forte) forte.textContent = cfg.fortePct + "% · mínimo " + dinheiro(cfg.forteMin);
+  document.querySelectorAll("[data-chuva]").forEach(function(b){
+    b.classList.toggle("active", b.getAttribute("data-chuva") === chuvaModo);
+  });
+}
 function calcularOrcamento(){
   var ida = numero("qIda"), volta = numero("qVolta");
   var retorna = $("qRetorna").checked, cobra = $("qCobraVolta").checked;
@@ -1397,7 +1459,11 @@ function calcularOrcamento(){
   var receitaVolta = cobra ? volta * numero("qPrecoVolta") : 0;
   var pedagio = numero("qPedagio"), adicional = numero("qAdicional");
   var frete = receitaIda + receitaVolta;
-  var total = frete + pedagio + adicional;
+  var cfgChuva = configChuva();
+  var chuvaPct = chuvaModo === "leve" ? cfgChuva.levePct : chuvaModo === "forte" ? cfgChuva.fortePct : 0;
+  var chuvaMinimo = chuvaModo === "leve" ? cfgChuva.leveMin : chuvaModo === "forte" ? cfgChuva.forteMin : 0;
+  var adicionalChuva = chuvaModo === "none" ? 0 : Math.max(frete * chuvaPct / 100, chuvaMinimo);
+  var total = frete + adicionalChuva + pedagio + adicional;
   ultimoOrcamento = {
     numero: dados.seq,
     data: hojeISO(),
@@ -1407,6 +1473,7 @@ function calcularOrcamento(){
     ida: ida, volta: volta, retorna: retorna, cobra: cobra,
     kmReal: kmReal, kmCobrados: kmCobrados, frete: frete,
     pedagio: pedagio, adicional: adicional, total: total,
+    chuvaModo: chuvaModo, chuvaPct: chuvaPct, chuvaMinimo: chuvaMinimo, adicionalChuva: adicionalChuva,
     servicoId: null
   };
   $("qResultado").textContent = dinheiro(total);
@@ -1414,12 +1481,28 @@ function calcularOrcamento(){
   $("qKmCobrados").textContent = kmCobrados + " km";
   $("qReceitaDist").textContent = dinheiro(frete);
   $("qPedagioRes").textContent = dinheiro(pedagio);
+  $("qChuvaResLabel").textContent = rotuloChuva(chuvaModo, chuvaPct, chuvaMinimo);
+  $("qChuvaRes").textContent = dinheiro(adicionalChuva);
   $("qAdicionalRes").textContent = dinheiro(adicional);
+  atualizarBotoesChuva();
+  $("qChuvaExplica").textContent = chuvaModo === "none"
+    ? "Sem adicional ligado, o orçamento fica no preço normal."
+    : "Conta: " + chuvaPct + "% do frete de " + dinheiro(frete) + " = " + dinheiro(frete * chuvaPct / 100) +
+      ". Vale o maior entre a porcentagem e o mínimo de " + dinheiro(chuvaMinimo) + ", então o adicional é " + dinheiro(adicionalChuva) + ". Pedágio não entra nessa conta.";
+  try{
+    var tempoSalvo = JSON.parse(localStorage.getItem("r1_tempo_ultimo") || "null");
+    if(tempoSalvo && ((tempoSalvo.codigo >= 51 && tempoSalvo.codigo <= 67) || (tempoSalvo.codigo >= 80 && tempoSalvo.codigo <= 99) || tempoSalvo.chuva >= 60)){
+      $("qChuvaDica").textContent = "O tempo agora indica chuva em " + (tempoSalvo.nome || "sua região") + ". Se quiser, escolha chuva leve ou forte abaixo. Nada é ligado automaticamente.";
+    }
+  }catch(e){}
   return ultimoOrcamento;
 }
 ["qIda","qVolta","qPrecoIda","qPrecoVolta","qPedagio","qAdicional","qCliente","qTelefone","qOrigem","qDestino","qTipo","qTempo"].forEach(function(id){
   $(id).addEventListener("input", calcularOrcamento);
   $(id).addEventListener("change", calcularOrcamento);
+});
+document.querySelectorAll("[data-chuva]").forEach(function(b){
+  b.addEventListener("click", function(){ chuvaModo = b.getAttribute("data-chuva"); calcularOrcamento(); });
 });
 $("qRetorna").addEventListener("change", calcularOrcamento);
 $("qCobraVolta").addEventListener("change", calcularOrcamento);
@@ -1440,14 +1523,15 @@ function mapsLinks(origem, destino){
 var docAtual = null, docOrigem = "orcamento";
 function docDeServico(x){
   var c = custosServico(x);
-  var pedagio = Number(x.pedagio||0), adicional = Number(x.adicional||0);
+  var pedagio = Number(x.pedagio||0), adicional = Number(x.adicional||0), adicionalChuva = Number(x.adicionalChuva||0);
   return {
     numero: x.numero || 0, data: x.data,
     cliente: x.cliente||"", telefone: x.telefone||"",
     origem: x.origem||"", destino: x.destino||"",
     tipoDoc: x.tipoDoc || x.tipo || "", tempo: x.tempo || "",
-    distancia: c.km, frete: Number(x.valor||0) - pedagio - adicional,
+    distancia: c.km, frete: Number(x.valor||0) - pedagio - adicional - adicionalChuva,
     pedagio: pedagio, adicional: adicional, total: Number(x.valor||0),
+    chuvaModo: x.chuvaModo || "none", chuvaPct: Number(x.chuvaPct||0), chuvaMinimo: Number(x.chuvaMinimo||0), adicionalChuva: adicionalChuva,
     custos: c, servicoId: x.id
   };
 }
@@ -1463,6 +1547,7 @@ function docDoOrcamento(){
     tipoDoc: v.tipoDoc, tempo: v.tempo,
     distancia: v.kmCobrados, frete: v.frete,
     pedagio: v.pedagio, adicional: v.adicional, total: v.total,
+    chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo, adicionalChuva: v.adicionalChuva,
     custos: c, servicoId: null
   };
 }
@@ -1474,7 +1559,9 @@ function textoOrcamento(d){
     "PERCURSO\nOrigem: " + (d.origem||"Não informada") + "\nDestino: " + (d.destino||"Não informado") +
     "\nDistância: " + d.distancia + " km" + (d.tempo ? "\nTempo estimado: " + d.tempo : "") + "\n\n" +
     "Serviço: " + d.tipoDoc + "\n\n" +
-    "VALORES\nFrete: " + dinheiro(d.frete) + "\nPedágios: " + dinheiro(d.pedagio) +
+    "VALORES\nFrete: " + dinheiro(d.frete) +
+    (Number(d.adicionalChuva||0) > 0 ? "\n" + rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo) + ": " + dinheiro(d.adicionalChuva) : "") +
+    "\nPedágios: " + dinheiro(d.pedagio) +
     "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n\n" +
     "Coleta no mapa: " + m.origem + "\nEntrega no mapa: " + m.destino + "\nRota: " + m.rota + "\n\n" +
     "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Equipe R1!\nR1 Fretes · Conectando Destinos";
@@ -1513,7 +1600,8 @@ $("btnConverter").addEventListener("click", function(){
   $("svKmReal").value = v.kmReal;
   $("svValor").value = v.total.toFixed(2);
   $("svStatus").value = "Orçamento";
-  pendenteDoc = { numero: v.numero, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc };
+  pendenteDoc = { numero: v.numero, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
+    adicionalChuva: v.adicionalChuva, chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo };
   ir("servicos");
   window.scrollTo(0,0);
   aviso("Orçamento levado pro cadastro de serviço. Confira e toque em Salvar serviço.");
@@ -1550,6 +1638,7 @@ function renderDocumento(){
     '<div class="doc-sec"><h3>' + IC.moto + ' Serviço</h3><div class="body">' + textoSeguro(d.tipoDoc||"—") + '</div></div>'+
     '<div class="doc-sec"><h3>' + IC.money + ' Valores do Serviço</h3><div class="body">' +
       '<div class="doc-line"><span class="lk">' + IC.money + ' Frete:</span><b>' + dinheiro(d.frete) + '</b></div>' +
+      (Number(d.adicionalChuva||0) > 0 ? '<div class="doc-line"><span class="lk">' + IC.plus + ' ' + rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo) + ':</span><b>' + dinheiro(d.adicionalChuva) + '</b></div>' : '') +
       '<div class="doc-line"><span class="lk">' + IC.road + ' Pedágios:</span><b>' + dinheiro(d.pedagio) + '</b></div>' +
       '<div class="doc-line"><span class="lk">' + IC.plus + ' Adicionais:</span><b>' + dinheiro(d.adicional) + '</b></div></div></div>'+
     '<div class="doc-total"><div class="l">VALOR TOTAL</div><div class="v">' + dinheiro(d.total) + '</div></div>'+
@@ -1603,6 +1692,7 @@ function renderInterno(){
       '<div class="ci-total"><div class="l">CUSTO TOTAL</div><div class="v">' + dinheiro(c.total) + '</div></div></div>'+
     '<div class="ci-card"><h3>' + IC.trophy + ' Resultado</h3>'+
       '<div class="ci-line"><span class="k">' + IC.money + ' Valor Cobrado:</span><b>' + dinheiro(d.total) + '</b></div>'+
+      (Number(d.adicionalChuva||0) > 0 ? '<div class="ci-line"><span class="k">' + IC.plus + ' ' + rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo) + ':</span><b>' + dinheiro(d.adicionalChuva) + '</b></div>' : '')+
       '<div class="ci-lucro"><span>Lucro Estimado:</span><span class="v">' + dinheiro(lucro) + '</span></div>'+
       '<p class="private">' + IC.lock + ' Informação Privada</p></div>';
 }
@@ -1741,6 +1831,12 @@ function carregarConfig(){
   $("cfgPrecoIda").value = c.precoIda;
   $("cfgPrecoVolta").value = c.precoVolta;
   $("cfgValidade").value = c.validade;
+  var cfgChuva = configChuva();
+  $("cfgChuvaLevePct").value = cfgChuva.levePct;
+  $("cfgChuvaLeveMin").value = cfgChuva.leveMin;
+  $("cfgChuvaFortePct").value = cfgChuva.fortePct;
+  $("cfgChuvaForteMin").value = cfgChuva.forteMin;
+  atualizarBotoesChuva();
   $("qPrecoIda").value = c.precoIda;
   $("qPrecoVolta").value = c.precoVolta;
   motoPreview();
@@ -1770,6 +1866,10 @@ $("btnSalvarPrecos").addEventListener("click", function(){
   dados.config.precoIda = numero("cfgPrecoIda");
   dados.config.precoVolta = numero("cfgPrecoVolta");
   dados.config.validade = Math.max(1, Math.round(numero("cfgValidade") || 7));
+  dados.config.chuvaLevePct = numero("cfgChuvaLevePct");
+  dados.config.chuvaLeveMin = numero("cfgChuvaLeveMin");
+  dados.config.chuvaFortePct = numero("cfgChuvaFortePct");
+  dados.config.chuvaForteMin = numero("cfgChuvaForteMin");
   $("qPrecoIda").value = dados.config.precoIda;
   $("qPrecoVolta").value = dados.config.precoVolta;
   calcularOrcamento();
