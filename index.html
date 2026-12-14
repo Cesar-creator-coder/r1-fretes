@@ -229,6 +229,37 @@ nav#tabbar button.active{color:#fff;background:#342027}
   #view-documento{display:block!important}
   .doc{box-shadow:none;border-radius:0}
 }
+
+/* ===== Tempo real / relógio ===== */
+.weather-card{background:linear-gradient(145deg,#171717,#0a0a0a);border:1px solid #333;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
+.weather-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid #2b2b2b;padding-bottom:12px;margin-bottom:14px}
+.weather-clock{font-size:40px;line-height:1;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.weather-date{color:#d6d6d6;font-size:13px;margin-top:6px;text-transform:capitalize}
+.weather-city{text-align:right;min-width:110px}
+.weather-city b{font-size:17px;display:block}
+.weather-city span{color:#aaa;font-size:12px;display:block;margin-top:3px}
+.weather-live{display:inline-block;background:#e11d2e;color:#fff;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:6px}
+.weather-main{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.weather-temp{font-size:62px;font-weight:900;line-height:1}
+.weather-cond{font-size:17px;font-weight:800;margin-top:4px}
+.weather-feels{color:#bbb;font-size:13px;margin-top:3px}
+.weather-icon{width:92px;height:92px;flex:0 0 92px}
+.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.weather-metric{background:#101010;border:1px solid #2c2c2c;border-radius:14px;padding:10px;text-align:center}
+.weather-metric small{display:block;color:#aaa;font-size:11px;margin-bottom:4px}
+.weather-metric b{font-size:16px}
+.weather-hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.weather-hour{background:#111;border:1px solid #2b2b2b;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:#ccc}
+.weather-hour b{display:block;color:#fff;font-size:16px;margin:5px 0 2px}
+.weather-hour span{color:#7cc7ff;font-weight:700}
+.weather-alert{margin-top:12px;background:rgba(225,29,46,.14);border:1px solid rgba(225,29,46,.55);border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.35}
+.weather-actions{display:flex;gap:8px;margin-top:12px}
+.weather-actions input{flex:1;min-width:0;background:#0d0d0d;color:#fff;border:1px solid #383838;border-radius:12px;padding:12px;font-size:14px}
+.weather-actions button{background:#e11d2e;color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:900;cursor:pointer;min-height:44px}
+.weather-actions button.secondary{background:#1c1c1c;border:1px solid #3a3a3a}
+.weather-source{color:#888;font-size:11px;text-align:center;margin-top:10px}
+@media(max-width:380px){.weather-clock{font-size:34px}.weather-temp{font-size:52px}.weather-icon{width:76px;height:76px;flex-basis:76px}.weather-actions{flex-wrap:wrap}.weather-actions input{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -264,6 +295,43 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <div class="brand" style="padding-top:0">
       <div class="brand-name"><em>R1</em> FRETES</div>
       <div class="tagline">Fretes, Entregas e Transporte</div>
+    </div>
+
+
+    <div class="weather-card" id="weatherCard">
+      <div class="weather-top">
+        <div>
+          <div class="weather-clock" id="wClock">--:--:--</div>
+          <div class="weather-date" id="wDate">Carregando data...</div>
+        </div>
+        <div class="weather-city">
+          <span class="weather-live">TEMPO REAL</span>
+          <b id="wCity">Assis-SP</b>
+          <span id="wUpdated">Atualizando agora...</span>
+        </div>
+      </div>
+      <div class="weather-main">
+        <div>
+          <div class="weather-temp" id="wTemp">--°</div>
+          <div class="weather-cond" id="wCond">Buscando o tempo...</div>
+          <div class="weather-feels" id="wFeels">Sensação de --°</div>
+        </div>
+        <div class="weather-icon" id="wIcon" aria-hidden="true"></div>
+      </div>
+      <div class="weather-grid">
+        <div class="weather-metric"><small>Chance de chuva</small><b id="wRain">--%</b></div>
+        <div class="weather-metric"><small>Vento</small><b id="wWind">-- km/h</b></div>
+        <div class="weather-metric"><small>Umidade</small><b id="wHum">--%</b></div>
+      </div>
+      <div class="weather-hours" id="wHours"></div>
+      <div class="weather-alert"><b>Atenção na rua:</b> <span id="wAlert">conferindo a previsão das próximas horas.</span></div>
+      <div class="weather-actions">
+        <input id="wCityInput" type="text" placeholder="Buscar cidade do destino" autocomplete="off">
+        <button id="wSearch" type="button">Buscar</button>
+        <button id="wLocate" type="button" class="secondary">Minha localização</button>
+        <button id="wRefresh" type="button" class="secondary">Atualizar</button>
+      </div>
+      <div class="weather-source">Tempo gratuito em tempo real · atualiza a cada 15 minutos</div>
     </div>
 
     <button class="cta-novo" data-go="orcamento">
@@ -2473,5 +2541,148 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<script>
+/* ===== Tempo real, relógio e data (gratuito, sem chave) ===== */
+(function(){
+  var $w=function(id){return document.getElementById(id)};
+  if(!$w("weatherCard")) return;
+  var codigos={0:"Céu limpo",1:"Quase limpo",2:"Parcialmente nublado",3:"Nublado",45:"Neblina",48:"Neblina",51:"Garoa leve",53:"Garoa",55:"Garoa forte",56:"Garoa gelada",57:"Garoa gelada",61:"Chuva leve",63:"Chuva",65:"Chuva forte",66:"Chuva gelada",67:"Chuva gelada",71:"Neve leve",73:"Neve",75:"Neve forte",77:"Neve",80:"Pancadas de chuva",81:"Pancadas de chuva",82:"Pancadas fortes",85:"Pancadas de neve",86:"Pancadas de neve",95:"Tempestade",96:"Tempestade com granizo",99:"Tempestade com granizo"};
+  function icone(codigo,isDay){
+    var sol='<circle cx="34" cy="30" r="16" fill="#ffc928"/>';
+    var lua='<path d="M42 12a20 20 0 1 0 14 30A24 24 0 0 1 42 12Z" fill="#f4f6f8"/>';
+    var nuvem='<path d="M28 68a18 18 0 0 1 2-35 24 24 0 0 1 45 6 15 15 0 0 1-3 29Z" fill="#e8edf2"/>';
+    var chuva='<path d="M35 76l-4 10M52 76l-4 10M69 76l-4 10" stroke="#39a7ff" stroke-width="5" stroke-linecap="round"/>';
+    var raio='<path d="M52 68 42 86h10l-5 12 18-22H54l7-8Z" fill="#ffc928"/>';
+    var corpo="";
+    if(codigo===0||codigo===1) corpo=(isDay?sol:lua)+(codigo===1?nuvem:"");
+    else if(codigo===2) corpo=(isDay?sol:lua)+nuvem;
+    else if(codigo>=95) corpo=nuvem+raio;
+    else if((codigo>=51&&codigo<=67)||(codigo>=80&&codigo<=82)) corpo=nuvem+chuva;
+    else corpo=nuvem;
+    return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'+corpo+'</svg>';
+  }
+  function relogio(){
+    var agora=new Date();
+    $w("wClock").textContent=agora.toLocaleTimeString("pt-BR");
+    $w("wDate").textContent=agora.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+  }
+  relogio(); setInterval(relogio,1000);
+
+  var localAtual={lat:-22.661,lon:-50.412,nome:"Assis-SP"};
+  try{
+    var salvo=JSON.parse(localStorage.getItem("r1_tempo_local")||"null");
+    if(salvo&&salvo.lat&&salvo.lon&&salvo.nome) localAtual=salvo;
+  }catch(e){}
+  function salvarLocal(){ try{localStorage.setItem("r1_tempo_local",JSON.stringify(localAtual))}catch(e){} }
+  function mostrar(dados){
+    $w("wCity").textContent=dados.nome;
+    $w("wTemp").textContent=Math.round(dados.temp)+"°";
+    $w("wCond").textContent=dados.cond;
+    $w("wFeels").textContent="Sensação de "+Math.round(dados.sensacao)+"°"+(dados.min!=null?" · hoje "+Math.round(dados.min)+"° a "+Math.round(dados.max)+"°":"");
+    $w("wRain").textContent=(dados.chuva==null?"--":dados.chuva)+"%";
+    $w("wWind").textContent=Math.round(dados.vento)+" km/h";
+    $w("wHum").textContent=Math.round(dados.umidade)+"%";
+    $w("wIcon").innerHTML=icone(dados.codigo,dados.isDay);
+    var html="";
+    (dados.horas||[]).slice(0,4).forEach(function(h,i){
+      html+='<div class="weather-hour">'+(i===0?"Agora":h.hora)+'<b>'+Math.round(h.temp)+'°</b><span>'+(h.chuva||0)+'% chuva</span></div>';
+    });
+    $w("wHours").innerHTML=html;
+    var maiorChuva=Math.max.apply(null,(dados.horas||[{chuva:dados.chuva||0}]).map(function(h){return h.chuva||0}));
+    $w("wAlert").textContent=dados.codigo>=95?"tempestade na região. Evita sair agora se der, e redobra o cuidado na rua.":
+      maiorChuva>=60?"chance alta de chuva nas próximas horas. Leva a capa e cuidado com pista molhada.":
+      maiorChuva>=30?"pode chover nas próximas horas. Leva a capa por segurança.":
+      "sem chuva forte prevista nas próximas horas. Boa rua!";
+    $w("wUpdated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    try{localStorage.setItem("r1_tempo_ultimo",JSON.stringify(dados))}catch(e){}
+  }
+  function mostrarUltimoSalvo(){
+    try{
+      var ultimo=JSON.parse(localStorage.getItem("r1_tempo_ultimo")||"null");
+      if(ultimo){ mostrar(ultimo); $w("wUpdated").textContent="Sem conexão · último tempo salvo"; return true; }
+    }catch(e){}
+    return false;
+  }
+  function buscarOpenMeteo(){
+    var url="https://api.open-meteo.com/v1/forecast?latitude="+localAtual.lat+"&longitude="+localAtual.lon+
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m"+
+      "&hourly=temperature_2m,precipitation_probability,weather_code"+
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=2&timezone=auto";
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error("tempo"); return r.json(); }).then(function(d){
+      if(d.error||!d.current) throw new Error("tempo");
+      var idx=d.hourly.time.indexOf(d.current.time.slice(0,13)+":00");
+      if(idx<0) idx=0;
+      var horas=[];
+      for(var i=0;i<4;i++){
+        var j=idx+i;
+        if(d.hourly.time[j]) horas.push({hora:d.hourly.time[j].slice(11,16),temp:d.hourly.temperature_2m[j],chuva:d.hourly.precipitation_probability[j]||0});
+      }
+      mostrar({nome:localAtual.nome,temp:d.current.temperature_2m,sensacao:d.current.apparent_temperature,
+        cond:codigos[d.current.weather_code]||"Tempo atual",codigo:d.current.weather_code,isDay:d.current.is_day===1,
+        chuva:d.hourly.precipitation_probability[idx],vento:d.current.wind_speed_10m,umidade:d.current.relative_humidity_2m,
+        min:d.daily.temperature_2m_min[0],max:d.daily.temperature_2m_max[0],horas:horas});
+    });
+  }
+  function buscarReserva(){
+    var url="https://wttr.in/"+localAtual.lat+","+localAtual.lon+"?format=j1";
+    return fetch(url).then(function(r){ if(!r.ok) throw new Error("tempo"); return r.json(); }).then(function(d){
+      var c=d.current_condition[0], hoje=d.weather[0];
+      var horaAtual=new Date().getHours();
+      var horas=hoje.hourly.filter(function(h){return parseInt(h.time,10)/100>=horaAtual}).slice(0,4).map(function(h){
+        var hh=String(parseInt(h.time,10)/100).padStart(2,"0")+":00";
+        return {hora:hh,temp:parseFloat(h.tempC),chuva:parseInt(h.chanceofrain,10)||0};
+      });
+      if(!horas.length) horas=[{hora:"Agora",temp:parseFloat(c.temp_C),chuva:0}];
+      mostrar({nome:localAtual.nome,temp:parseFloat(c.temp_C),sensacao:parseFloat(c.FeelsLikeC),
+        cond:"Tempo atual",codigo:parseInt(c.weatherCode,10)===113?0:3,isDay:horaAtual>=6&&horaAtual<18,
+        chuva:horas[0].chuva,vento:parseFloat(c.windspeedKmph),umidade:parseFloat(c.humidity),
+        min:parseFloat(hoje.mintempC),max:parseFloat(hoje.maxtempC),horas:horas});
+    });
+  }
+  function atualizarTempo(){
+    $w("wCity").textContent=localAtual.nome;
+    $w("wUpdated").textContent="Atualizando agora...";
+    buscarOpenMeteo().catch(function(){ return buscarReserva(); }).catch(function(){
+      if(!mostrarUltimoSalvo()){
+        $w("wCond").textContent="Não consegui buscar o tempo";
+        $w("wUpdated").textContent="Confere a internet e toca em Atualizar";
+        $w("wAlert").textContent="sem conexão com a previsão agora.";
+      }
+    });
+  }
+  function buscarCidade(){
+    var q=$w("wCityInput").value.trim();
+    if(!q) return;
+    $w("wUpdated").textContent="Buscando cidade...";
+    fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=5&language=pt&format=json")
+      .then(function(r){return r.json()})
+      .then(function(d){
+        var lista=(d.results||[]);
+        var p=lista.filter(function(x){return x.country_code==="BR"})[0]||lista[0];
+        if(!p){ $w("wUpdated").textContent="Cidade não encontrada"; return; }
+        localAtual={lat:p.latitude,lon:p.longitude,nome:p.name+(p.admin1?" - "+p.admin1:"")};
+        salvarLocal(); atualizarTempo();
+      }).catch(function(){ $w("wUpdated").textContent="Sem conexão pra buscar a cidade"; });
+  }
+  $w("wSearch").addEventListener("click",buscarCidade);
+  $w("wCityInput").addEventListener("keydown",function(e){ if(e.key==="Enter") buscarCidade(); });
+  $w("wRefresh").addEventListener("click",atualizarTempo);
+  $w("wLocate").addEventListener("click",function(){
+    if(!navigator.geolocation){ $w("wUpdated").textContent="Localização não disponível neste aparelho"; return; }
+    $w("wUpdated").textContent="Pegando sua localização...";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      localAtual={lat:pos.coords.latitude,lon:pos.coords.longitude,nome:"Minha localização"};
+      salvarLocal(); atualizarTempo();
+    },function(){
+      $w("wUpdated").textContent="Localização não autorizada · mostrando "+localAtual.nome;
+    },{timeout:10000,maximumAge:300000});
+  });
+  atualizarTempo();
+  setInterval(atualizarTempo,15*60*1000);
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden) atualizarTempo(); });
+})();
+</script>
+
 </body>
 </html>
