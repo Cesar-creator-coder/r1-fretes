@@ -1,4 +1,4 @@
-const CACHE = "r1-fretes-v8-teste-tempo";
+const CACHE = "r1-fretes-v9-teste-tempo-chuva";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./logo-r1.png", "./moto-hero.webp", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
