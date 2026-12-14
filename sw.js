@@ -1,4 +1,4 @@
-const CACHE = "r1-fretes-v7-teste-diarias";
+const CACHE = "r1-fretes-v8-teste-tempo";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./logo-r1.png", "./moto-hero.webp", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -8,6 +8,7 @@ self.addEventListener("activate", (event) => {
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).then((response) => {
       const copy = response.clone();
