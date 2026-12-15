@@ -10,6 +10,10 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Silverius Entregas &amp; Diligências Empresariais: Assis e Região</title>
+    <!-- A logo da Silverius é a primeira imagem da página (loader, topo e
+         primeira tela): pré-carrega com prioridade máxima para ela nunca
+         ficar faltando nem demorar a aparecer. -->
+    <link rel="preload" as="image" href="logo.png" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -133,6 +137,11 @@
         padding:136px clamp(18px,6vw,84px) 70px;
         display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(36px,5vw,76px); align-items:center;
       }
+      /* Logo da Silverius na primeira tela, acima do nome: é a marca da
+         casa e precisa aparecer de cara, inteira e legível, sem depender
+         só da logozinha do topo. Tamanho contido para não empurrar a
+         frase, os botões nem a foto para fora da tela. */
+      .intro-logo{ width:min(240px,62vw); height:auto; margin:0 0 26px; filter:drop-shadow(0 16px 38px rgba(0,0,0,.65)); }
       .intro-name{ font-family:var(--display); font-weight:400; text-transform:uppercase; margin:0; line-height:1; }
       .intro-name .n1{
         display:block; font-size:clamp(60px,8.4vw,122px); letter-spacing:.015em; color:#fff;
@@ -653,6 +662,9 @@
         /* No celular a foto continua inteira na proporção 4/5, centrada e
            sem altura fixa cortando o entregador e a moto. */
         .intro-photo{ width:min(100%,430px); justify-self:center; }
+        /* Logo da Silverius um pouco menor no celular, inteira e legível,
+           sem empurrar nome, frase e botões para fora da primeira tela. */
+        .intro-logo{ width:min(212px,58vw); margin-bottom:20px; }
         /* Selo R1 ainda menor no celular, sem apertar nome nem frase. */
         .intro-r1{ margin-top:16px; gap:9px; }
         .intro-r1 img{ width:40px; }
@@ -710,14 +722,14 @@
   </head>
   <body>
     <div id="loader" aria-hidden="true">
-      <img src="logo.png" alt="" />
+      <img width="800" height="598" src="logo.png" alt="" fetchpriority="high" />
       <div class="load-track"><div class="load-bar" id="loadBar"></div></div>
       <div class="load-pct">Carregando a rota · <b id="loadPct">0%</b></div>
     </div>
 
     <header class="topbar" id="topbar">
       <a class="brand" href="#inicio" data-scroll>
-        <img src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+        <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" fetchpriority="high" />
         <span class="brand-name">Silverius<small>Entregas &amp; Diligências Empresariais</small></span>
       </a>
       <nav class="topnav" aria-label="Navegação principal">
@@ -758,12 +770,13 @@
       <section class="intro" id="inicio">
         <div class="intro-inner">
           <div class="intro-copy">
+            <img class="intro-logo" width="800" height="598" src="logo.png" alt="Logo da Silverius Entregas &amp; Diligências Empresariais" fetchpriority="high" />
             <h1 class="intro-name">
               <span class="n1">Silverius</span>
               <span class="n2">Entregas <span class="amp">&amp;</span> Diligências Empresariais</span>
             </h1>
             <div class="intro-r1">
-              <img width="500" height="284" src="logo-r1.png" alt="" />
+              <img width="368" height="209" src="logo-r1.png" alt="" />
               <span>Membro da Equipe R1</span>
             </div>
             <p class="intro-lead"><b>Entregas rápidas e diligências empresariais em Assis e região.</b> Coletamos e entregamos documentos, medicamentos, exames e encomendas para empresas e particulares, e pegamos a estrada quando a entrega precisa ir mais longe.</p>
@@ -835,7 +848,11 @@
           </article>
 
           <div class="cap cap-final" data-cap="final">
-            <img src="logo-final.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
+            <!-- Mesma logo do restante do site (logo.png, já carregada
+                 desde a primeira tela): a antiga logo-final.png era um
+                 arquivo separado de 2,8 MB que disputava a rede e demorava
+                 a aparecer. -->
+            <img width="800" height="598" src="logo.png" alt="Silverius Entregas &amp; Diligências Empresariais" />
             <h2>A rota termina aqui.<br />A sua entrega começa agora.</h2>
             <p>Assis e região · Empresas e particulares · Mais de 10 anos de experiência</p>
             <div class="hero-ctas">
@@ -1227,7 +1244,7 @@
             </div>
           </div>
           <div class="r1-card reveal">
-            <img width="500" height="284" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
+            <img width="368" height="209" src="logo-r1.png" alt="Logo da Equipe R1 de Assis-SP" />
             <h3>Membro da Equipe R1, Assis-SP</h3>
             <p>A Silverius faz parte da Equipe R1 de Assis-SP: uma equipe de entregadores unida pela agilidade, pela parceria e pelo compromisso com cada entrega.</p>
           </div>
