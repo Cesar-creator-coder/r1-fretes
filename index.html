@@ -664,12 +664,13 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <section class="view" id="view-documento">
     <div class="topbar"><button class="icon-btn" id="btn-doc-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Orçamento do Cliente</div><button class="icon-btn" id="btn-doc-share" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button></div>
     <div class="doc" id="doc-cliente"></div>
+    <button class="btn btn-red" id="btn-doc-pdf">Gerar PDF do cliente</button>
     <button class="btn btn-green" id="btn-doc-whats">Enviar no WhatsApp do cliente</button>
     <div class="btnrow">
       <button class="btn btn-dark" id="btn-doc-baixar">Baixar documento</button>
       <button class="btn btn-dark" id="btn-doc-interno">Controle Interno</button>
     </div>
-    <p class="note">Este é o documento do cliente: mostra só o serviço e os valores, sem custos e sem lucro. Pra imprimir ou salvar em PDF, use a impressão do aparelho com esta tela aberta. O controle interno é separado, só seu.</p>
+    <p class="note">Este é o documento do cliente: mostra só o serviço e os valores, sem custos e sem lucro. Toque em Gerar PDF do cliente pra baixar o comprovante bonito, pronto pra enviar ou imprimir. O controle interno é separado, só seu.</p>
   </section>
 
   <!-- ======= CONTROLE INTERNO ======= -->
@@ -677,6 +678,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <div class="topbar"><button class="icon-btn" id="btn-interno-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Interno</div><div class="spacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
     <div class="brand" style="padding-top:0"><img src="logo-r1.png" alt="Logo R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
     <div id="doc-interno"></div>
+    <button class="btn btn-red" id="btn-interno-pdf">Gerar PDF interno</button>
     <button class="btn btn-dark" id="btn-interno-doc">Ver Orçamento do Cliente</button>
     <button class="btn btn-green" id="btn-interno-whats">Enviar no meu WhatsApp (interno)</button>
     <p class="note">Este controle é só seu: tem custos e lucro. O envio acima é separado do WhatsApp do cliente — não mande este pro cliente.</p>
@@ -1698,6 +1700,419 @@ function renderInterno(){
 }
 $("btn-interno-voltar").addEventListener("click", function(){ ir("documento"); renderDocumento(); });
 $("btn-interno-doc").addEventListener("click", function(){ ir("documento"); renderDocumento(); });
+
+/* ---------- PDF do comprovante (cliente e interno) ---------- */
+/* Geração autocontida e offline: desenha o comprovante em canvas A4 em
+   alta resolução e monta o PDF de uma página com a imagem embutida.
+   Não altera cálculos, telas, WhatsApp nem salvamento. */
+var PDF_W = 1654, PDF_H = 2339, PDF_M = 96;
+function pdfFonte(tam, peso, familia){
+  return peso + " " + Math.round(tam) + "px " + (familia === "Archivo" ? '"Archivo", Arial, sans-serif' : '"Barlow", Arial, sans-serif');
+}
+function pdfRR(ctx, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.arcTo(x+w, y, x+w, y+r, r);
+  ctx.lineTo(x+w, y+h-r); ctx.arcTo(x+w, y+h, x+w-r, y+h, r);
+  ctx.lineTo(x+r, y+h); ctx.arcTo(x, y+h, x, y+h-r, r);
+  ctx.lineTo(x, y+r); ctx.arcTo(x, y, x+r, y, r);
+  ctx.closePath();
+}
+function pdfQuebrar(ctx, texto, maxW){
+  var palavras = String(texto == null ? "" : texto).split(/\s+/).filter(function(p){ return p; });
+  if(!palavras.length) return [""];
+  var linhas = [], atual = "";
+  palavras.forEach(function(p){
+    while(ctx.measureText(p).width > maxW && p.length > 1){
+      var corte = p.length - 1;
+      while(corte > 1 && ctx.measureText(p.slice(0, corte)).width > maxW) corte--;
+      if(atual){ linhas.push(atual); atual = ""; }
+      linhas.push(p.slice(0, corte));
+      p = p.slice(corte);
+    }
+    var teste = atual ? atual + " " + p : p;
+    if(ctx.measureText(teste).width <= maxW){ atual = teste; }
+    else { if(atual) linhas.push(atual); atual = p; }
+  });
+  if(atual) linhas.push(atual);
+  return linhas;
+}
+function pdfAjustar(ctx, texto, maxW, tam, peso, familia){
+  ctx.font = pdfFonte(tam, peso, familia);
+  while(tam > 20 && ctx.measureText(texto).width > maxW){
+    tam -= 2;
+    ctx.font = pdfFonte(tam, peso, familia);
+  }
+  return tam;
+}
+function pdfGradienteVermelho(ctx, x, y, w, h){
+  var g = ctx.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, "#ff2015");
+  g.addColorStop(1, "#b00500");
+  return g;
+}
+/* Faixa vermelha de seção. Retorna a altura ocupada. */
+function pdfFaixa(ctx, y, titulo, desenhar){
+  var x = PDF_M, w = PDF_W - PDF_M*2, h = 74;
+  if(desenhar){
+    ctx.fillStyle = pdfGradienteVermelho(ctx, x, y, w, h);
+    pdfRR(ctx, x, y, w, h, 14); ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    pdfAjustar(ctx, titulo, w - 68, 42, 800, "Archivo");
+    ctx.fillText(titulo, x + 34, y + h/2 + 2);
+  }
+  return h + 18;
+}
+/* Campo com rótulo pequeno em cima e valor grande embaixo (quebra linha). */
+function pdfCampo(ctx, x, y, w, rotulo, valor, corRotulo, corValor, desenhar){
+  ctx.font = pdfFonte(46, 700);
+  var linhas = pdfQuebrar(ctx, valor, w);
+  if(desenhar){
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = corRotulo;
+    ctx.font = pdfFonte(33, 600);
+    ctx.fillText(String(rotulo).toUpperCase(), x, y + 34);
+    ctx.fillStyle = corValor;
+    ctx.font = pdfFonte(46, 700);
+    linhas.forEach(function(l, i){ ctx.fillText(l, x, y + 40 + 46 + i*56); });
+  }
+  return 40 + linhas.length*56 + 16;
+}
+/* Linha de valor: descrição à esquerda (quebra linha), valor à direita. */
+function pdfLinhaValor(ctx, x, y, w, rotulo, valor, corRotulo, corValor, corDivisor, desenhar){
+  ctx.font = pdfFonte(46, 800);
+  var wValor = ctx.measureText(valor).width;
+  ctx.font = pdfFonte(44, 600);
+  var linhas = pdfQuebrar(ctx, rotulo, w - wValor - 44);
+  var h = Math.max(linhas.length*54, 54) + 16;
+  if(desenhar){
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
+    ctx.fillStyle = corRotulo;
+    ctx.font = pdfFonte(44, 600);
+    linhas.forEach(function(l, i){ ctx.fillText(l, x, y + 44 + i*54); });
+    ctx.textAlign = "right";
+    ctx.fillStyle = corValor;
+    ctx.font = pdfFonte(46, 800);
+    ctx.fillText(valor, x + w, y + 44);
+    if(corDivisor){
+      ctx.strokeStyle = corDivisor; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, y + h - 4); ctx.lineTo(x + w, y + h - 4); ctx.stroke();
+    }
+  }
+  return h;
+}
+function pdfLogoETitulo(ctx, y, logo, larguraLogo, corFretes, desenhar){
+  var hLogo = larguraLogo * 419 / 738;
+  if(desenhar){
+    if(logo) ctx.drawImage(logo, (PDF_W - larguraLogo)/2, y, larguraLogo, hLogo);
+    ctx.textBaseline = "alphabetic";
+    ctx.font = "italic " + pdfFonte(76, 900, "Archivo");
+    var wR1 = ctx.measureText("R1 ").width, wFr = ctx.measureText("FRETES").width;
+    var x0 = (PDF_W - wR1 - wFr)/2, yT = y + hLogo + 16 + 72;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#e10600";
+    ctx.fillText("R1 ", x0, yT);
+    ctx.fillStyle = corFretes;
+    ctx.fillText("FRETES", x0 + wR1, yT);
+  }
+  return hLogo + 16 + 84;
+}
+function pdfFotosAltura(qtd){
+  if(!qtd) return 0;
+  var cols = Math.min(qtd, 3), linhas = Math.ceil(Math.min(qtd, 6) / cols);
+  var w = PDF_W - PDF_M*2, tw = (w - (cols - 1)*24) / cols;
+  return linhas * (tw * 0.72) + (linhas - 1)*24;
+}
+function pdfDesenharFotos(ctx, y, fotos){
+  var lista = fotos.slice(0, 6), cols = Math.min(lista.length, 3);
+  var w = PDF_W - PDF_M*2, tw = (w - (cols - 1)*24) / cols, th = tw * 0.72;
+  lista.forEach(function(img, i){
+    if(!img) return;
+    var cx = PDF_M + (i % cols) * (tw + 24), cy = y + Math.floor(i / cols) * (th + 24);
+    var escala = Math.max(tw / img.width, th / img.height);
+    var sw = tw / escala, sh = th / escala;
+    ctx.save();
+    pdfRR(ctx, cx, cy, tw, th, 16); ctx.clip();
+    ctx.drawImage(img, (img.width - sw)/2, (img.height - sh)/2, sw, sh, cx, cy, tw, th);
+    ctx.restore();
+  });
+}
+/* Monta o layout do cliente; com desenhar=false só mede a altura total. */
+function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
+  var x = PDF_M, w = PDF_W - PDF_M*2, y = 52;
+  if(desenhar){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, PDF_W, PDF_H); }
+  y += pdfLogoETitulo(ctx, y, logo, 400, "#111", desenhar) + 8;
+  if(desenhar){
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#111";
+    var meta = "Orçamento Nº: " + String(d.numero||0).padStart(6,"0") + "   ·   Data: " + fmtData(d.data);
+    pdfAjustar(ctx, meta, w, 43, 700);
+    ctx.fillText(meta, PDF_W/2, y + 43);
+    ctx.fillStyle = "#e10600";
+    ctx.fillRect(x, y + 66, w, 7);
+  }
+  y += 52 + 22 + 7 + 28;
+  y += pdfFaixa(ctx, y, "Cliente", desenhar);
+  y += pdfCampo(ctx, x + 8, y, w - 16, "Nome", d.cliente || "Não informado", "#6b7280", "#111", desenhar);
+  if(d.telefone) y += pdfCampo(ctx, x + 8, y, w - 16, "Telefone", d.telefone, "#6b7280", "#111", desenhar);
+  y += 22;
+  y += pdfFaixa(ctx, y, "Percurso", desenhar);
+  y += pdfCampo(ctx, x + 8, y, w - 16, "Origem", d.origem || "—", "#6b7280", "#111", desenhar);
+  y += pdfCampo(ctx, x + 8, y, w - 16, "Destino", d.destino || "—", "#6b7280", "#111", desenhar);
+  var metade = (w - 16 - 36) / 2;
+  var hDist = pdfCampo(ctx, x + 8, y, metade, "Distância estimada", d.distancia + " km", "#6b7280", "#111", desenhar);
+  var hTempo = d.tempo ? pdfCampo(ctx, x + 8 + metade + 36, y, metade, "Tempo estimado", d.tempo, "#6b7280", "#111", desenhar) : 0;
+  y += Math.max(hDist, hTempo) + 22;
+  y += pdfFaixa(ctx, y, "Serviço", desenhar);
+  ctx.font = pdfFonte(46, 700);
+  var linhasServ = pdfQuebrar(ctx, d.tipoDoc || "—", w - 16);
+  if(desenhar){
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#111"; ctx.font = pdfFonte(46, 700);
+    linhasServ.forEach(function(l, i){ ctx.fillText(l, x + 8, y + 46 + i*56); });
+  }
+  y += linhasServ.length*56 + 16 + 22;
+  y += pdfFaixa(ctx, y, "Valores do Serviço", desenhar);
+  y += pdfLinhaValor(ctx, x + 8, y, w - 16, "Frete", dinheiro(d.frete), "#374151", "#111", "#e5e7eb", desenhar);
+  if(Number(d.adicionalChuva||0) > 0)
+    y += pdfLinhaValor(ctx, x + 8, y, w - 16, rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo), dinheiro(d.adicionalChuva), "#374151", "#111", "#e5e7eb", desenhar);
+  y += pdfLinhaValor(ctx, x + 8, y, w - 16, "Pedágios", dinheiro(d.pedagio), "#374151", "#111", "#e5e7eb", desenhar);
+  y += pdfLinhaValor(ctx, x + 8, y, w - 16, "Adicionais", dinheiro(d.adicional), "#374151", "#111", null, desenhar);
+  y += 26;
+  if(desenhar){
+    ctx.fillStyle = pdfGradienteVermelho(ctx, x, y, w, 196);
+    pdfRR(ctx, x, y, w, 196, 22); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.font = pdfFonte(40, 700);
+    ctx.fillText("V A L O R   T O T A L", PDF_W/2, y + 62);
+    pdfAjustar(ctx, dinheiro(d.total), w - 120, 112, 900, "Archivo");
+    ctx.fillText(dinheiro(d.total), PDF_W/2, y + 172);
+  }
+  y += 196 + 30;
+  if(fotos && fotos.length){
+    y += pdfFaixa(ctx, y, "Fotos do serviço", desenhar);
+    if(desenhar) pdfDesenharFotos(ctx, y, fotos);
+    y += pdfFotosAltura(fotos.length) + 28;
+  }
+  if(desenhar){
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#333"; ctx.font = pdfFonte(40, 500);
+    ctx.fillText("Orçamento válido por " + dados.config.validade + " dias.", PDF_W/2, y + 40);
+    ctx.fillStyle = "#111"; ctx.font = pdfFonte(45, 800);
+    ctx.fillText("Obrigado por escolher a Equipe R1!", PDF_W/2, y + 40 + 58);
+    ctx.fillStyle = "#6b7280"; ctx.font = pdfFonte(37, 600);
+    ctx.fillText("R1 Fretes · Conectando Destinos", PDF_W/2, y + 40 + 58 + 52);
+  }
+  y += 40 + 58 + 52 + 48;
+  return y;
+}
+/* Card escuro do interno: mede o conteúdo, desenha o fundo e o conteúdo. */
+function pdfCardInterno(ctx, y, titulo, conteudo, desenhar){
+  var x = PDF_M, w = PDF_W - PDF_M*2, pad = 36;
+  var hConteudo = conteudo(ctx, x + pad, y + 30 + 70, w - pad*2, false);
+  var h = 30 + 70 + hConteudo + 26;
+  if(desenhar){
+    ctx.fillStyle = "#141518";
+    pdfRR(ctx, x, y, w, h, 24); ctx.fill();
+    ctx.strokeStyle = "#2a2b2f"; ctx.lineWidth = 2;
+    pdfRR(ctx, x, y, w, h, 24); ctx.stroke();
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#fff";
+    pdfAjustar(ctx, titulo, w - pad*2, 44, 800, "Archivo");
+    ctx.fillText(titulo, x + pad, y + 30 + 44);
+    ctx.fillStyle = "#e10600";
+    ctx.fillRect(x + pad, y + 30 + 58, w - pad*2, 5);
+    conteudo(ctx, x + pad, y + 30 + 70, w - pad*2, true);
+  }
+  return h + 26;
+}
+function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
+  var x = PDF_M, w = PDF_W - PDF_M*2, y = 48;
+  var c = d.custos, lucro = d.total - c.total;
+  if(desenhar){ ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, PDF_W, PDF_H); }
+  y += pdfLogoETitulo(ctx, y, logo, 360, "#fff", desenhar) + 16;
+  if(desenhar){
+    ctx.fillStyle = pdfGradienteVermelho(ctx, x, y, w, 94);
+    pdfRR(ctx, x, y, w, 94, 18); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    pdfAjustar(ctx, "CONTROLE INTERNO", w - 80, 56, 900, "Archivo");
+    ctx.fillText("CONTROLE INTERNO", PDF_W/2, y + 49);
+  }
+  y += 94 + 16;
+  if(desenhar){
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#a8a29e"; ctx.font = pdfFonte(41, 600);
+    ctx.fillText("Serviço Nº: " + String(d.numero||0).padStart(6,"0") + "   ·   Data: " + fmtData(d.data), PDF_W/2, y + 41);
+  }
+  y += 52 + 24;
+  y += pdfCardInterno(ctx, y, "Dados do Serviço", function(ctx2, cx, cy, cw, des){
+    var yy = cy;
+    yy += pdfCampo(ctx2, cx, yy, cw, "Cliente", d.cliente || "—", "#a8a29e", "#fff", des);
+    yy += pdfCampo(ctx2, cx, yy, cw, "Origem", d.origem || "—", "#a8a29e", "#fff", des);
+    yy += pdfCampo(ctx2, cx, yy, cw, "Destino", d.destino || "—", "#a8a29e", "#fff", des);
+    yy += pdfCampo(ctx2, cx, yy, cw, "Distância", c.km + " km", "#a8a29e", "#fff", des);
+    return yy - cy;
+  }, desenhar);
+  y += pdfCardInterno(ctx, y, "Custos Estimados", function(ctx2, cx, cy, cw, des){
+    var yy = cy;
+    yy += pdfLinhaValor(ctx2, cx, yy, cw, "Combustível", dinheiro(c.combustivel), "#d6d3d1", "#fff", "#2a2b2f", des);
+    yy += pdfLinhaValor(ctx2, cx, yy, cw, "Manutenção", dinheiro(c.manutencao), "#d6d3d1", "#fff", "#2a2b2f", des);
+    yy += pdfLinhaValor(ctx2, cx, yy, cw, "Pedágios", dinheiro(c.pedagios), "#d6d3d1", "#fff", "#2a2b2f", des);
+    yy += pdfLinhaValor(ctx2, cx, yy, cw, "Outros Custos", dinheiro(c.outros), "#d6d3d1", "#fff", null, des);
+    yy += 16;
+    if(des){
+      ctx2.fillStyle = pdfGradienteVermelho(ctx2, cx, yy, cw, 172);
+      pdfRR(ctx2, cx, yy, cw, 172, 20); ctx2.fill();
+      ctx2.fillStyle = "#fff"; ctx2.textAlign = "center"; ctx2.textBaseline = "alphabetic";
+      ctx2.font = pdfFonte(38, 700);
+      ctx2.fillText("C U S T O   T O T A L", cx + cw/2, yy + 56);
+      pdfAjustar(ctx2, dinheiro(c.total), cw - 100, 96, 900, "Archivo");
+      ctx2.fillText(dinheiro(c.total), cx + cw/2, yy + 150);
+    }
+    yy += 172;
+    return yy - cy;
+  }, desenhar);
+  y += pdfCardInterno(ctx, y, "Resultado", function(ctx2, cx, cy, cw, des){
+    var yy = cy;
+    yy += pdfLinhaValor(ctx2, cx, yy, cw, "Valor Cobrado", dinheiro(d.total), "#d6d3d1", "#fff", "#2a2b2f", des);
+    if(Number(d.adicionalChuva||0) > 0)
+      yy += pdfLinhaValor(ctx2, cx, yy, cw, rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo), dinheiro(d.adicionalChuva), "#d6d3d1", "#fff", "#2a2b2f", des);
+    yy += 16;
+    if(des){
+      ctx2.fillStyle = "#14532d";
+      pdfRR(ctx2, cx, yy, cw, 154, 20); ctx2.fill();
+      ctx2.strokeStyle = "#22c55e"; ctx2.lineWidth = 3;
+      pdfRR(ctx2, cx, yy, cw, 154, 20); ctx2.stroke();
+      ctx2.textBaseline = "middle";
+      ctx2.textAlign = "left";
+      ctx2.fillStyle = "#fff"; ctx2.font = pdfFonte(44, 700);
+      ctx2.fillText("Lucro Estimado", cx + 36, yy + 79);
+      ctx2.textAlign = "right";
+      ctx2.fillStyle = "#4ade80";
+      var wRot = ctx2.measureText("Lucro Estimado").width;
+      pdfAjustar(ctx2, dinheiro(lucro), cw - wRot - 120, 80, 900, "Archivo");
+      ctx2.fillText(dinheiro(lucro), cx + cw - 36, yy + 79);
+    }
+    yy += 154;
+    return yy - cy;
+  }, desenhar);
+  if(desenhar){
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#f87171"; ctx.font = pdfFonte(42, 700);
+    ctx.fillText("Informação Privada — não enviar ao cliente", PDF_W/2, y + 42);
+  }
+  y += 52 + 46;
+  return y;
+}
+/* Desenha numa página A4, encolhendo só o necessário pra caber tudo. */
+function pdfDesenharPagina(layout, d, logo, fotos, corFundo){
+  var canvas = document.createElement("canvas");
+  canvas.width = PDF_W; canvas.height = PDF_H;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = corFundo; ctx.fillRect(0, 0, PDF_W, PDF_H);
+  var altura = layout(ctx, d, logo, fotos, false);
+  var escala = Math.min(1.04, PDF_H / altura);
+  ctx.save();
+  ctx.translate((PDF_W - PDF_W*escala)/2, (PDF_H - altura*escala)/2);
+  ctx.scale(escala, escala);
+  layout(ctx, d, logo, fotos, true);
+  ctx.restore();
+  return canvas;
+}
+function pdfCanvasParaJpeg(canvas){
+  var url = canvas.toDataURL("image/jpeg", 0.92);
+  var bin = atob(url.split(",")[1]);
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+/* Monta um PDF A4 de uma página com o JPEG embutido (sem biblioteca). */
+function pdfMontar(jpeg, imgW, imgH){
+  var enc = new TextEncoder();
+  var partes = [], pos = 0, offsets = [];
+  function empurrar(b){ partes.push(b); pos += b.length; }
+  function texto(s){ empurrar(enc.encode(s)); }
+  function objeto(n, corpo){
+    offsets[n] = pos;
+    texto(n + " 0 obj\n");
+    if(typeof corpo === "string") texto(corpo);
+    else empurrar(corpo);
+    texto("\nendobj\n");
+  }
+  texto("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  objeto(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  objeto(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  objeto(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
+  offsets[4] = pos;
+  texto("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
+  empurrar(jpeg);
+  texto("\nendstream\nendobj\n");
+  var conteudo = "q 595.28 0 0 841.89 0 0 cm /Im1 Do Q";
+  objeto(5, "<< /Length " + conteudo.length + " >>\nstream\n" + conteudo + "\nendstream");
+  var xref = pos;
+  var tabela = "xref\n0 6\n0000000000 65535 f \n";
+  for(var n = 1; n <= 5; n++) tabela += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
+  texto(tabela + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+  var total = 0;
+  partes.forEach(function(p){ total += p.length; });
+  var saida = new Uint8Array(total), o = 0;
+  partes.forEach(function(p){ saida.set(p, o); o += p.length; });
+  return saida;
+}
+function pdfBaixar(nome, bytes){
+  var blob = new Blob([bytes], {type: "application/pdf"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function pdfCarregarImagem(src){
+  return new Promise(function(res){
+    if(!src){ res(null); return; }
+    var img = new Image();
+    img.onload = function(){ res(img); };
+    img.onerror = function(){ res(null); };
+    img.src = src;
+  });
+}
+function pdfCarregarFotos(d){
+  var lista = midiasDoServico(d.servicoId).filter(function(m){ return m.tipo === "foto"; }).slice(0, 6);
+  return Promise.all(lista.map(function(m){
+    return new Promise(function(res){
+      var pronto = false;
+      function terminar(src){ if(!pronto){ pronto = true; pdfCarregarImagem(src).then(res); } }
+      if(fotoCache[m.id]) terminar(fotoCache[m.id]);
+      else {
+        carregarFoto(m.id, function(){ terminar(fotoCache[m.id]); });
+        setTimeout(function(){ terminar(fotoCache[m.id] || null); }, 2000);
+      }
+    });
+  })).then(function(imgs){ return imgs.filter(function(i){ return i; }); });
+}
+function gerarPdfComprovante(interno){
+  if(!docAtual) return;
+  var d = docAtual;
+  aviso("Gerando PDF...");
+  var promessas = [pdfCarregarImagem("logo-r1.png")];
+  promessas.push(interno ? Promise.resolve([]) : pdfCarregarFotos(d));
+  Promise.all(promessas).then(function(r){
+    var logo = r[0], fotos = r[1];
+    var canvas = interno ? pdfDesenharPagina(pdfLayoutInterno, d, logo, null, "#050505")
+                         : pdfDesenharPagina(pdfLayoutCliente, d, logo, fotos, "#fff");
+    var bytes = pdfMontar(pdfCanvasParaJpeg(canvas), canvas.width, canvas.height);
+    var num = String(d.numero||0).padStart(6,"0");
+    pdfBaixar(interno ? "controle-interno-r1-" + num + ".pdf" : "orcamento-r1-" + num + ".pdf", bytes);
+    aviso(interno ? "PDF interno gerado" : "PDF do cliente gerado");
+  }).catch(function(){
+    aviso("Não consegui gerar o PDF agora. Tente de novo.");
+  });
+}
+$("btn-doc-pdf").addEventListener("click", function(){ gerarPdfComprovante(false); });
+$("btn-interno-pdf").addEventListener("click", function(){ gerarPdfComprovante(true); });
 
 /* ---------- financeiro ---------- */
 function renderFinanceiro(){
