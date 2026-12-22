@@ -8,14 +8,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="R1 Fretes">
+<meta name="apple-mobile-web-app-title" content="Silverius R1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<title>R1 Fretes</title>
+<title>Silverius R1</title>
 <style>
 :root{
   --bg:#050505; --panel:#111214; --panel2:#17181b; --card:#1b1c1f; --line:#2a2b2f;
@@ -43,7 +43,7 @@ svg.ic{width:22px;height:22px;flex:0 0 auto}
 #splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 34%,rgba(0,0,0,.30) 58%,rgba(0,0,0,.94) 100%)}
 #splash .content{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:34px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
 #splash .logo{width:230px;max-width:72vw;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.7))}
-#splash .s-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:44px;line-height:1;margin-top:6px;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#splash .s-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:min(44px,11vw);white-space:nowrap;line-height:1;margin-top:6px;text-shadow:0 4px 18px rgba(0,0,0,.8)}
 #splash .s-name em{font-style:italic;color:var(--red2)}
 #splash .s-tag{font-size:17px;font-weight:600;color:#fff;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 #splash .grow{flex:1}
@@ -61,7 +61,7 @@ body.entrou #splash{display:none}
 .topbar .tlogo{height:40px;width:auto}
 .brand{text-align:center;padding:6px 16px 4px}
 .brand img{width:172px;max-width:62vw;height:auto;display:block;margin:0 auto}
-.brand .brand-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:30px;line-height:1;margin-top:2px}
+.brand .brand-name{font-family:"Archivo",sans-serif;font-style:italic;font-weight:900;font-size:min(30px,8vw);white-space:nowrap;line-height:1;margin-top:2px}
 .brand .brand-name em{font-style:italic;color:var(--red2)}
 .brand .tagline{color:var(--silver);font-size:14.5px;margin-top:5px;font-weight:500}
 .brand .equipe{color:var(--muted);font-size:12.5px;margin-top:2px;letter-spacing:.14em;text-transform:uppercase}
@@ -202,14 +202,42 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .transp-detalhe{color:var(--muted);font-size:13.5px;line-height:1.45}
 .transp-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .transp-botoes .btn{flex:1 1 auto}
+.oculto{display:none!important}
+.fech-mes-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fech-mes-item{border:1px solid #2b3440;border-radius:14px;padding:13px;background:rgba(10,12,15,.55)}
+.fech-mes-item small{display:block;color:var(--muted);font-size:14px;font-weight:700}
+.fech-mes-num{display:block;font-size:25px;overflow-wrap:anywhere;font-weight:900;line-height:1.2;margin-top:3px}
+.fech-mes-linha{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding:9px 2px;border-top:1px solid #2b3440}
+.fech-mes-linha b{font-size:18px}
+.resumo-auto{border:1.5px solid #14532d;background:linear-gradient(160deg,rgba(20,83,45,.20),rgba(18,20,24,.92));border-radius:14px;padding:13px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.6}
+.resumo-auto b{color:#fff}.resumo-auto .btn{margin-top:9px;min-height:46px}
+.transp-resumo{display:flex;gap:11px;align-items:center;border:1px solid #2b3440;border-radius:14px;padding:10px 12px;margin-top:9px;background:rgba(10,12,15,.55)}
+.transp-resumo .transp-foto,.transp-resumo .transp-foto-vazia{width:48px;height:48px;flex-basis:48px}
+.transp-resumo .txt{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+.fechamento-box{border:1.5px solid #7a1111;border-radius:14px;padding:13px;margin-top:4px;background:rgba(29,5,5,.45)}
+.orc-pend-item{border:1px solid #2b3440;border-radius:14px;padding:13px;margin-top:10px;background:rgba(10,12,15,.55);font-size:14.5px;line-height:1.55}
+.selo-aguardando{display:inline-block;background:#b45309;color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:4px 10px;margin:4px 0}
+.selo-aprovado{display:inline-block;background:#16a34a;color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:4px 10px;margin:4px 0}
 .foto-status{font-size:13.5px;font-weight:700;margin-top:8px;color:var(--muted)}
 .foto-status.ok{color:#22c55e}.foto-status.erro{color:#f87171}
 .passo-box{margin-top:12px;border:1px solid #2b3440;background:rgba(10,12,15,.55);border-radius:14px;padding:12px}
-.passo-box.atual{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.35)}
-.passo-box.feito{border-color:#14532d;opacity:.92}
+.passo-box.atual{border-color:#f59e0b;box-shadow:0 0 0 2px rgba(245,158,11,.45);animation:etapaPulsaApp 1.8s ease-in-out infinite}
+.passo-box.feito{border-color:#22c55e;background:linear-gradient(160deg,rgba(20,83,45,.35),rgba(10,12,15,.55))}
+.passo-box.aguardando{opacity:.62;border-style:dashed}
+@keyframes etapaPulsaApp{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.25)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.5)}}
+.etapa-tag{display:inline-block;font-weight:900;font-size:12.5px;border-radius:999px;padding:3px 11px;margin-left:8px;vertical-align:middle}
+.etapa-tag.feito{background:#16a34a;color:#fff}
+.etapa-tag.atual{background:#f59e0b;color:#1a1200}
+.etapa-tag.aguardando{background:#374151;color:#d1d5db}
+.ocorrencia-box{margin-top:12px;border:1.5px solid #ef4444;background:rgba(127,29,29,.35);border-radius:14px;padding:13px}
+.ocorrencia-box b{color:#fca5a5}
+.ocorrencia-item{margin-top:8px;font-size:14.5px;line-height:1.55}
+.ocorrencia-item img{width:100px;height:100px;object-fit:cover;border-radius:10px;display:block;margin-top:6px}
+.btn-problema{background:#7f1d1d!important;border:1.5px solid #ef4444!important;color:#fecaca!important}
 .passo-tit{font-weight:900;font-size:16px;display:flex;gap:8px;align-items:center}
-.passo-num{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 26px}
+.passo-num{background:#6b7280;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 26px}
 .passo-box.feito .passo-num{background:#22c55e}
+.passo-box.atual .passo-num{background:#f59e0b;color:#1a1200}
 .passo-check{color:var(--muted);font-size:13.5px;line-height:1.7;margin:6px 0}
 .passo-check .ok{color:#22c55e;font-weight:800}.passo-check .falta{color:#fbbf24;font-weight:800}
 .passo-box .btn{width:100%;min-height:54px;font-size:16px}
@@ -327,7 +355,8 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .acomp-box .acomp-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
 .acomp-etapas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .acomp-etapas .btn{min-height:48px;font-size:14.5px}
-.btn-etapa-atual{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important;border-color:#22c55e!important}
+.btn-etapa-atual{background:linear-gradient(135deg,#f59e0b,#d97706)!important;color:#1a1200!important;border-color:#f59e0b!important;animation:etapaPulsaApp 1.8s ease-in-out infinite}
+.btn-etapa-feita{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important;border-color:#22c55e!important}
 .acomp-codigo{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all}
 .ativo-box{margin:14px 0 4px;border:1.5px solid #22c55e;background:linear-gradient(160deg,rgba(20,83,45,.35),rgba(18,20,24,.9));border-radius:18px;padding:16px;box-shadow:0 0 0 1px rgba(34,197,94,.25),0 10px 28px rgba(0,0,0,.45)}
 .ativo-tit{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:.02em}
@@ -375,9 +404,9 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <img class="bg" src="moto-hero.webp" alt="Moto esportiva preta com detalhes vermelhos em uma cidade à noite">
     <div class="shade"></div>
     <div class="content">
-      <img class="logo" src="logo-r1.png" alt="Logo R1">
-      <div class="s-name"><em>R1</em> FRETES</div>
-      <div class="s-tag">Fretes, Entregas e Transporte</div>
+      <img class="logo" src="logo-r1.png" alt="Logo Silverius R1">
+      <div class="s-name">SILVERIUS <em>R1</em></div>
+      <div class="s-tag">Silverius Entregas &amp; Diligências Empresariais</div>
       <div class="grow"></div>
       <div class="script">Conectando Destinos</div>
       <div class="equipe">Equipe R1 · Assis-SP</div>
@@ -394,12 +423,12 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <section class="view" id="view-menu">
     <div class="topbar">
       <button class="icon-btn" data-go="inicio" aria-label="Visão geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="title" style="display:flex;justify-content:center"><img class="tlogo" src="logo-r1.png" alt="R1 Fretes"></div>
+      <div class="title" style="display:flex;justify-content:center"><img class="tlogo" src="logo-r1.png" alt="Silverius R1"></div>
       <button class="icon-btn" data-go="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2Z"/></svg></button>
     </div>
     <div class="brand" style="padding-top:0">
-      <div class="brand-name"><em>R1</em> FRETES</div>
-      <div class="tagline">Fretes, Entregas e Transporte</div>
+      <div class="brand-name">SILVERIUS <em>R1</em></div>
+      <div class="tagline">Silverius Entregas &amp; Diligências Empresariais</div>
     </div>
 
 
@@ -583,6 +612,15 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <div class="dstat"><small>Recebido no mês</small><strong class="green" id="dMes">R$ 0,00</strong></div>
       <div class="dstat"><small>Executados hoje</small><strong id="dExecHoje">0</strong></div>
     </div>
+    <div class="card" style="margin-top:12px">
+      <h3 class="ctitle" id="fechMesTitulo">Fechamento do mês</h3>
+      <div class="btnrow" style="margin-top:0">
+        <button class="btn btn-red" type="button" id="fechMesAtual">Mês atual</button>
+        <button class="btn btn-dark" type="button" id="fechMesAnterior">Mês anterior</button>
+      </div>
+      <div id="fechMesConteudo"></div>
+      <p class="note">Orçamento aguardando aprovação ainda não é dinheiro: não conta como entrada. Orçamento não aprovado e apagado também não conta. Só entra o valor recebido de serviço fechado.</p>
+    </div>
     <div class="btnrow">
       <button class="btn btn-red" data-go="ativos">Serviço ativo</button>
       <button class="btn btn-green" data-go="executados">Serviços executados</button>
@@ -623,10 +661,11 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <h3 class="ctitle" id="tituloServico">Cadastrar serviço</h3>
       <form id="formServico">
         <input type="hidden" id="servicoId">
+        <div class="resumo-auto oculto" id="svResumoOrcamento"><b>Orçamento já pronto, levado automático:</b><div id="svResumoOrcamentoTxt"></div><div>Complete só o que falta abaixo: o que transporta, retirar com, entregar para e quem vai transportar.</div><button class="btn btn-dark" type="button" id="svResumoCorrigir">Corrigir dados do orçamento</button></div>
         <div class="fgrid">
-          <div class="field"><label>Data</label><input type="date" id="svData" required></div>
-          <div class="field"><label>Horário</label><input type="time" id="svHora"></div>
-          <div class="field full"><label>Tipo de serviço</label>
+          <div class="field sv-orc"><label>Data</label><input type="date" id="svData" required></div>
+          <div class="field sv-orc"><label>Horário</label><input type="time" id="svHora"></div>
+          <div class="field full sv-orc"><label>Tipo de serviço</label>
             <select id="svTipo">
               <option>Motofrete</option>
               <option>Mototáxi particular</option>
@@ -637,10 +676,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Outro serviço</option>
             </select>
           </div>
-          <div class="field"><label>Cliente</label><input id="svCliente" placeholder="Nome do cliente"></div>
-          <div class="field"><label>Telefone</label><input id="svTelefone" placeholder="WhatsApp"></div>
-          <div class="field"><label>Origem</label><input id="svOrigem" placeholder="Local de saída"></div>
-          <div class="field"><label>Destino</label><input id="svDestino" placeholder="Local de chegada"></div>
+          <div class="field sv-orc"><label>Cliente</label><input id="svCliente" placeholder="Nome do cliente"></div>
+          <div class="field sv-orc"><label>Telefone</label><input id="svTelefone" placeholder="WhatsApp"></div>
+          <div class="field sv-orc"><label>Origem</label><input id="svOrigem" placeholder="Local de saída"></div>
+          <div class="field sv-orc"><label>Destino</label><input id="svDestino" placeholder="Local de chegada"></div>
           <div class="field full"><label>O que está sendo transportado</label><input id="svTransportando" placeholder="Ex.: Caixa com documentos, remédio, peça..."></div>
           <div class="field"><label>Retirar com (nome, opcional)</label><input id="svRetirarCom" placeholder="Quem entrega na coleta"></div>
           <div class="field"><label>Entregar para (nome, necessário)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
@@ -651,6 +690,8 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field full"><label>Valor a pagar ao motoqueiro (R$, opcional)</label><input type="number" min="0" step="0.01" id="svValorMotoqueiro" value="0">
             <div class="transp-detalhe" style="margin-top:6px">Só quando outro motoqueiro executar. Ao finalizar pelo link, ele vê que o pagamento desse valor foi solicitado/encaminhado pra chave Pix cadastrada dele. O cliente nunca vê esse valor nem a chave.</div>
           </div>
+          <div class="field full"><div class="transp-resumo" id="svTranspResumo"><span id="svTranspResumoFoto"></span><div class="txt" id="svTranspResumoTxt">Quem transporta: você mesmo</div><button class="btn btn-dark" type="button" id="svTranspCorrigir" style="min-height:46px">Corrigir dados</button></div></div>
+          <div class="field full oculto" id="svTranspDetalhes"><div class="fgrid">
           <div class="field"><label>Nome do motoqueiro / transportador</label><input id="svTransportador" placeholder="Quem está transportando"></div>
           <div class="field"><label>Placa da moto</label><input id="svPlacaMoto" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
           <div class="field full"><label>Modelo da moto</label><input id="svModeloMoto" placeholder="Ex.: Yamaha FZ25 2021"></div>
@@ -662,10 +703,9 @@ nav#tabbar button.active{color:#fff;background:#342027}
             </div>
             <input type="file" id="svTranspFotoInput" accept="image/*" style="display:none">
           </div>
-          <div class="field"><label>Km previstos</label><input type="number" min="0" step="0.1" id="svKmPrev" value="0"></div>
-          <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="svKmReal" value="0"></div>
-          <div class="field"><label>Valor combinado (R$)</label><input type="number" min="0" step="0.01" id="svValor" value="0"></div>
-          <div class="field"><label>Valor recebido (R$)</label><input type="number" min="0" step="0.01" id="svRecebido" value="0"></div>
+          </div></div>
+          <div class="field sv-orc"><label>Km previstos</label><input type="number" min="0" step="0.1" id="svKmPrev" value="0"></div>
+          <div class="field sv-orc"><label>Valor combinado (R$)</label><input type="number" min="0" step="0.01" id="svValor" value="0"></div>
           <div class="field"><label>Status</label>
             <select id="svStatus">
               <option>Orçamento</option>
@@ -675,7 +715,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Cancelado</option>
             </select>
           </div>
-          <div class="field full"><label>Forma de pagamento (observação pro cliente)</label>
+          <div class="field full sv-orc"><label>Forma de pagamento (observação pro cliente)</label>
             <select id="svFormaPagamento">
               <option value="7030">70% antes + 30% na entrega</option>
               <option value="avista">À vista</option>
@@ -683,6 +723,9 @@ nav#tabbar button.active{color:#fff;background:#342027}
             </select>
             <div class="transp-detalhe" style="margin-top:6px">Você decide na hora, por cliente. O cálculo sai automático do valor combinado e já vai certinho no WhatsApp e no PDF do orçamento. Fica lembrada a última forma usada.</div>
           </div>
+          <div class="field full oculto" id="svFechamento"><div class="fechamento-box"><b>Fechamento do serviço</b><div class="transp-detalhe" id="svFechamentoNota" style="margin:5px 0 10px">Km realizados, valor recebido e pagamento só entram aqui, no fechamento.</div><div class="fgrid">
+          <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="svKmReal" value="0"></div>
+          <div class="field"><label>Valor recebido (R$)</label><input type="number" min="0" step="0.01" id="svRecebido" value="0"></div>
           <div class="field"><label>Pagamento</label>
             <select id="svPagamento">
               <option>PIX</option>
@@ -693,25 +736,21 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Outro</option>
             </select>
           </div>
+          </div></div></div>
           <div class="field full"><label>Observações</label><textarea id="svObs" placeholder="Observação: detalhes, cuidados, referência..."></textarea></div>
         </div>
-        <div style="margin-top:2px">
-          <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin-bottom:6px">Fotos e vídeo do serviço (opcional)</label>
-          <div class="btnrow" style="margin-top:0">
-            <label class="btn btn-dark" for="svFotoInput" style="margin-top:0">Tirar / anexar foto</label>
-            <label class="btn btn-dark" for="svVideoInput" style="margin-top:0">Filmar / anexar vídeo</label>
-          </div>
+        <p class="note" style="margin-top:4px">Foto e vídeo não ficam mais aqui no cadastro: foto da retirada no <b>Passo 1</b> e foto, vídeo e assinatura da entrega no <b>Passo 2</b>, no Serviço ativo. Mídias antigas já guardadas continuam salvas no serviço.</p>
+        <div class="oculto" aria-hidden="true">
           <input type="file" id="svFotoInput" accept="image/*" capture="environment" multiple style="display:none">
           <input type="file" id="svVideoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,video/*" capture="environment" style="display:none">
           <div class="thumbs" id="svMidias"></div>
-          <p class="note" style="margin-top:8px">Limites: até 6 fotos e 1 vídeo curto de até 30 segundos e 25 MB. As fotos são comprimidas automaticamente pra não encher o aparelho. Fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico do serviço dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp.</p>
         </div>
         <div class="btnrow">
           <button class="btn btn-red" type="submit">Salvar serviço</button>
           <button class="btn btn-dark" type="button" id="btnLimparServico">Limpar</button>
         </div>
       </form>
-      <div class="note">O valor combinado é a previsão da receita. Somente o campo "valor recebido" entra no dinheiro efetivamente recebido.</div>
+      <div class="note">O valor combinado é a previsão da receita. Valor recebido, pagamento e km realizados aparecem só no fechamento (status Concluído ou Passo 2 da entrega).</div>
     </div>
     <button class="exec-btn" data-go="historico">Ver Histórico completo<span class="exec-qtd">›</span></button>
   </section>
@@ -731,7 +770,8 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field full"><label>Modelo da moto</label><input id="mtModelo" placeholder="Ex.: Honda CG 160 2022"></div>
           <div class="field full"><label>Nome de quem é o Pix (opcional)</label><input id="mtPixNome" placeholder="Nome que aparece no Pix dele" autocomplete="off"></div>
           <div class="field"><label>Chave Pix (opcional)</label><input id="mtPix" placeholder="CPF, telefone, e-mail ou aleatória" autocomplete="off"></div>
-          <div class="field"><label>Banco / instituição (opcional)</label><input id="mtPixBanco" placeholder="Ex.: Nubank, Itaú, Caixa..." autocomplete="off"></div>
+          <div class="field full"><button class="btn btn-dark" type="button" id="mtPixMaisDetalhes" style="min-height:46px">Mais detalhes do Pix</button></div>
+          <div class="field full oculto" id="mtPixBancoBox"><label>Banco / instituição (opcional)</label><input id="mtPixBanco" placeholder="Ex.: Nubank, Itaú, Caixa..." autocomplete="off"></div>
           <div class="field full"><div class="transp-detalhe">Nome, chave e banco do Pix ficam salvos só no seu aparelho, pra você conferir e copiar na hora de pagar o motoqueiro. Nunca aparecem no link do cliente.</div></div>
           <div class="field full"><label>Foto do motoqueiro (pequena, opcional)</label>
             <div class="transp-linha"><span id="mtFotoBox"></span>
@@ -843,8 +883,11 @@ nav#tabbar button.active{color:#fff;background:#342027}
         </div>
         <div class="field"><label>Km de ida</label><input type="number" id="qIda" value="100" min="0"></div>
         <div class="field"><label>Km de retorno</label><input type="number" id="qVolta" value="100" min="0"></div>
+        <div class="field full"><div class="transp-detalhe" id="qPrecoResumo">Preço por km salvo nas configurações, entra automático.</div><button class="btn btn-dark" type="button" id="qAjustarPreco" style="min-height:46px;margin-top:7px">Ajustar preço deste orçamento</button></div>
+        <div class="field full oculto" id="qPrecoDetalhes"><div class="fgrid">
         <div class="field"><label>Preço por km ida (R$)</label><input type="number" id="qPrecoIda" value="1.80" min="0" step="0.05"></div>
         <div class="field"><label>Preço por km volta (R$)</label><input type="number" id="qPrecoVolta" value="0.80" min="0" step="0.05"></div>
+        </div></div>
         <div class="field"><label>Pedágio cobrado (R$)</label><input type="number" id="qPedagio" value="0" min="0" step="0.01"></div>
         <div class="field"><label>Adicionais (R$)</label><input type="number" id="qAdicional" value="0" min="0" step="0.01"></div>
         <div class="field full"><label>Tempo estimado</label><input id="qTempo" placeholder="Ex.: ~ 6h30"></div>
@@ -895,10 +938,19 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <button class="btn btn-dark" id="btnInternoOrc" type="button">Controle Interno</button>
       </div>
       <button class="btn btn-red" id="btnConverter" type="button">Criar serviço com este orçamento</button>
+      <div class="resumo-auto oculto" id="qAguardandoAviso" style="margin-top:12px"></div>
+      <button class="btn btn-dark" id="btnNovoOrcamento" type="button">Começar outro orçamento (este fica guardado)</button>
+      <div class="note">Orçamento enviado fica <b>guardado aguardando a aprovação do cliente</b>: enviar, voltar de tela ou fechar o aplicativo não apaga. Ao reabrir, continua preenchido de onde parou. Só apaga se você apagar manualmente na lista abaixo, quando o cliente não aprovar.</div>
       <div class="note">O orçamento não é contabilizado como dinheiro recebido. O registro só entra no financeiro quando você cadastrar o serviço e informar o valor efetivamente recebido.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Orçamentos aguardando aprovação</h3>
+      <p class="note" style="margin-top:0">Ficam guardados neste aparelho até o cliente autorizar. Abra um pra continuar de onde parou e criar o serviço sem preencher de novo. Apague manualmente só o que o cliente não aprovar.</p>
+      <div id="listaOrcPendentes"></div>
     </div>
   </section>
 
+  <section class="view" id="view-orc-pendentes-anchor" style="display:none"></section>
   <!-- ======= ORÇAMENTO DO CLIENTE (DOCUMENTO) ======= -->
   <section class="view" id="view-documento">
     <div class="topbar"><button class="icon-btn" id="btn-doc-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Orçamento do Cliente</div><button class="icon-btn" id="btn-doc-share" aria-label="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button></div>
@@ -915,7 +967,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <!-- ======= CONTROLE INTERNO ======= -->
   <section class="view" id="view-interno">
     <div class="topbar"><button class="icon-btn" id="btn-interno-voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Controle Interno</div><div class="spacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
-    <div class="brand" style="padding-top:0"><img src="logo-r1.png" alt="Logo R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
+    <div class="brand" style="padding-top:0"><img src="logo-r1.png" alt="Logo Silverius R1" style="width:132px"><div class="brand-name" style="font-size:24px"><em>R1</em> FRETES</div></div>
     <div id="doc-interno"></div>
     <button class="btn btn-red" id="btn-interno-pdf">Gerar PDF interno</button>
     <button class="btn btn-dark" id="btn-interno-doc">Ver Orçamento do Cliente</button>
@@ -1134,8 +1186,8 @@ nav#tabbar button.active{color:#fff;background:#342027}
     </div>
     <div class="card">
       <h3 class="ctitle">Sobre</h3>
-      <strong>R1 FRETES</strong>
-      <p style="color:var(--muted);margin:6px 0 2px">Fretes, Entregas e Transporte · Equipe R1 · Assis-SP</p>
+      <strong>SILVERIUS R1</strong>
+      <p style="color:var(--muted);margin:6px 0 2px">Silverius Entregas &amp; Diligências Empresariais · Equipe R1 · Assis-SP</p>
       <span class="script-line" style="font-size:22px;display:block;text-align:left;margin-top:4px">Conectando Destinos</span>
     </div>
   </section>
@@ -1195,7 +1247,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <button class="btn btn-dark" data-go="ajustes">Voltar aos Ajustes</button>
   </section>
 
-  <p class="foot">R1 Fretes · Fretes, Entregas e Transporte · Equipe R1 — Conectando Destinos</p>
+  <p class="foot">Silverius R1 · Silverius Entregas &amp; Diligências Empresariais · Equipe R1 — Conectando Destinos</p>
 </div>
 
 <!-- ======= NAVEGAÇÃO INFERIOR ======= -->
@@ -1238,6 +1290,11 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <div class="btnrow"><label class="btn btn-dark" for="entregaVideoInput" style="margin-top:0">Gravar / anexar vídeo da entrega</label></div>
   <input type="file" id="entregaVideoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,video/*" capture="environment" style="display:none">
   <div class="thumbs" id="entregaVideoThumb"></div>
+  <div class="fechamento-box" style="margin:12px 0"><b>Fechamento</b><div class="transp-detalhe" id="entregaFechamentoNota" style="margin:5px 0 10px"></div><div class="fgrid">
+  <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="entregaKmReal" value="0"></div>
+  <div class="field"><label>Valor recebido (R$)</label><input type="number" min="0" step="0.01" id="entregaRecebido" value="0"></div>
+  <div class="field full"><label>Pagamento</label><select id="entregaPagamento"><option>PIX</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>A receber</option><option>Outro</option></select></div>
+  </div></div>
   <div class="btnrow"><button class="btn btn-green" type="button" id="entregaConfirmar">Finalizar serviço</button>
   <button class="btn btn-dark" type="button" id="entregaCancelar">Cancelar</button></div>
   <p class="note">Limites: até 3 fotos da entrega e 1 vídeo curto de até 30 segundos e 25 MB (MP4, WebM, MOV ou 3GP). Fotos são comprimidas automaticamente. Assinatura, fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp. O cliente vê no link apenas o horário e o nome de quem recebeu.</p>
@@ -1273,11 +1330,22 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <div class="btnrow"><button class="btn btn-green" type="button" id="sucessoExecutados">Ver Serviços executados</button>
   <button class="btn btn-dark" type="button" id="sucessoFechar">Fechar</button></div>
 </div></div>
+<div class="modal" id="modal-ocorrencia"><div class="box">
+  <h3 class="ctitle" style="margin-top:0;color:#fca5a5">Relatar problema · ocorrência</h3>
+  <p class="note">Escreva a observação. Vai com a hora de agora, aparece na hora no link do cliente e fica guardada no registro e no PDF final, sem apagar as etapas. Foto é opcional, se der pra tirar.</p>
+  <p id="ocorrenciaResumo"></p>
+  <div class="field full"><label>Observação da ocorrência</label><textarea id="ocorrenciaTexto" rows="4" placeholder="Ex.: endereço não encontrado, cliente não atende, material avariado..." style="width:100%"></textarea></div>
+  <div class="btnrow"><label class="btn btn-dark" for="ocorrenciaFotoInput" style="margin-top:0">Foto da ocorrência (opcional)</label></div>
+  <input type="file" id="ocorrenciaFotoInput" accept="image/*" capture="environment" style="display:none">
+  <div class="thumbs" id="ocorrenciaFotoThumb"></div>
+  <div class="btnrow"><button class="btn btn-problema" type="button" id="ocorrenciaEnviar">Enviar ocorrência agora</button>
+  <button class="btn btn-dark" type="button" id="ocorrenciaCancelar">Cancelar</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-/* ================= R1 FRETES — base: código R1 Moto Viagem do usuário ================= */
+/* ================= SILVERIUS R1 — base: código R1 Moto Viagem do usuário ================= */
 var $ = function(id){ return document.getElementById(id); };
 var hojeISO = function(){
   var d = new Date();
@@ -1312,6 +1380,8 @@ var dados = {
   lojas: [],
   lojaLancamentos: [],
   midias: [],
+  orcamentosPendentes: [],
+  orcamentoAtualId: "",
   seq: 124,
   config: {
     moto: "Yamaha FZ25 2021",
@@ -1487,7 +1557,8 @@ function ir(pagina){
   var btns = document.querySelectorAll("#tabbar button");
   for(var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-go") === pagina);
   if(pagina === "relatorios") renderRelatorio();
-  if(pagina === "servicos") renderServicos();
+  if(pagina === "servicos"){ renderServicos();
+    if(!$("servicoId").value && !resumoOrcamentoAtivo){ $("svData").value = hojeISO(); $("svHora").value = horaAtual(); } }
   if(pagina === "despesas") renderDespesas();
   if(pagina === "exportar") renderExportar();
   if(pagina === "financeiro") renderFinanceiro();
@@ -1498,6 +1569,7 @@ function ir(pagina){
   if(pagina === "ativos" && typeof renderServicoAtivo === "function") renderServicoAtivo();
   if(pagina === "historico") renderServicos();
   if(pagina === "inicio") atualizarInicio();
+  if(pagina === "orcamento" && typeof renderOrcamentosPendentes === "function") renderOrcamentosPendentes();
   if(pagina === "motoqueiros" && typeof renderMotoqueiros === "function") renderMotoqueiros();
   if((pagina === "ativos" || pagina === "executados" || pagina === "inicio") &&
      typeof buscarExecucoesPendentes === "function") buscarExecucoesPendentes(false);
@@ -1525,7 +1597,8 @@ function atualizarTudo(){
    renderDespesas, renderRelatorio,
    (typeof renderMotoqueiros === "function" ? renderMotoqueiros : null),
    (typeof renderSelectMotoqueiros === "function" ? renderSelectMotoqueiros : null),
-   (typeof renderLojas === "function" ? renderLojas : null)
+   (typeof renderLojas === "function" ? renderLojas : null),
+    (typeof renderOrcamentosPendentes === "function" ? renderOrcamentosPendentes : null)
   ].forEach(function(fn){ if(fn){ try{ fn(); }catch(e){} } });
 }
 
@@ -1539,6 +1612,60 @@ function totaisGerais(){
     km: s.reduce(function(a,x){ return a + Number(x.kmReal||0); }, 0)
   };
 }
+
+var fechamentoMesOffset = 0;
+function renderFechamentoMes(){
+  var box = $("fechMesConteudo"); if(!box) return;
+  var agora = new Date();
+  var ref = new Date(agora.getFullYear(), agora.getMonth() + fechamentoMesOffset, 1);
+  var mes = ref.getFullYear() + "-" + String(ref.getMonth()+1).padStart(2,"0");
+  var nomeMes = ref.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  var tit = $("fechMesTitulo"); if(tit) tit.textContent = "Fechamento do mês · " + nomeMes;
+  var ba = $("fechMesAtual"), bp = $("fechMesAnterior");
+  if(ba) ba.className = "btn " + (fechamentoMesOffset === 0 ? "btn-red" : "btn-dark");
+  if(bp) bp.className = "btn " + (fechamentoMesOffset === -1 ? "btn-red" : "btn-dark");
+  function noMes(iso){ return String(iso||"").slice(0,7) === mes; }
+  var servMes = (dados.servicos||[]).filter(function(x){ return noMes(x.data); });
+  var fechados = servMes.filter(function(x){ return ["Agendado","Em andamento","Concluído"].indexOf(x.status) >= 0; });
+  var entrou = fechados.reduce(function(a,x){ return a + Number(x.recebido||0); },0);
+  var falta = fechados.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0)-Number(x.recebido||0)); },0);
+  var valorFechados = fechados.reduce(function(a,x){ return a + Number(x.valor||0); },0);
+  var executados = (dados.servicos||[]).filter(function(x){
+    return x.status === "Concluído" && noMes(String(x.entregueEm||"").slice(0,10) || x.data); });
+  var aguardando = (dados.orcamentosPendentes||[]).filter(function(o){
+    return o.status === "aguardando" && noMes(String(o.enviadoEm||o.criadoEm||"").slice(0,10)); });
+  var valorAguardando = aguardando.reduce(function(a,o){ return a + Number(o.total||0); },0);
+  var aprovados = (dados.orcamentosPendentes||[]).filter(function(o){
+    return o.status === "aprovado" && noMes(String(o.aprovadoEm||o.criadoEm||"").slice(0,10)); });
+  var porPagamento = {}, porForma = {"7030":0,"avista":0,"sem":0};
+  fechados.forEach(function(x){
+    var rec = Number(x.recebido||0);
+    if(rec > 0) porPagamento[x.pagamento || "Outro"] = (porPagamento[x.pagamento || "Outro"]||0) + rec;
+    porForma[formaPagamentoValida(x.formaPagamento || "sem")] += Number(x.valor||0);
+  });
+  var linhasPag = Object.keys(porPagamento).sort().map(function(k){
+    return '<div class="fech-mes-linha"><span>Recebido em ' + textoSeguro(k) + '</span><b>' + dinheiro(porPagamento[k]) + '</b></div>';
+  }).join("") || '<div class="fech-mes-linha"><span>Recebido por forma de pagamento</span><b>' + dinheiro(0) + '</b></div>';
+  box.innerHTML =
+    '<div class="fech-mes-grid">' +
+    '<div class="fech-mes-item"><small>Quanto entrou</small><span class="fech-mes-num" style="color:#22c55e">' + dinheiro(entrou) + '</span></div>' +
+    '<div class="fech-mes-item"><small>Falta entrar / pendente</small><span class="fech-mes-num" style="color:#fbbf24">' + dinheiro(falta) + '</span></div>' +
+    '<div class="fech-mes-item"><small>Aprovados / fechados</small><span class="fech-mes-num">' + fechados.length + '</span><small>' + dinheiro(valorFechados) + ' em serviços' + (aprovados.length ? ' · ' + aprovados.length + ' orçamento(s) aprovado(s)' : '') + '</small></div>' +
+    '<div class="fech-mes-item"><small>Executados</small><span class="fech-mes-num" style="color:#22c55e">' + executados.length + '</span></div>' +
+    '<div class="fech-mes-item"><small>Orçamentos aguardando aprovação</small><span class="fech-mes-num" style="color:#fbbf24">' + aguardando.length + '</span><small>' + dinheiro(valorAguardando) + ' aguardando o aval, ainda não entrou</small></div>' +
+    '<div class="fech-mes-item"><small>Total fechado no mês</small><span class="fech-mes-num">' + dinheiro(valorFechados) + '</span></div>' +
+    '</div>' +
+    '<h3 class="ctitle" style="margin-top:16px">Valores por forma de pagamento</h3>' + linhasPag +
+    '<div class="fech-mes-linha"><span>Combinado 70% antes + 30% na entrega</span><b>' + dinheiro(porForma["7030"]) + '</b></div>' +
+    '<div class="fech-mes-linha"><span>Combinado à vista</span><b>' + dinheiro(porForma["avista"]) + '</b></div>' +
+    '<div class="fech-mes-linha"><span>Sem observação de pagamento</span><b>' + dinheiro(porForma["sem"]) + '</b></div>';
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var a = $("fechMesAtual"), b = $("fechMesAnterior");
+  if(a) a.addEventListener("click", function(){ fechamentoMesOffset = 0; renderFechamentoMes(); });
+  if(b) b.addEventListener("click", function(){ fechamentoMesOffset = -1; renderFechamentoMes(); });
+});
+
 function atualizarInicio(){
   var s = dados.servicos, t = totaisGerais();
   var receber = s.reduce(function(a,x){ return a + Math.max(0, Number(x.valor||0) - Number(x.recebido||0)); }, 0) + lojaTotais().receber;
@@ -1562,6 +1689,7 @@ function atualizarInicio(){
     .reduce(function(a,x){ return a + Number(x.recebido||0); }, 0));
   $("dExecHoje").textContent = servicosExecutadosLista().filter(function(x){
     return String(x.entregueEm||"").slice(0,10) === hoje; }).length;
+  renderFechamentoMes();
   var ult = servicosAtivos().slice(0,4);
   $("ultimos").innerHTML = ult.length ? ult.map(function(x){
     return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
@@ -1675,7 +1803,7 @@ function prefillTransportadorForm(){
   $("svPlacaMoto").value = c.transportadorPlaca || "";
   $("svModeloMoto").value = c.moto || "";
   fotoTransportadorForm = c.transportadorFoto || "";
-  renderFotoServicoForm();
+  renderFotoServicoForm(); atualizarResumoTransportador();
 }
 document.addEventListener("DOMContentLoaded", function(){
   try{
@@ -1726,19 +1854,215 @@ document.addEventListener("DOMContentLoaded", function(){
     $("svTranspFotoTrocar").addEventListener("click", function(){ svInput.click(); });
     $("svTranspFotoSalva").addEventListener("click", function(){
       fotoTransportadorForm = (dados.config||{}).transportadorFoto || "";
-      renderFotoServicoForm(); aviso("Usando a foto salva no perfil neste serviço.");
+      renderFotoServicoForm(); atualizarResumoTransportador(); aviso("Usando a foto salva no perfil neste serviço.");
     });
     svInput.addEventListener("change", function(e){
       var arq = e.target.files && e.target.files[0]; e.target.value = "";
       if(!arq) return;
       comprimirFotoTransportador(arq).then(function(dataUrl){
         if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
-        fotoTransportadorForm = dataUrl; renderFotoServicoForm();
+        fotoTransportadorForm = dataUrl; renderFotoServicoForm(); atualizarResumoTransportador();
         aviso("Foto trocada só neste serviço. A foto salva no perfil continua guardada.");
       });
     });
   }
 });
+
+
+/* ---------- v26 campos automáticos + orçamento guardado ---------- */
+function atualizarResumoTransportador(){
+  var foto = $("svTranspResumoFoto"), txt = $("svTranspResumoTxt");
+  if(!txt) return;
+  var nome = ler("svTransportador").trim(), placa = ler("svPlacaMoto").trim(), modelo = ler("svModeloMoto").trim();
+  if(foto) foto.innerHTML = fotoTransportadorHTML(fotoTransportadorForm, nome);
+  txt.innerHTML = "<b>Quem transporta:</b> " + textoSeguro(nome || "você mesmo") +
+    (modelo ? " · " + textoSeguro(modelo) : "") + (placa ? " · placa " + textoSeguro(placa) : "") +
+    '<div class="transp-detalhe">Nome, placa, modelo e foto entram automático do cadastro/perfil. Troque quem transporta no campo acima; os campos só abrem pra corrigir.</div>';
+}
+function atualizarFechamentoForm(){
+  var box = $("svFechamento"); if(!box) return;
+  var concluido = ler("svStatus") === "Concluído";
+  box.classList.toggle("oculto", !concluido);
+  var nota = $("svFechamentoNota");
+  if(nota && concluido){
+    var forma = formaPagamentoValida(ler("svFormaPagamento"));
+    var p = partesPagamento(numero("svValor"), forma);
+    nota.textContent = forma === "7030"
+      ? "Combinado 70/30: " + dinheiro(p.antes) + " antes da retirada e " + dinheiro(p.resto) + " na entrega, total " + dinheiro(p.total) + ". Confira km realizados e quanto já recebeu."
+      : forma === "avista" ? "Combinado à vista: " + dinheiro(p.total) + ". Confira km realizados e quanto já recebeu."
+      : "Confira km realizados, valor recebido e forma de pagamento do fechamento.";
+  }
+}
+var resumoOrcamentoAtivo = false;
+function mostrarResumoOrcamento(v){
+  resumoOrcamentoAtivo = true;
+  var box = $("svResumoOrcamento"), txt = $("svResumoOrcamentoTxt");
+  if(box) box.classList.remove("oculto");
+  document.querySelectorAll(".sv-orc").forEach(function(el){ el.classList.add("oculto"); });
+  var formaTxt = v.formaPagamento === "7030" ? "70% antes + 30% na entrega" : v.formaPagamento === "avista" ? "À vista" : "Sem observação de pagamento";
+  if(txt) txt.innerHTML = textoSeguro(v.cliente || "Cliente") + (v.telefone ? " · " + textoSeguro(v.telefone) : "") + "<br>" +
+    textoSeguro(v.origem || "") + " → " + textoSeguro(v.destino || "") + "<br>" +
+    textoSeguro(v.tipoDoc || v.tipo || "") + " · " + (v.kmReal || 0) + " km · <b>" + dinheiro(v.total || 0) + "</b> · " + formaTxt;
+}
+function esconderResumoOrcamento(){
+  resumoOrcamentoAtivo = false;
+  var box = $("svResumoOrcamento"); if(box) box.classList.add("oculto");
+  document.querySelectorAll(".sv-orc").forEach(function(el){ el.classList.remove("oculto"); });
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var b = $("svTranspCorrigir");
+  if(b) b.addEventListener("click", function(){
+    var d = $("svTranspDetalhes"); if(!d) return;
+    d.classList.toggle("oculto");
+    b.textContent = d.classList.contains("oculto") ? "Corrigir dados" : "Fechar correção";
+  });
+  ["svTransportador","svPlacaMoto","svModeloMoto"].forEach(function(id){
+    var el = $(id); if(el) el.addEventListener("input", atualizarResumoTransportador);
+  });
+  var rc = $("svResumoCorrigir");
+  if(rc) rc.addEventListener("click", function(){
+    var escondido = document.querySelector(".sv-orc.oculto");
+    document.querySelectorAll(".sv-orc").forEach(function(el){ el.classList.toggle("oculto", !escondido); });
+    rc.textContent = escondido ? "Esconder dados do orçamento" : "Corrigir dados do orçamento";
+  });
+  var st = $("svStatus"); if(st) st.addEventListener("change", atualizarFechamentoForm);
+  var ap = $("qAjustarPreco");
+  if(ap) ap.addEventListener("click", function(){
+    var d = $("qPrecoDetalhes"); if(!d) return;
+    d.classList.toggle("oculto");
+    ap.textContent = d.classList.contains("oculto") ? "Ajustar preço deste orçamento" : "Fechar ajuste de preço";
+  });
+  var md = $("mtPixMaisDetalhes");
+  if(md) md.addEventListener("click", function(){
+    var d = $("mtPixBancoBox"); if(!d) return;
+    d.classList.toggle("oculto");
+    md.textContent = d.classList.contains("oculto") ? "Mais detalhes do Pix" : "Esconder detalhes do Pix";
+  });
+  var novo = $("btnNovoOrcamento");
+  if(novo) novo.addEventListener("click", function(){
+    dados.orcamentoAtualId = "";
+    ["qCliente","qTelefone","qOrigem","qDestino","qTempo"].forEach(function(id){ $(id).value = ""; });
+    $("qIda").value = 100; $("qVolta").value = 100; $("qPedagio").value = 0; $("qAdicional").value = 0;
+    chuvaModo = "none";
+    calcularOrcamento(); salvar();
+    aviso("Novo orçamento em branco. O anterior continua guardado aguardando aprovação, na lista abaixo.");
+    window.scrollTo(0,0);
+  });
+  var lista = $("listaOrcPendentes");
+  if(lista) lista.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-orc-acao]"); if(!btn) return;
+    var id = btn.getAttribute("data-id"), acao = btn.getAttribute("data-orc-acao");
+    var o = null; (dados.orcamentosPendentes||[]).forEach(function(x){ if(x.id === id) o = x; });
+    if(!o) return;
+    if(acao === "abrir"){ restaurarOrcamento(o); aviso("Orçamento nº " + o.numero + " aberto de onde parou. Quando o cliente autorizar, toque em Criar serviço com este orçamento."); window.scrollTo(0,0); }
+    if(acao === "apagar") confirmar("Apagar o orçamento nº " + o.numero + " de " + (o.cliente || "cliente") + "? Só apague se o cliente não aprovou. Não tem volta.", function(){
+      dados.orcamentosPendentes = (dados.orcamentosPendentes||[]).filter(function(x){ return x.id !== id; });
+      if(dados.orcamentoAtualId === id) dados.orcamentoAtualId = "";
+      salvar(); renderOrcamentosPendentes();
+      aviso("Orçamento apagado manualmente.");
+    });
+  });
+});
+function orcamentoTemConteudo(){
+  return !!(ler("qCliente").trim() || ler("qOrigem").trim() || ler("qDestino").trim() || ler("qTelefone").trim());
+}
+function snapshotOrcamento(enviado){
+  var v = ultimoOrcamento || calcularOrcamento();
+  var atual = null;
+  (dados.orcamentosPendentes||[]).forEach(function(x){ if(x.id === dados.orcamentoAtualId) atual = x; });
+  if(!atual){
+    atual = { id: idNovo(), numero: dados.seq, criadoEm: new Date().toISOString(), status: "rascunho" };
+    dados.seq = Math.max(dados.seq + 1, atual.numero + 1);
+    dados.orcamentosPendentes = dados.orcamentosPendentes || [];
+    dados.orcamentosPendentes.push(atual);
+    dados.orcamentoAtualId = atual.id;
+  }
+  Object.assign(atual, {
+    data: v.data, cliente: v.cliente, telefone: v.telefone, origem: v.origem, destino: v.destino,
+    tipoDoc: v.tipoDoc, tempo: v.tempo, ida: v.ida, volta: v.volta, retorna: v.retorna, cobra: v.cobra,
+    precoIda: numero("qPrecoIda"), precoVolta: numero("qPrecoVolta"),
+    kmReal: v.kmReal, kmCobrados: v.kmCobrados, frete: v.frete, pedagio: v.pedagio,
+    adicional: v.adicional, total: v.total, chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct,
+    chuvaMinimo: v.chuvaMinimo, adicionalChuva: v.adicionalChuva, formaPagamento: v.formaPagamento,
+    atualizadoEm: new Date().toISOString()
+  });
+  if(enviado && atual.status !== "aprovado"){
+    atual.status = "aguardando";
+    atual.enviadoEm = new Date().toISOString();
+  }
+  return atual;
+}
+var orcSalvarTimer = null;
+function agendarSalvarOrcamento(){
+  if(!cargaPronta || !orcamentoTemConteudo()) return;
+  clearTimeout(orcSalvarTimer);
+  orcSalvarTimer = setTimeout(function(){
+    snapshotOrcamento(false);
+    persistir(); renderOrcamentosPendentes(); atualizarAvisoAguardando();
+  }, 500);
+}
+function marcarOrcamentoEnviado(){
+  if(!orcamentoTemConteudo()) return null;
+  var o = snapshotOrcamento(true);
+  persistir(); renderOrcamentosPendentes(); atualizarAvisoAguardando();
+  return o;
+}
+function atualizarAvisoAguardando(){
+  var box = $("qAguardandoAviso"); if(!box) return;
+  var o = null; (dados.orcamentosPendentes||[]).forEach(function(x){ if(x.id === dados.orcamentoAtualId) o = x; });
+  if(o && o.status === "aguardando"){
+    box.classList.remove("oculto");
+    box.innerHTML = "<b>Orçamento nº " + o.numero + " salvo, aguardando aprovação do cliente.</b><div>Enviar, voltar de tela ou fechar o aplicativo não apaga. Quando ele autorizar, reabra aqui e crie o serviço sem preencher de novo.</div>";
+  } else if(o && o.status === "rascunho" && orcamentoTemConteudo()){
+    box.classList.remove("oculto");
+    box.innerHTML = "<b>Orçamento nº " + o.numero + " guardado neste aparelho.</b><div>Ao enviar pro cliente, ele fica marcado como aguardando aprovação.</div>";
+  } else box.classList.add("oculto");
+}
+function renderOrcamentosPendentes(){
+  var box = $("listaOrcPendentes"); if(!box) return;
+  var lista = (dados.orcamentosPendentes||[]).slice().sort(function(a,b){
+    return String(b.atualizadoEm||b.criadoEm||"").localeCompare(String(a.atualizadoEm||a.criadoEm||"")); });
+  box.innerHTML = lista.length ? lista.map(function(o){
+    var selo = o.status === "aprovado" ? '<span class="selo-aprovado">APROVADO · VIROU SERVIÇO</span>'
+      : o.status === "aguardando" ? '<span class="selo-aguardando">AGUARDANDO APROVAÇÃO</span>'
+      : '<span class="selo-aguardando">GUARDADO · AINDA NÃO ENVIADO</span>';
+    return '<div class="orc-pend-item"><b>Orçamento nº ' + o.numero + ' · ' + textoSeguro(o.cliente || "Cliente") + '</b><br>' + selo + '<br>' +
+      textoSeguro(o.origem || "") + ' → ' + textoSeguro(o.destino || "") + '<br>' +
+      textoSeguro(o.tipoDoc || "") + ' · ' + (o.kmReal || 0) + ' km · <b>' + dinheiro(o.total || 0) + '</b>' +
+      (o.enviadoEm ? '<br>Enviado em ' + new Date(o.enviadoEm).toLocaleString("pt-BR") : '') +
+      '<div class="btnrow"><button class="btn btn-green" type="button" data-orc-acao="abrir" data-id="' + o.id + '">Abrir e continuar</button>' +
+      '<button class="btn btn-danger" type="button" data-orc-acao="apagar" data-id="' + o.id + '">Apagar (cliente não aprovou)</button></div></div>';
+  }).join("") : '<div class="empty">Nenhum orçamento guardado aguardando aprovação.</div>';
+  atualizarAvisoAguardando();
+}
+function restaurarOrcamento(o){
+  if(!o) return;
+  dados.orcamentoAtualId = o.id;
+  $("qCliente").value = o.cliente || ""; $("qTelefone").value = o.telefone || "";
+  $("qOrigem").value = o.origem || ""; $("qDestino").value = o.destino || "";
+  if(o.tipoDoc) $("qTipo").value = o.tipoDoc;
+  $("qTempo").value = o.tempo || "";
+  $("qIda").value = o.ida != null ? o.ida : 100; $("qVolta").value = o.volta != null ? o.volta : 100;
+  if(o.precoIda != null) $("qPrecoIda").value = o.precoIda;
+  if(o.precoVolta != null) $("qPrecoVolta").value = o.precoVolta;
+  $("qPedagio").value = o.pedagio || 0; $("qAdicional").value = o.adicional || 0;
+  $("qRetorna").checked = o.retorna !== false; $("qCobraVolta").checked = o.cobra !== false;
+  $("qFormaPagamento").value = formaPagamentoValida(o.formaPagamento);
+  chuvaModo = o.chuvaModo || "none";
+  calcularOrcamento();
+  if(ultimoOrcamento) ultimoOrcamento.numero = o.numero;
+  renderOrcamentosPendentes();
+}
+function restaurarOrcamentoAtual(){
+  var o = null;
+  (dados.orcamentosPendentes||[]).forEach(function(x){ if(x.id === dados.orcamentoAtualId) o = x; });
+  if(!o){
+    var lista = (dados.orcamentosPendentes||[]).filter(function(x){ return x.status === "aguardando"; })
+      .sort(function(a,b){ return String(b.enviadoEm||"").localeCompare(String(a.enviadoEm||"")); });
+    o = lista[0] || null;
+  }
+  if(o) restaurarOrcamento(o); else renderOrcamentosPendentes();
+}
 
 /* ---------- serviços ---------- */
 var pendenteDoc = null;
@@ -1756,6 +2080,8 @@ function limparServico(){
   $("tituloServico").textContent = "Cadastrar serviço";
   $("svFormaPagamento").value = formaPagamentoValida((dados.config||{}).formaPagamentoPadrao);
   prefillTransportadorForm();
+  esconderResumoOrcamento(); atualizarFechamentoForm(); atualizarResumoTransportador();
+  var det = $("svTranspDetalhes"); if(det) det.classList.add("oculto");
   midiasForm = [];
   midiasRemovidasForm = [];
   renderMidiasForm();
@@ -1867,6 +2193,12 @@ $("formServico").addEventListener("submit", function(e){
         aviso("ATENÇÃO: o serviço NÃO ficou salvo no aparelho. O formulário continua preenchido: libere espaço (baixe e apague fotos/vídeos antigos) e toque em Salvar serviço de novo. Não feche o aplicativo.");
         return;
       }
+      if(pendenteDoc && pendenteDoc.orcamentoId){
+        (dados.orcamentosPendentes||[]).forEach(function(o){
+          if(o.id === pendenteDoc.orcamentoId){ o.status = "aprovado"; o.servicoId = item.id; o.aprovadoEm = new Date().toISOString(); }
+        });
+        persistir();
+      }
       limparServico();
       if(editandoDeExecutados){
         editandoDeExecutados = false;
@@ -1970,10 +2302,14 @@ function payloadAcomp(x){
     retirarCom: x.retirarCom || "",
     entregarPara: x.entregarPara || "",
     recebidoPor: x.recebidoPor || "",
+    ocorrencias: (x.ocorrencias || []).map(function(o){
+      return { em: o.em || "", texto: o.texto || "", quem: o.quem || "",
+        foto: (o.foto && o.foto.length < 300000) ? o.foto : "" };
+    }),
     entregueEm: x.entregueEm || "",
     retiradaEm: x.retiradaEm || "",
     atualizadoEm: new Date().toISOString(),
-    empresa: "Silverius Entregas & Diligências Empresariais",
+    empresa: "Silverius R1 · Silverius Entregas & Diligências Empresariais",
     whatsapp: "5518998165086"
   };
 }
@@ -2001,7 +2337,7 @@ window.addEventListener("online", reenviarAcompPendentes);
 function enviarAcompWhats(x){
   var link = linkAcomp(x);
   var nome = (x.cliente||"").split(" ")[0];
-  var msg = "Olá" + (nome ? ", " + nome : "") + "! Seu serviço foi fechado com a Silverius Entregas & Diligências Empresariais.\n\n" +
+  var msg = "Olá" + (nome ? ", " + nome : "") + "! Seu serviço foi fechado com a Silverius R1 (Silverius Entregas & Diligências Empresariais).\n\n" +
     "Acompanhe pelo link, sem instalar nada:\n" + link + "\n\n" +
     "É só clicar que abre o mapa com as etapas até a entrega. Qualquer dúvida, chama aqui.";
   var fone = String(x.telefone||"").replace(/\D/g,"");
@@ -2141,7 +2477,7 @@ function enviarVideoWhats(x){
     var arq = new File([blob], nome, {type: blob.type || "video/mp4"});
     if(navigator.canShare && navigator.canShare({files:[arq]})){
       navigator.share({files:[arq], title:"Vídeo da entrega",
-        text:"Vídeo da entrega · Silverius Entregas & Diligências Empresariais"}).catch(function(){});
+        text:"Vídeo da entrega · Silverius R1 · Silverius Entregas & Diligências Empresariais"}).catch(function(){});
     } else {
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = nome;
@@ -2182,6 +2518,15 @@ function abrirConfirmarEntrega(x){
   $("entregaRecebidoPor").value = x.recebidoPor || x.entregarPara || "";
   $("entregaDocTipo").value = x.recebidoDocTipo || "";
   $("entregaDocNumero").value = x.recebidoDocNumero || "";
+  $("entregaKmReal").value = Number(x.kmReal || x.kmPrev || 0);
+  $("entregaRecebido").value = Number(x.recebido || 0);
+  $("entregaPagamento").value = x.pagamento || "PIX";
+  var formaF = x.formaPagamento ? formaPagamentoValida(x.formaPagamento) : "sem";
+  var partesF = partesPagamento(Number(x.valor || 0), formaF);
+  $("entregaFechamentoNota").textContent = formaF === "7030"
+    ? "Combinado 70/30: " + dinheiro(partesF.antes) + " antes da retirada e " + dinheiro(partesF.resto) + " na entrega, total " + dinheiro(partesF.total) + ". Confira km realizados e quanto já recebeu no total."
+    : formaF === "avista" ? "Combinado à vista: " + dinheiro(partesF.total) + ". Confira km realizados e quanto já recebeu."
+    : "Confira km realizados, valor recebido e pagamento do fechamento.";
   $("entregaFotoThumb").innerHTML = fotoEntregaTemp ? '<img src="' + fotoEntregaTemp + '" style="width:110px;height:110px;object-fit:cover;border-radius:10px">' : "";
   var c = $("assinaturaCanvas"), ctx = c.getContext("2d");
   ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
@@ -2301,6 +2646,9 @@ function abrirConfirmarEntrega(x){
       x.acompEtapa = "entregue";
       x.acompEtapas = x.acompEtapas || {};
       x.acompEtapas.entregue = x.entregueEm;
+      x.kmReal = numero("entregaKmReal");
+      x.recebido = numero("entregaRecebido");
+      x.pagamento = ler("entregaPagamento");
       x.status = "Concluído";
       $("modal-entrega").classList.remove("show"); entregaAtual = null;
       salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
@@ -2326,13 +2674,18 @@ $("sucessoExecutados").addEventListener("click", function(){
 function blocoAcomp(x){
   var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   if(!x.acompCodigo){
-    return execBoxHTML(x) + '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
+    return execBoxHTML(x) + ocorrenciasHTML(x) + botaoOcorrenciaHTML(x) + '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
       '<div class="acomp-sub">Crie o link pra o cliente acompanhar pelo mapa, sem instalar nada.</div>'+
       '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-criar" data-id="'+x.id+'">Criar acompanhamento</button></div></div>';
   }
   var atual = x.acompEtapa || "recebido";
-  var botoes = ACOMP_ETAPAS.map(function(etapa){
-    return '<button class="btn '+(etapa===atual?'btn-etapa-atual':'btn-dark')+'" data-acao="acomp-etapa" data-etapa="'+etapa+'" data-id="'+x.id+'">'+ACOMP_ROTULOS[etapa]+'</button>';
+  var idxAtual = ACOMP_ETAPAS.indexOf(atual);
+  var botoes = ACOMP_ETAPAS.map(function(etapa, i){
+    var cls = atual === "entregue" || i < idxAtual || (i === idxAtual && atual !== "saiu") ? "btn-etapa-feita"
+      : (i === idxAtual || (i === idxAtual + 1 && atual !== "saiu") ? "btn-etapa-atual" : "btn-dark");
+    var marca = cls === "btn-etapa-feita" ? "✓ " : (cls === "btn-etapa-atual" ? "● " : "");
+    var hora = x.acompEtapas && x.acompEtapas[etapa] ? " · " + new Date(x.acompEtapas[etapa]).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) : "";
+    return '<button class="btn '+cls+'" data-acao="acomp-etapa" data-etapa="'+etapa+'" data-id="'+x.id+'">'+marca+ACOMP_ROTULOS[etapa]+hora+'</button>';
   }).join("");
   return execBoxHTML(x) + '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
     '<div class="acomp-sub">Toque na etapa conforme o serviço anda. A tela do cliente atualiza sozinha.</div>'+
@@ -2386,7 +2739,7 @@ function aplicarMotoqueiroNoForm(id){
   $("svPlacaMoto").value = m.placa || "";
   $("svModeloMoto").value = m.modelo || "";
   fotoTransportadorForm = m.foto || "";
-  renderFotoServicoForm();
+  renderFotoServicoForm(); atualizarResumoTransportador();
   if(nota) nota.textContent = "Serviço com " + (m.nome || "outro motoqueiro") +
     ": nome, foto, placa e modelo dele aparecem no comprovante e no link do cliente só depois que o serviço for fechado, nunca no orçamento. Depois de salvar, no Serviço ativo aparece o botão Enviar execução pro motoqueiro.";
 }
@@ -2589,7 +2942,7 @@ function payloadExec(x){
       fotos: fotosParaLink((x.fotosEntrega && x.fotosEntrega.length) ? x.fotosEntrega
         : (x.fotoEntrega ? [x.fotoEntrega] : []))
     },
-    empresa: "Silverius Entregas & Diligências Empresariais",
+    empresa: "Silverius R1 · Silverius Entregas & Diligências Empresariais",
     whatsapp: "5518998165086",
     criadoEm: new Date().toISOString(),
     atualizadoEm: new Date().toISOString()
@@ -2687,7 +3040,7 @@ function enviarExecucaoWhats(x){
   }).then(function(){
     var link = linkExecucao(x);
     var nome = (x.transportador || "").split(" ")[0];
-    var msg = "Olá" + (nome ? ", " + nome : "") + "! Serviço pra você executar pela Silverius Entregas & Diligências Empresariais.\n\n" +
+    var msg = "Olá" + (nome ? ", " + nome : "") + "! Serviço pra você executar pela Silverius R1 (Silverius Entregas & Diligências Empresariais).\n\n" +
       "Retirar em: " + (x.origem || "a confirmar") + (x.retirarCom ? " (com " + x.retirarCom + ")" : "") + "\n" +
       "Entregar em: " + (x.destino || "a confirmar") + (x.entregarPara ? " (para " + x.entregarPara + ")" : "") + "\n" +
       (x.transportando ? "Transportando: " + x.transportando + "\n" : "") +
@@ -2748,6 +3101,14 @@ function importarExecucao(x, rem){
     if(fotosEnt.length && JSON.stringify(x.fotosEntrega || []) !== JSON.stringify(fotosEnt)){
       x.fotosEntrega = fotosEnt; x.fotoEntrega = fotosEnt[0]; resultado.mudou = true;
     }
+  }
+  if(rem.ocorrencias && rem.ocorrencias.length){
+    x.ocorrencias = x.ocorrencias || [];
+    rem.ocorrencias.forEach(function(o){
+      var chave = (o.em || "") + "|" + (o.texto || "");
+      var existe = x.ocorrencias.some(function(a){ return ((a.em || "") + "|" + (a.texto || "")) === chave; });
+      if(!existe){ x.ocorrencias.push(o); resultado.mudou = true; resultado.ocorrenciaNova = o; }
+    });
   }
   if(rem.pagamentoSolicitado && !x.pagamentoSolicitadoMotoqueiro){
     x.pagamentoSolicitadoMotoqueiro = true;
@@ -2815,7 +3176,7 @@ function buscarExecucoesPendentes(avisarSeNada){
     return Promise.resolve(false);
   }
   buscandoExecucoes = true;
-  var algumMudou = false, algumFinalizou = null;
+  var algumMudou = false, algumFinalizou = null, algumaOcorrencia = null;
   return Promise.all(pendentes.map(function(x){
     return fetch(EXEC_DB + encodeURIComponent(x.execCodigo) + ".json")
       .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -2825,6 +3186,7 @@ function buscarExecucoesPendentes(avisarSeNada){
         if(res.mudou){
           algumMudou = true;
           if(res.finalizou) algumFinalizou = x;
+          if(res.ocorrenciaNova) algumaOcorrencia = x;
           if(x.acompCodigo) sincronizarAcomp(x, false);
         }
       }).catch(function(){});
@@ -2832,6 +3194,8 @@ function buscarExecucoesPendentes(avisarSeNada){
     buscandoExecucoes = false;
     if(algumMudou){
       salvar();
+      if(algumaOcorrencia && !algumFinalizou)
+        aviso("⚠ Ocorrência relatada no serviço de " + (algumaOcorrencia.cliente || "cliente") + ": veja o alerta vermelho no Serviço ativo.");
       if(algumFinalizou){
         mostrarSucessoOutroMotoqueiro(algumFinalizou);
       } else {
@@ -2900,6 +3264,27 @@ function definirAtivoMinimizado(min){
   try{ localStorage.setItem("r1_servico_ativo_min", min ? "1" : "0"); }catch(e){}
   renderServicoAtivo();
 }
+function ocorrenciasHTML(x){
+  var ocs = x.ocorrencias || [];
+  if(!ocs.length) return "";
+  return '<div class="ocorrencia-box"><b>⚠ Ocorrência registrada</b>' + ocs.map(function(o){
+    return '<div class="ocorrencia-item">' + textoSeguro(o.texto || "") +
+      (o.em ? '<br><small>' + new Date(o.em).toLocaleString("pt-BR") +
+        (o.quem ? " · relatado por " + textoSeguro(o.quem) : "") + "</small>" : "") +
+      (o.foto && /^data:image\//.test(o.foto) ? '<img src="' + o.foto + '" alt="Foto da ocorrência">' : "") + "</div>";
+  }).join("") + "</div>";
+}
+function botaoOcorrenciaHTML(x){
+  return '<div class="btnrow" style="margin-top:10px"><button class="btn btn-problema" data-acao="ocorrencia-relatar" data-id="' + x.id + '">Relatar problema</button></div>';
+}
+var ocorrenciaAtual = null, fotoOcorrenciaTemp = "";
+function abrirOcorrencia(x){
+  ocorrenciaAtual = x; fotoOcorrenciaTemp = "";
+  $("ocorrenciaResumo").textContent = (x.cliente || "Cliente") + " · " + (x.origem || "") + " → " + (x.destino || "");
+  $("ocorrenciaTexto").value = "";
+  $("ocorrenciaFotoThumb").innerHTML = "";
+  $("modal-ocorrencia").classList.add("show");
+}
 function passoGuiadoHTML(x){
   var atual = x.acompEtapa || "recebido";
   var retiradaFeita = atual === "coletado" || atual === "saiu" || atual === "entregue" || !!x.retiradaEm;
@@ -2909,8 +3294,11 @@ function passoGuiadoHTML(x){
   function item(ok, txt){ return '<div><span class="'+(ok?'ok':'falta')+'">'+(ok?'Feito':'Falta')+'</span> · '+txt+'</div>'; }
   function itemOpc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Opcional</span> · '+txt+'</div>'; }
   function itemDoc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Sem registro</span> · '+txt+'</div>'; }
-  var h = execBoxHTML(x) + '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
-    '<div class="passo-tit"><span class="passo-num">1</span> Retirada</div>' +
+  var tagRet = retiradaFeita ? '<span class="etapa-tag feito">✓ Retirado</span>' : '<span class="etapa-tag atual">● Você está aqui</span>';
+  var tagEnt = atual === "entregue" ? '<span class="etapa-tag feito">✓ Entregue</span>'
+    : (retiradaFeita ? '<span class="etapa-tag atual">● Próxima: entrega</span>' : '<span class="etapa-tag aguardando">Aguardando a retirada</span>');
+  var h = execBoxHTML(x) + ocorrenciasHTML(x) + botaoOcorrenciaHTML(x) + '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
+    '<div class="passo-tit"><span class="passo-num">1</span> Retirada'+tagRet+'</div>' +
     '<div class="passo-check">' +
       item(temFotoRet, 'Foto da retirada') +
       itemOpc(!!(x.retiradoCom||x.retirarCom), 'Nome de quem entregou na coleta (opcional)' + ((x.retiradoCom||x.retirarCom) ? ': ' + textoSeguro(x.retiradoCom||x.retirarCom) : '')) +
@@ -2918,8 +3306,8 @@ function passoGuiadoHTML(x){
     '</div>' +
     '<button class="btn '+(retiradaFeita?'btn-dark':'btn-green')+'" data-acao="passo-retirada" data-id="'+x.id+'">' +
       (retiradaFeita ? 'Retirada feita · ver ou refazer foto' : 'Tirar foto e confirmar retirada') + '</button></div>';
-  h += '<div class="passo-box '+(retiradaFeita && !saiuFeito ? 'atual' : (saiuFeito?'feito':''))+'">' +
-    '<div class="passo-tit"><span class="passo-num">2</span> Entrega</div>' +
+  h += '<div class="passo-box '+(atual === "entregue" ? 'feito' : (retiradaFeita ? 'atual' : 'aguardando'))+'">' +
+    '<div class="passo-tit"><span class="passo-num">2</span> Entrega'+tagEnt+'</div>' +
     '<div class="passo-check">' +
       item(saiuFeito, 'Saiu para entrega (avisa o cliente que está a caminho)') +
       item(temFotoEnt, 'Foto da entrega') +
@@ -3010,6 +3398,7 @@ $("servicoAtivo").addEventListener("click", function(e){
     aviso("Saiu para entrega. O cliente já vê essa etapa no link dele.");
     return;
   }
+  if(acao === "ocorrencia-relatar"){ abrirOcorrencia(x); return; }
   if(acao === "acomp-enviar") enviarAcompWhats(x);
   if(acao === "acomp-copiar"){
     var link = linkAcomp(x);
@@ -3019,6 +3408,38 @@ $("servicoAtivo").addEventListener("click", function(e){
   }
 });
 
+document.addEventListener("DOMContentLoaded", function(){
+  var fotoIn = $("ocorrenciaFotoInput");
+  if(fotoIn) fotoIn.addEventListener("change", function(){
+    var arq = this.files && this.files[0]; this.value = "";
+    if(!arq) return;
+    comprimirFoto(arq).then(function(dataUrl){
+      if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
+      fotoOcorrenciaTemp = dataUrl;
+      $("ocorrenciaFotoThumb").innerHTML = '<img src="' + dataUrl + '" style="width:100px;height:100px;object-fit:cover;border-radius:10px">';
+    });
+  });
+  var cancelar = $("ocorrenciaCancelar");
+  if(cancelar) cancelar.addEventListener("click", function(){
+    $("modal-ocorrencia").classList.remove("show"); ocorrenciaAtual = null;
+  });
+  var enviar = $("ocorrenciaEnviar");
+  if(enviar) enviar.addEventListener("click", function(){
+    var x = ocorrenciaAtual; if(!x) return;
+    var texto = $("ocorrenciaTexto").value.trim();
+    if(!texto){ aviso("Escreva a observação da ocorrência antes de enviar."); return; }
+    x.ocorrencias = (x.ocorrencias || []).concat([{
+      em: new Date().toISOString(), texto: texto,
+      foto: fotoOcorrenciaTemp || "", origem: "app",
+      quem: x.transportador || "Silverius R1"
+    }]);
+    salvar();
+    if(x.acompCodigo) sincronizarAcomp(x, false);
+    $("modal-ocorrencia").classList.remove("show"); ocorrenciaAtual = null;
+    aviso("Ocorrência registrada. Já aparece no link do cliente, sem apagar as etapas.");
+    if(typeof renderServicoAtivo === "function") renderServicoAtivo();
+  });
+});
 function servicosExecutadosLista(){
   return (dados.servicos||[]).filter(function(x){
     return x.status === "Concluído" || (x.acompEtapa||"") === "entregue";
@@ -3062,7 +3483,7 @@ function detalheExecutado(x){
   if(x.entregueEm && !etapas.entregue) linhas.push("<b>Entrega:</b> " + new Date(x.entregueEm).toLocaleString("pt-BR"));
   linha("Quem recebeu", x.recebidoPor || "");
   linha("Documento de quem recebeu", documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero));
-  return '<div class="exec-detalhe">' + linhas.join("<br>") + resumoEntrega(x) + provaEntrega(x) + '</div>';
+  return '<div class="exec-detalhe">' + linhas.join("<br>") + ocorrenciasHTML(x) + resumoEntrega(x) + provaEntrega(x) + '</div>';
 }
 function renderServicosExecutados(){
   var lista = servicosExecutadosLista();
@@ -3276,7 +3697,9 @@ function editarServico(x){
       ? "Este serviço está com " + (x.transportador || "outro motoqueiro") + ". No Serviço ativo dá pra enviar o link de execução pra ele: ele faz retirada e entrega sem instalar nada, e o link morre ao finalizar."
       : "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui.";
   }
-  renderFotoServicoForm();
+  renderFotoServicoForm(); atualizarResumoTransportador();
+  esconderResumoOrcamento(); atualizarFechamentoForm();
+  var detE = $("svTranspDetalhes"); if(detE) detE.classList.add("oculto");
   $("tituloServico").textContent = "Editar serviço nº " + (x.numero||"") + " (salvar altera este mesmo serviço)";
   carregarMidiasForm(x.id);
   ir("servicos");
@@ -3391,7 +3814,7 @@ function calcularOrcamento(){
   var adicionalChuva = chuvaModo === "none" ? 0 : Math.max(frete * chuvaPct / 100, chuvaMinimo);
   var total = frete + adicionalChuva + pedagio + adicional;
   ultimoOrcamento = {
-    numero: dados.seq,
+    numero: (function(){ var o=null; (dados.orcamentosPendentes||[]).forEach(function(x){ if(x.id===dados.orcamentoAtualId) o=x; }); return o ? o.numero : dados.seq; })(),
     data: hojeISO(),
     cliente: ler("qCliente").trim(), telefone: ler("qTelefone").trim(),
     origem: ler("qOrigem").trim(), destino: ler("qDestino").trim(),
@@ -3421,6 +3844,9 @@ function calcularOrcamento(){
         : "Nenhuma observação de pagamento vai no orçamento do cliente.";
   }
   atualizarBotoesChuva();
+  var pr = $("qPrecoResumo");
+  if(pr) pr.textContent = "Preço por km automático das configurações: ida " + dinheiro(numero("qPrecoIda")) + "/km · volta " + dinheiro(numero("qPrecoVolta")) + "/km. Só ajuste se este orçamento for diferente.";
+  agendarSalvarOrcamento();
   $("qChuvaExplica").textContent = chuvaModo === "none"
     ? "Sem adicional ligado, o orçamento fica no preço normal."
     : "Conta: " + chuvaPct + "% do frete de " + dinheiro(frete) + " = " + dinheiro(frete * chuvaPct / 100) +
@@ -3526,7 +3952,8 @@ function docDeServico(x){
     assinaturaEntrega: x.assinaturaEntrega||"", fotoEntrega: x.fotoEntrega||"",
     fotoRetirada: x.fotoRetirada||"", retiradaEm: x.retiradaEm||"", retiradoCom: x.retiradoCom||"",
     videoEntrega: x.videoEntrega||null, videoThumb: x.videoThumb||"",
-    fotosRetirada: x.fotosRetirada||[], fotosEntrega: x.fotosEntrega||[]
+    fotosRetirada: x.fotosRetirada||[], fotosEntrega: x.fotosEntrega||[],
+    ocorrencias: x.ocorrencias||[]
   };
 }
 function docDoOrcamento(){
@@ -3550,7 +3977,7 @@ function docDoOrcamento(){
 }
 function textoOrcamento(d){
   var m = mapsLinks(d.origem, d.destino);
-  return "R1 FRETES\nORÇAMENTO Nº " + String(d.numero||0).padStart(6,"0") + "\n" +
+  return "SILVERIUS R1\nSilverius Entregas & Diligências Empresariais\nORÇAMENTO Nº " + String(d.numero||0).padStart(6,"0") + "\n" +
     "Data: " + fmtData(d.data) + "\n\n" +
     "Cliente: " + (d.cliente||"Não informado") + "\n\n" +
     "PERCURSO\nOrigem: " + (d.origem||"Não informada") + "\nDestino: " + (d.destino||"Não informado") +
@@ -3562,7 +3989,7 @@ function textoOrcamento(d){
     "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n" +
     (textoFormaPagamento(d) ? "\nFORMA DE PAGAMENTO\n" + textoFormaPagamento(d) + "\n" : "") + "\n" +
     "Coleta no mapa: " + m.origem + "\nEntrega no mapa: " + m.destino + "\nRota: " + m.rota + "\n\n" +
-    "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Equipe R1!\nR1 Fretes · Conectando Destinos";
+    "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Silverius R1!\nSilverius Entregas & Diligências Empresariais · Conectando Destinos";
 }
 function copiarTexto(txt){
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -3574,6 +4001,10 @@ function copiarTexto(txt){
   }
 }
 function enviarWhats(d){
+  if(ehOrcamentoDoc(d)){
+    var og = marcarOrcamentoEnviado();
+    if(og) setTimeout(function(){ aviso("Orçamento nº " + og.numero + " salvo, aguardando aprovação do cliente. Não apaga ao enviar nem ao voltar de tela."); }, 350);
+  }
   var fone = (d.telefone||"").replace(/\D/g,"");
   var url = "https://wa.me/" + (fone.length >= 10 ? "55" + fone : "") + "?text=" + encodeURIComponent(textoOrcamento(d));
   window.open(url, "_blank");
@@ -3599,11 +4030,14 @@ $("btnConverter").addEventListener("click", function(){
   $("svValor").value = v.total.toFixed(2);
   $("svStatus").value = "Orçamento";
   $("svFormaPagamento").value = formaPagamentoValida(v.formaPagamento);
-  pendenteDoc = { numero: v.numero, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
+  var orcGuardado = snapshotOrcamento(false); persistir();
+  pendenteDoc = { numero: orcGuardado.numero, orcamentoId: orcGuardado.id, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
     adicionalChuva: v.adicionalChuva, chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo };
+  mostrarResumoOrcamento(Object.assign({}, v, { numero: orcGuardado.numero }));
+  atualizarFechamentoForm(); atualizarResumoTransportador();
   ir("servicos");
   window.scrollTo(0,0);
-  aviso("Orçamento levado pro cadastro de serviço. Confira e toque em Salvar serviço.");
+  aviso("Orçamento levado pro cadastro de serviço, já pronto no resumo. Complete só o que falta e toque em Salvar serviço.");
 });
 
 /* ---------- documento do cliente ---------- */
@@ -3626,7 +4060,7 @@ var IC = {
 function renderDocumento(){
   var d = docAtual; if(!d) return;
   $("doc-cliente").innerHTML =
-    '<div class="doc-head"><img src="logo-r1.png" alt="Logo R1"><div class="dn"><em>R1</em> FRETES</div>'+
+    '<div class="doc-head"><img src="logo-r1.png" alt="Logo Silverius R1"><div class="dn"><em>R1</em> FRETES</div>'+
     '<div class="meta">Orçamento Nº: ' + String(d.numero||0).padStart(6,"0") + '<br>Data: ' + fmtData(d.data) + '</div></div>'+
     '<div class="doc-sec"><h3>' + IC.user + ' Cliente</h3><div class="body"><b>' + textoSeguro(d.cliente||"Não informado") + '</b>' +
       (d.telefone ? '<br>' + textoSeguro(d.telefone) : '') + '</div></div>'+
@@ -3642,7 +4076,7 @@ function renderDocumento(){
       '<div class="doc-line"><span class="lk">' + IC.plus + ' Adicionais:</span><b>' + dinheiro(d.adicional) + '</b></div></div></div>'+
     '<div class="doc-total"><div class="l">VALOR TOTAL</div><div class="v">' + dinheiro(d.total) + '</div></div>'+
     (textoFormaPagamento(d) ? '<div class="doc-sec"><h3>' + IC.money + ' Forma de Pagamento</h3><div class="body">' + textoSeguro(textoFormaPagamento(d)) + '</div></div>' : '') +
-    '<div class="doc-foot">Orçamento válido por ' + dados.config.validade + ' dias.<br><b>Obrigado por escolher a Equipe R1!</b></div>';
+    '<div class="doc-foot">Orçamento válido por ' + dados.config.validade + ' dias.<br><b>Obrigado por escolher a Silverius R1!</b><br>Silverius Entregas &amp; Diligências Empresariais</div>';
   var fotosDoc = midiasDoServico(d.servicoId).filter(function(m){ return m.tipo === "foto"; });
   if(fotosDoc.length){
     var sec = document.createElement("div");
@@ -3930,12 +4364,17 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     if(desenhar) pdfDesenharFotos(ctx, y, fotos);
     y += pdfFotosAltura(fotos.length) + 28;
   }
-  if(d.retiradaEm || d.entregueEm || d._imgAssinatura || d._imgFotoRetirada || d._imgFotoEntrega || d.videoEntrega){
+  if(d.retiradaEm || d.entregueEm || (d.ocorrencias && d.ocorrencias.length) || d._imgAssinatura || d._imgFotoRetirada || d._imgFotoEntrega || d.videoEntrega){
     y += pdfFaixa(ctx, y, "Comprovante de Retirada e Entrega", desenhar);
     if(d.retiradaEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirada", new Date(d.retiradaEm).toLocaleString("pt-BR") + (d.retiradoCom ? " · com " + d.retiradoCom : ""), "#6b7280", "#111", desenhar);
     if(d.entregueEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Entrega", new Date(d.entregueEm).toLocaleString("pt-BR") + (d.recebidoPor ? " · recebido por " + d.recebidoPor : ""), "#6b7280", "#111", desenhar);
     if(documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero))
       y += pdfCampo(ctx, x + 8, y, w - 16, "Documento de quem recebeu", documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero), "#6b7280", "#111", desenhar);
+    (d.ocorrencias || []).forEach(function(o){
+      y += pdfCampo(ctx, x + 8, y, w - 16, "⚠ Ocorrência" + (o.em ? " · " + new Date(o.em).toLocaleString("pt-BR") : ""),
+        (o.texto || "") + (o.quem ? " (relatado por " + o.quem + ")" : "") + (o.foto ? " · foto da ocorrência guardada no registro" : ""),
+        "#b91c1c", "#7f1d1d", desenhar);
+    });
     var etapasPdf = [];
     if(d.acompEtapas && d.acompEtapas.recebido) etapasPdf.push("Recebido " + new Date(d.acompEtapas.recebido).toLocaleString("pt-BR"));
     if(d.acompEtapas && d.acompEtapas.coletado) etapasPdf.push("Coletado " + new Date(d.acompEtapas.coletado).toLocaleString("pt-BR"));
@@ -3975,9 +4414,9 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     ctx.fillStyle = "#333"; ctx.font = pdfFonte(40, 500);
     ctx.fillText("Orçamento válido por " + dados.config.validade + " dias.", PDF_W/2, y + 40);
     ctx.fillStyle = "#111"; ctx.font = pdfFonte(45, 800);
-    ctx.fillText("Obrigado por escolher a Equipe R1!", PDF_W/2, y + 40 + 58);
+    ctx.fillText("Obrigado por escolher a Silverius R1!", PDF_W/2, y + 40 + 58);
     ctx.fillStyle = "#6b7280"; ctx.font = pdfFonte(37, 600);
-    ctx.fillText("R1 Fretes · Conectando Destinos", PDF_W/2, y + 40 + 58 + 52);
+    ctx.fillText("Silverius R1 · Silverius Entregas & Diligências Empresariais", PDF_W/2, y + 40 + 58 + 52);
   }
   y += 40 + 58 + 52 + 48;
   return y;
@@ -4457,7 +4896,7 @@ $("btnBackup").addEventListener("click", function(){
     });
   });
   Promise.all(promessas).then(function(){
-    baixar("R1_Fretes_Backup_" + hojeISO() + ".json", JSON.stringify(copia, null, 2), "application/json");
+    baixar("Silverius_R1_Backup_" + hojeISO() + ".json", JSON.stringify(copia, null, 2), "application/json");
     aviso("Backup baixado");
   });
 });
@@ -4483,6 +4922,8 @@ $("arquivoBackup").addEventListener("change", function(event){
           lojas: novo.lojas || [],
           lojaLancamentos: novo.lojaLancamentos || [],
           midias: novo.midias || [],
+          orcamentosPendentes: novo.orcamentosPendentes || [],
+          orcamentoAtualId: novo.orcamentoAtualId || "",
           seq: novo.seq || 124,
           config: Object.assign({}, base, novo.config || {})
         };
@@ -4505,6 +4946,7 @@ $("arquivoBackup").addEventListener("change", function(event){
         Promise.all(gravacoes).then(function(){
           carregarConfig();
           salvar();
+          restaurarOrcamentoAtual();
           calcularOrcamento();
           aviso("Backup restaurado!");
         });
@@ -4719,7 +5161,7 @@ $("listaClientes").addEventListener("click", function(e){
 /* ---------- WhatsApp interno (separado do cliente) ---------- */
 function textoInterno(d){
   var c = d.custos, lucro = d.total - c.total;
-  return "R1 FRETES — CONTROLE INTERNO (só meu)\n" +
+  return "SILVERIUS R1 — CONTROLE INTERNO (só meu)\n" +
     "Serviço Nº " + String(d.numero || 0).padStart(6, "0") + " · " + fmtData(d.data) + "\n" +
     "Cliente: " + (d.cliente || "—") + "\n" +
     "Origem: " + (d.origem || "—") + "\nDestino: " + (d.destino || "—") + "\n" +
@@ -4893,7 +5335,7 @@ $("btnLimparMidias").addEventListener("click", function(){
 $("btnApagarTudo").addEventListener("click", function(){
   confirmar("Apagar TODOS os dados do aplicativo (serviços, despesas, fotos, vídeos e configurações)? Não dá pra desfazer.", function(){
     dados = {
-      servicos: [], motoqueiros: [], despesas: [], lojas: [], lojaLancamentos: [], midias: [], seq: 124,
+      servicos: [], motoqueiros: [], despesas: [], lojas: [], lojaLancamentos: [], midias: [], orcamentosPendentes: [], orcamentoAtualId: "", seq: 124,
       config: { moto: "Yamaha FZ25 2021", gasolina: 6.62, consumo: 25, manutencao: 0.35, documentacao: 0.028, meta: 250, precoIda: 1.80, precoVolta: 0.80, validade: 7, pix: "" }
     };
     fotoCache = {}; videoCache = {};
@@ -5190,6 +5632,8 @@ carregarEstado(0).then(function(salvo){
         lojas: mesclarListas(dados.lojas, salvo.lojas),
         lojaLancamentos: mesclarListas(dados.lojaLancamentos, salvo.lojaLancamentos),
         midias: mesclarListas(dados.midias, salvo.midias),
+        orcamentosPendentes: mesclarListas(dados.orcamentosPendentes, salvo.orcamentosPendentes),
+        orcamentoAtualId: dados.orcamentoAtualId || salvo.orcamentoAtualId || "",
         seq: Math.max(dados.seq || 124, salvo.seq || 124),
         config: configAlterada ? Object.assign({}, base, dados.config) : Object.assign({}, base, salvo.config || {})
       };
@@ -5201,6 +5645,8 @@ carregarEstado(0).then(function(salvo){
         lojas: salvo.lojas || [],
         lojaLancamentos: salvo.lojaLancamentos || [],
         midias: salvo.midias || [],
+        orcamentosPendentes: salvo.orcamentosPendentes || [],
+        orcamentoAtualId: salvo.orcamentoAtualId || "",
         seq: salvo.seq || 124,
         config: Object.assign({}, base, salvo.config || {})
       };
@@ -5211,7 +5657,7 @@ carregarEstado(0).then(function(salvo){
   carregarFotoPerfilSalva().then(function(){ try{ atualizarTudo(); }catch(e){} });
   atualizarTudo();
   if(typeof buscarExecucoesPendentes === "function") buscarExecucoesPendentes(true);
-  try{ calcularOrcamento(); }catch(e){}
+  try{ restaurarOrcamentoAtual(); calcularOrcamento(); }catch(e){}
   if(cargaPendente){ cargaPendente = false; gravarEstado(); }
 }).catch(function(){
   /* Não conseguiu ler o banco: NÃO marca carga pronta, pra nenhuma gravação
