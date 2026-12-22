@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silverius R1 — Pedir serviço</title>
+<meta name="description" content="Peça um serviço da Silverius Entregas & Diligências Empresariais. Pequenos volumes de até 30 kg.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050505;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:19px;line-height:1.45}
+  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+  @media(min-width:760px){.wrap{max-width:640px}}
+  header{text-align:center;padding:8px 0 4px}
+  .marca{font-size:38px;font-weight:900;letter-spacing:1px;line-height:1.05}
+  .marca span{color:#e10600}
+  .completo{color:#c9c9c9;font-size:16px;margin-top:4px}
+  .risco{height:4px;background:linear-gradient(90deg,transparent,#e10600,#c0c0c0,transparent);border-radius:4px;margin:16px 0}
+  h1{font-size:30px;line-height:1.15;margin-bottom:8px}
+  .sub{color:#cfcfcf;font-size:18px;margin-bottom:18px}
+  .aviso{display:flex;gap:12px;align-items:flex-start;background:#171717;border:1px solid #444;border-left:6px solid #e10600;border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:18px}
+  .aviso svg{flex:0 0 auto;margin-top:2px}
+  label{display:block;font-weight:700;font-size:18px;margin:18px 0 8px}
+  label small{color:#aaa;font-weight:400}
+  input,textarea{width:100%;background:#141414;border:1px solid #3a3a3a;border-radius:14px;color:#fff;font-size:19px;padding:16px;min-height:60px;font-family:inherit}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid #e10600;border-color:#e10600}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:420px){.dois{grid-template-columns:1fr}}
+  .primeira{display:flex;gap:14px;align-items:flex-start;background:#141414;border:1px solid #3a3a3a;border-radius:14px;padding:16px;margin-top:22px;cursor:pointer;font-size:18px}
+  .primeira input{width:30px;height:30px;flex:0 0 auto;min-height:0;accent-color:#e10600;margin-top:2px}
+  .enviar{width:100%;background:#c00;color:#fff;border:0;border-radius:16px;font-size:22px;font-weight:900;padding:20px;margin-top:26px;cursor:pointer;min-height:68px;letter-spacing:.5px}
+  .enviar:active{background:#900}
+  .enviar:disabled{background:#555;cursor:wait}
+  .nota{color:#aaa;font-size:16px;text-align:center;margin-top:14px}
+  .erro{display:none;background:#2b0d0d;border:1px solid #b91c1c;border-radius:14px;padding:16px;margin-top:20px;font-size:17px}
+  .erro a{color:#fff;font-weight:800}
+  .sucesso{display:none;text-align:center;padding-top:18px}
+  .check{width:110px;height:110px;border-radius:50%;background:#0d2b12;border:4px solid #1db954;display:flex;align-items:center;justify-content:center;margin:10px auto 22px}
+  .resumo{background:#141414;border:1px solid #333;border-radius:16px;padding:16px 18px;text-align:left;margin:20px 0}
+  .resumo h2{font-size:19px;margin-bottom:10px;color:#fff}
+  .resumo p{color:#ddd;font-size:17px;margin:6px 0;word-break:break-word}
+  .resumo b{color:#fff}
+  .salvar{background:#171717;border:1px dashed #666;border-radius:14px;padding:14px 16px;font-size:17px;color:#ddd;margin-bottom:18px}
+  .outro{width:100%;background:#1c1c1c;color:#fff;border:1px solid #444;border-radius:16px;font-size:19px;font-weight:800;padding:18px;cursor:pointer;min-height:62px}
+  footer{text-align:center;color:#888;font-size:15px;margin-top:34px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="marca">SILVERIUS <span>R1</span></div>
+    <div class="completo">Silverius Entregas &amp; Diligências Empresariais</div>
+  </header>
+  <div class="risco"></div>
+
+  <section id="tela-form">
+    <h1>Pedir serviço</h1>
+    <p class="sub">Preencha abaixo e toque em enviar. A gente entra em contato no seu WhatsApp pra confirmar e passar o valor.</p>
+    <div class="aviso">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e10600" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+      <div>Transportamos <b>pequenos volumes de até 30 kg</b>: documentos, medicamentos, peças e encomendas.</div>
+    </div>
+    <form id="form-pedido" novalidate>
+      <label for="nome">Seu nome</label>
+      <input id="nome" autocomplete="name" placeholder="Ex.: Maria da Farmácia" maxlength="120" required>
+      <label for="telefone">Seu telefone (WhatsApp)</label>
+      <input id="telefone" autocomplete="tel" inputmode="tel" placeholder="(18) 99999-9999" maxlength="30" required>
+      <label for="retirar">Retirar em <small>(endereço completo)</small></label>
+      <input id="retirar" placeholder="Rua, número, bairro, cidade" maxlength="300" required>
+      <label for="entregar">Entregar em <small>(endereço completo)</small></label>
+      <input id="entregar" placeholder="Rua, número, bairro, cidade" maxlength="300" required>
+      <label for="oque">O que vai ser entregue</label>
+      <input id="oque" placeholder="Ex.: caixa de medicamentos, documento, peça" maxlength="300" required>
+      <div class="dois">
+        <div>
+          <label for="peso">Peso aprox.</label>
+          <input id="peso" placeholder="Ex.: 2 kg" maxlength="60">
+        </div>
+        <div>
+          <label for="tamanho">Tamanho aprox.</label>
+          <input id="tamanho" placeholder="Ex.: caixa 30x20x15 cm" maxlength="120">
+        </div>
+      </div>
+      <label for="obs">Observações <small>(opcional)</small></label>
+      <textarea id="obs" placeholder="Horário, portaria, quem recebe, urgência..." maxlength="500"></textarea>
+      <label class="primeira" for="primeira">
+        <input type="checkbox" id="primeira">
+        <span>É a <b>primeira vez</b> que peço um serviço</span>
+      </label>
+      <button class="enviar" type="submit" id="btn-enviar">ENVIAR PEDIDO</button>
+      <p class="nota">Salve este link no seu celular: é sempre o mesmo.<br>Quando precisar, é só abrir e pedir de novo.</p>
+      <div class="erro" id="erro"></div>
+    </form>
+  </section>
+
+  <section class="sucesso" id="tela-sucesso">
+    <div class="check">
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1db954" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+    </div>
+    <h1>Pedido enviado!</h1>
+    <p class="sub">Vamos entrar em contato no seu WhatsApp pra confirmar e passar o valor. Obrigado por escolher a Silverius R1.</p>
+    <div class="resumo" id="resumo"></div>
+    <div class="salvar">Guarde este link nos favoritos ou na tela inicial do celular. É sempre o mesmo: quando precisar de novo, é só abrir e pedir.</div>
+    <button class="outro" type="button" id="btn-outro">Pedir outro serviço</button>
+  </section>
+
+  <footer>Silverius R1 · Silverius Entregas &amp; Diligências Empresariais<br>Assis-SP e região · pequenos volumes até 30 kg</footer>
+</main>
+<script>
+"use strict";
+var PEDIDOS_URL = "https://r1oservico-hub-default-rtdb.firebaseio.com/pedidos_silverius_r1.json";
+var WHATS_SILVERIUS = "5518998165086";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+  });
+}
+function ler(id){ return $(id).value.trim(); }
+function mostrarErro(pedido, motivo){
+  var linhas = [
+    "Olá! Quero pedir um serviço da Silverius R1.",
+    "Nome: " + pedido.nome,
+    "Telefone: " + pedido.telefone,
+    "Retirar em: " + pedido.retirarEm,
+    "Entregar em: " + pedido.entregarEm,
+    "O que vai ser entregue: " + pedido.oQue,
+    pedido.peso ? "Peso aprox.: " + pedido.peso : "",
+    pedido.tamanho ? "Tamanho aprox.: " + pedido.tamanho : "",
+    pedido.obs ? "Observações: " + pedido.obs : "",
+    pedido.primeiraVez ? "É a primeira vez que peço." : ""
+  ].filter(Boolean).join("\n");
+  var link = "https://wa.me/" + WHATS_SILVERIUS + "?text=" + encodeURIComponent(linhas);
+  var box = $("erro");
+  box.style.display = "block";
+  box.innerHTML = "<b>O pedido não chegou pelo link agora</b> (" + esc(motivo) + "). " +
+    "Pra não ficar esperando, envie o mesmo pedido direto no nosso WhatsApp: " +
+    '<a href="' + link + '" target="_blank" rel="noopener">tocar aqui e enviar no WhatsApp</a>. ' +
+    "Seus dados já vão preenchidos na mensagem.";
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+}
+$("form-pedido").addEventListener("submit", function(e){
+  e.preventDefault();
+  var pedido = {
+    nome: ler("nome"), telefone: ler("telefone"),
+    retirarEm: ler("retirar"), entregarEm: ler("entregar"),
+    oQue: ler("oque"), peso: ler("peso"), tamanho: ler("tamanho"),
+    obs: ler("obs"), primeiraVez: $("primeira").checked,
+    criadoEm: new Date().toISOString()
+  };
+  var faltando = [];
+  if(!pedido.nome) faltando.push("seu nome");
+  if(pedido.telefone.replace(/\D/g, "").length < 10) faltando.push("seu telefone com DDD");
+  if(!pedido.retirarEm) faltando.push("o endereço de retirada");
+  if(!pedido.entregarEm) faltando.push("o endereço de entrega");
+  if(!pedido.oQue) faltando.push("o que vai ser entregue");
+  if(faltando.length){
+    var box = $("erro");
+    box.style.display = "block";
+    box.innerHTML = "<b>Falta preencher:</b> " + esc(faltando.join(", ")) + ".";
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  var btn = $("btn-enviar");
+  btn.disabled = true;
+  btn.textContent = "ENVIANDO...";
+  $("erro").style.display = "none";
+  fetch(PEDIDOS_URL, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(pedido)
+  }).then(function(r){
+    if(!r.ok) throw new Error("código " + r.status);
+    return r.json();
+  }).then(function(){
+    $("tela-form").style.display = "none";
+    $("tela-sucesso").style.display = "block";
+    $("resumo").innerHTML = "<h2>Resumo do seu pedido</h2>" +
+      "<p><b>Nome:</b> " + esc(pedido.nome) + "</p>" +
+      "<p><b>WhatsApp:</b> " + esc(pedido.telefone) + "</p>" +
+      "<p><b>Retirar em:</b> " + esc(pedido.retirarEm) + "</p>" +
+      "<p><b>Entregar em:</b> " + esc(pedido.entregarEm) + "</p>" +
+      "<p><b>O que vai ser entregue:</b> " + esc(pedido.oQue) + "</p>" +
+      (pedido.peso ? "<p><b>Peso aprox.:</b> " + esc(pedido.peso) + "</p>" : "") +
+      (pedido.tamanho ? "<p><b>Tamanho aprox.:</b> " + esc(pedido.tamanho) + "</p>" : "") +
+      (pedido.obs ? "<p><b>Observações:</b> " + esc(pedido.obs) + "</p>" : "") +
+      (pedido.primeiraVez ? "<p><b>Primeira vez</b> pedindo com a gente. Seja bem-vindo!</p>" : "");
+    window.scrollTo(0, 0);
+  }).catch(function(err){
+    btn.disabled = false;
+    btn.textContent = "ENVIAR PEDIDO";
+    mostrarErro(pedido, err && err.message ? err.message : "sem internet");
+  });
+});
+$("btn-outro").addEventListener("click", function(){
+  $("tela-sucesso").style.display = "none";
+  $("tela-form").style.display = "block";
+  var btn = $("btn-enviar");
+  btn.disabled = false;
+  btn.textContent = "ENVIAR PEDIDO";
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
