@@ -274,6 +274,16 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .rain-explain{color:#bbb;font-size:13px;line-height:1.45;margin-top:11px}
 @media(max-width:380px){.rain-opt b{font-size:13px}.rain-opt span{font-size:11px}}
 
+
+/* ---------- acompanhamento do cliente ---------- */
+.acomp-box{margin-top:12px;border:1px solid #14532d;background:rgba(20,83,45,.18);border-radius:14px;padding:12px}
+.acomp-box .acomp-tit{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.acomp-box .acomp-tit svg{width:20px;height:20px;color:var(--green)}
+.acomp-box .acomp-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.acomp-etapas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acomp-etapas .btn{min-height:48px;font-size:14.5px}
+.btn-etapa-atual{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important;border-color:#22c55e!important}
+.acomp-codigo{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -1297,13 +1307,23 @@ $("formServico").addEventListener("submit", function(e){
       chuvaPct: anterior ? Number(anterior.chuvaPct||0) : (pendenteDoc ? Number(pendenteDoc.chuvaPct||0) : 0),
       chuvaMinimo: anterior ? Number(anterior.chuvaMinimo||0) : (pendenteDoc ? Number(pendenteDoc.chuvaMinimo||0) : 0),
       tempo: anterior ? (anterior.tempo||"") : (pendenteDoc ? pendenteDoc.tempo : ""),
-      tipoDoc: anterior ? (anterior.tipoDoc||"") : (pendenteDoc ? pendenteDoc.tipoDoc : "")
+      tipoDoc: anterior ? (anterior.tipoDoc||"") : (pendenteDoc ? pendenteDoc.tipoDoc : ""),
+      acompCodigo: anterior ? (anterior.acompCodigo||"") : "",
+      acompEtapa: anterior ? (anterior.acompEtapa||"recebido") : "recebido",
+      acompEtapas: anterior ? (anterior.acompEtapas||{}) : {},
+      acompPendente: anterior ? !!anterior.acompPendente : false
     };
+    if(!item.acompCodigo && item.status !== "Orçamento" && item.status !== "Cancelado"){
+      item.acompCodigo = gerarCodigoAcomp();
+      item.acompEtapa = item.status === "Concluído" ? "entregue" : "recebido";
+      item.acompEtapas = {}; item.acompEtapas[item.acompEtapa] = new Date().toISOString();
+    }
     if(!anterior && pendenteDoc) dados.seq = Math.max(dados.seq, pendenteDoc.numero + 1);
     var index = dados.servicos.findIndex(function(x){ return x.id === id; });
     if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
     aplicarMidiasForm(item.id);
     salvar();
+    if(item.acompCodigo) sincronizarAcomp(item, true);
     limparServico();
     aviso("Serviço salvo com sucesso!");
   };
@@ -1311,6 +1331,98 @@ $("formServico").addEventListener("submit", function(e){
     confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
   } else gravar();
 });
+
+/* ---------- acompanhamento do cliente (link, sem instalar) ----------
+   Guarda somente dados mínimos do acompanhamento no banco online já
+   existente do R1 HUB, em caminho separado. Nunca envia custos, lucro
+   ou dados internos. As regras do banco precisam ser conferidas antes
+   de valer de verdade (ver LEIA-ME do pacote). */
+var ACOMP_DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/acompanhamentos_r1fretes/";
+var ACOMP_ETAPAS = ["recebido","coletado","saiu","entregue"];
+var ACOMP_ROTULOS = {recebido:"Recebido", coletado:"Coletado", saiu:"Saiu para entrega", entregue:"Entregue"};
+function gerarCodigoAcomp(){
+  var alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  var bytes = new Uint8Array(22);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  else for(var i=0;i<bytes.length;i++) bytes[i] = Math.floor(Math.random()*256);
+  var codigo = "";
+  for(var j=0;j<bytes.length;j++) codigo += alfabeto[bytes[j] % alfabeto.length];
+  return codigo;
+}
+function linkAcomp(x){
+  var base = location.href.split("#")[0].split("?")[0].replace(/index\.html$/,"");
+  if(base.slice(-1) !== "/") base += "/";
+  return base + "rastreio.html?c=" + encodeURIComponent(x.acompCodigo||"");
+}
+function payloadAcomp(x){
+  return {
+    etapa: x.acompEtapa || "recebido",
+    tipo: x.tipo || "Entrega",
+    cliente: (x.cliente||"").split(" ")[0] || "",
+    origem: x.origem || "",
+    destino: x.destino || "",
+    previsaoData: x.data || "",
+    previsaoHora: x.hora || "",
+    etapas: x.acompEtapas || {},
+    atualizadoEm: new Date().toISOString(),
+    empresa: "Silverius Entregas & Diligências Empresariais",
+    whatsapp: "5518998165086"
+  };
+}
+function sincronizarAcomp(x, criar){
+  if(!x || !x.acompCodigo) return;
+  var url = ACOMP_DB + encodeURIComponent(x.acompCodigo) + ".json";
+  fetch(url, {
+    method: criar ? "PUT" : "PATCH",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payloadAcomp(x))
+  }).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    if(x.acompPendente){ x.acompPendente = false; persistir(); }
+  }).catch(function(){
+    x.acompPendente = true; persistir();
+    aviso("Etapa salva no aparelho. Sincroniza quando a internet e as regras do banco permitirem.");
+  });
+}
+function reenviarAcompPendentes(){
+  (dados.servicos||[]).forEach(function(x){
+    if(x.acompCodigo && x.acompPendente) sincronizarAcomp(x, true);
+  });
+}
+window.addEventListener("online", reenviarAcompPendentes);
+function enviarAcompWhats(x){
+  var link = linkAcomp(x);
+  var nome = (x.cliente||"").split(" ")[0];
+  var msg = "Olá" + (nome ? ", " + nome : "") + "! Seu serviço foi fechado com a Silverius Entregas & Diligências Empresariais.\n\n" +
+    "Acompanhe pelo link, sem instalar nada:\n" + link + "\n\n" +
+    "É só clicar que abre o mapa com as etapas até a entrega. Qualquer dúvida, chama aqui.";
+  var fone = String(x.telefone||"").replace(/\D/g,"");
+  if(fone.length === 10 || fone.length === 11) fone = "55" + fone;
+  var url = fone.length >= 12
+    ? "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg)
+    : "https://wa.me/?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+}
+function blocoAcomp(x){
+  var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  if(!x.acompCodigo){
+    return '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
+      '<div class="acomp-sub">Crie o link pra o cliente acompanhar pelo mapa, sem instalar nada.</div>'+
+      '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-criar" data-id="'+x.id+'">Criar acompanhamento</button></div></div>';
+  }
+  var atual = x.acompEtapa || "recebido";
+  var botoes = ACOMP_ETAPAS.map(function(etapa){
+    return '<button class="btn '+(etapa===atual?'btn-etapa-atual':'btn-dark')+'" data-acao="acomp-etapa" data-etapa="'+etapa+'" data-id="'+x.id+'">'+ACOMP_ROTULOS[etapa]+'</button>';
+  }).join("");
+  return '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
+    '<div class="acomp-sub">Toque na etapa conforme o serviço anda. A tela do cliente atualiza sozinha.</div>'+
+    '<div class="acomp-etapas">'+botoes+'</div>'+
+    '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar acompanhamento</button>'+
+    '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>'+
+    (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '')+
+    '</div>';
+}
+
 function renderServicos(){
   var busca = (ler("buscaServico")||"").toLowerCase();
   var lista = dados.servicos.slice()
@@ -1330,7 +1442,7 @@ function renderServicos(){
       '<div class="btnrow">'+
         '<button class="btn btn-dark" data-acao="editar" data-id="'+x.id+'">Editar</button>'+
         '<button class="btn btn-danger" data-acao="excluir" data-id="'+x.id+'">Excluir</button>'+
-      '</div></div>';
+      '</div>'+ blocoAcomp(x) +'</div>';
   }).join("") : '<div class="empty">Nenhum serviço encontrado.</div>';
 }
 $("buscaServico").addEventListener("input", renderServicos);
@@ -1345,6 +1457,26 @@ $("listaServicos").addEventListener("click", function(e){
     dados.servicos = dados.servicos.filter(function(s){ return s.id !== id; });
     salvar(); aviso("Serviço excluído.");
   });
+  if(acao === "acomp-criar" && x){
+    x.acompCodigo = gerarCodigoAcomp(); x.acompEtapa = "recebido";
+    x.acompEtapas = {recebido: new Date().toISOString()};
+    salvar(); sincronizarAcomp(x, true); aviso("Acompanhamento criado. Envie o link pro cliente.");
+  }
+  if(acao === "acomp-etapa" && x){
+    var etapa = b.getAttribute("data-etapa");
+    x.acompEtapa = etapa;
+    x.acompEtapas = x.acompEtapas || {};
+    if(!x.acompEtapas[etapa]) x.acompEtapas[etapa] = new Date().toISOString();
+    salvar(); sincronizarAcomp(x, false);
+    aviso("Etapa atualizada: " + ACOMP_ROTULOS[etapa]);
+  }
+  if(acao === "acomp-enviar" && x) enviarAcompWhats(x);
+  if(acao === "acomp-copiar" && x){
+    var link = linkAcomp(x);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){ aviso("Link de acompanhamento copiado."); }, function(){ aviso(link); });
+    } else aviso(link);
+  }
   if(acao === "doc" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("documento"); renderDocumento(); }
   if(acao === "interno" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("interno"); renderInterno(); }
 });
