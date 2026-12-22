@@ -213,6 +213,15 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .passo-check{color:var(--muted);font-size:13.5px;line-height:1.7;margin:6px 0}
 .passo-check .ok{color:#22c55e;font-weight:800}.passo-check .falta{color:#fbbf24;font-weight:800}
 .passo-box .btn{width:100%;min-height:54px;font-size:16px}
+.exec-btn{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:11px 14px;border:1px solid #2b3440;background:rgba(18,20,24,.75);color:var(--text);border-radius:14px;font-size:14.5px;font-weight:700;cursor:pointer;text-align:left}
+.exec-btn svg{width:17px;height:17px;color:#22c55e;flex:0 0 17px}
+.exec-btn .exec-qtd{margin-left:auto;color:var(--muted);font-weight:800}
+.exec-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.exec-toolbar .exec-cont{font-size:14.5px;font-weight:800}
+.exec-toolbar .btn{flex:1;min-height:48px}
+.exec-check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px;cursor:pointer}
+.exec-detalhe{margin-top:10px;border:1px solid #2b3440;border-radius:14px;padding:12px;background:rgba(10,12,15,.55);font-size:14.5px;line-height:1.65}
+.exec-check input{width:24px;height:24px;accent-color:#dc2626;flex:0 0 24px}
 .exec-box{margin:14px 0 4px;border:1.5px solid #14532d;background:linear-gradient(160deg,rgba(20,83,45,.22),rgba(18,20,24,.92));border-radius:18px;padding:16px}
 .exec-tit{font-weight:900;font-size:18px;display:flex;gap:8px;align-items:center}
 .exec-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
@@ -376,7 +385,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
 
 
     <div id="servicoAtivo"></div>
-    <div id="servicosExecutados"></div>
+    <div id="executadosBotao"></div>
 
     <div class="weather-card" id="weatherCard">
       <div class="weather-top">
@@ -486,6 +495,12 @@ nav#tabbar button.active{color:#fff;background:#342027}
   </section>
 
   <!-- ======= INÍCIO / VISÃO GERAL ======= -->
+  <!-- ======= SERVIÇOS EXECUTADOS (página separada) ======= -->
+  <section class="view" id="view-executados">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Serviços executados</div><div class="spacer"></div></div>
+    <div id="servicosExecutados"></div>
+  </section>
+
   <section class="view" id="view-inicio">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Visão Geral</div><div class="spacer"></div></div>
     <p class="pdate" id="today"></p>
@@ -1325,6 +1340,7 @@ function ir(pagina){
   if(pagina === "clientes") renderClientes();
   if(pagina === "limpeza") renderLimpeza();
   if(pagina === "lojas") renderLojas();
+  if(pagina === "executados" && typeof renderServicosExecutados === "function") renderServicosExecutados();
   window.scrollTo(0,0);
 }
 document.addEventListener("click", function(e){
@@ -1563,7 +1579,7 @@ function limparServico(){
   midiasRemovidasForm = [];
   renderMidiasForm();
 }
-$("btnLimparServico").addEventListener("click", limparServico);
+$("btnLimparServico").addEventListener("click", function(){ editandoDeExecutados = false; limparServico(); });
 $("formServico").addEventListener("submit", function(e){
   e.preventDefault();
   var id = ler("servicoId");
@@ -1636,6 +1652,13 @@ $("formServico").addEventListener("submit", function(e){
         return;
       }
       limparServico();
+      if(editandoDeExecutados){
+        editandoDeExecutados = false;
+        execAbertoId = item.id;
+        ir("executados");
+        aviso("Serviço executado nº " + item.numero + " atualizado e salvo, com a prova guardada. Ele continua em Serviços executados.");
+        return;
+      }
       var campoBusca = $("buscaServico"); if(campoBusca) campoBusca.value = "";
       try{ renderServicos(); }catch(e){}
       var cartao = document.getElementById("hist-" + item.id);
@@ -1645,9 +1668,17 @@ $("formServico").addEventListener("submit", function(e){
         : "Serviço nº " + item.numero + " salvo com sucesso! Ele está no Histórico, destacado na tela.");
     });
   };
-  if(recebido > valor && valor > 0){
-    confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
-  } else gravar();
+  var anteriorSubmit = null;
+  dados.servicos.forEach(function(x){ if(x.id === id) anteriorSubmit = x; });
+  var eraExecutado = anteriorSubmit && (anteriorSubmit.status === "Concluído" || (anteriorSubmit.acompEtapa||"") === "entregue");
+  var continuar = function(){
+    if(recebido > valor && valor > 0){
+      confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
+    } else gravar();
+  };
+  if(eraExecutado && ler("svStatus") !== "Concluído"){
+    confirmar("Este serviço já foi executado e entregue. Mudando o status pra " + ler("svStatus") + " ele volta pra lista de serviços em aberto/ativo. A prova da entrega continua guardada. Quer mesmo mudar o status?", continuar);
+  } else continuar();
 });
 
 /* ---------- acompanhamento do cliente (link, sem instalar) ----------
@@ -2177,32 +2208,98 @@ function servicosExecutadosLista(){
     return String(b.entregueEm||((b.data||"")+(b.hora||""))).localeCompare(String(a.entregueEm||((a.data||"")+(a.hora||""))));
   });
 }
+var execSelecionados = {}, execAbertoId = "", editandoDeExecutados = false;
+function detalheExecutado(x){
+  var linhas = [];
+  function linha(rot, val){ if(val !== "" && val != null) linhas.push("<b>"+rot+":</b> "+textoSeguro(val)); }
+  linha("Serviço nº", x.numero || "");
+  linha("Tipo", x.tipo || "");
+  linha("Cliente", x.cliente || "");
+  linha("Telefone", x.telefone || "");
+  linha("Retirar em", x.origem || "");
+  linha("Entregar em", x.destino || "");
+  linha("Data e hora do serviço", (x.data ? fmtData(x.data) : "") + (x.hora ? " às " + x.hora : ""));
+  linha("O que foi transportado", x.transportando || "");
+  linha("Retirar com", x.retirarCom || "");
+  linha("Entregar para", x.entregarPara || "");
+  linha("Transportador", [x.transportador, x.modeloMoto, x.placaMoto ? "placa " + x.placaMoto : ""].filter(Boolean).join(" · "));
+  linha("Km", x.kmReal ? String(x.kmReal) : "");
+  linhas.push("<b>Valor:</b> " + dinheiro(x.valor) + " · <b>Recebido:</b> " + dinheiro(x.recebido) + (x.pagamento ? " · " + textoSeguro(x.pagamento) : ""));
+  linha("Observação", x.obs || "");
+  var etapas = x.acompEtapas || {};
+  var rotulos = {recebido:"Recebido", coletado:"Coletado (retirado)", saiu:"Saiu para entrega", entregue:"Entregue"};
+  ["recebido","coletado","saiu","entregue"].forEach(function(e){
+    if(etapas[e]) linhas.push("<b>"+rotulos[e]+":</b> " + new Date(etapas[e]).toLocaleString("pt-BR"));
+  });
+  if(x.retiradaEm && !etapas.coletado) linhas.push("<b>Retirada:</b> " + new Date(x.retiradaEm).toLocaleString("pt-BR"));
+  linha("Quem entregou na retirada", x.retiradoCom || "");
+  if(x.entregueEm && !etapas.entregue) linhas.push("<b>Entrega:</b> " + new Date(x.entregueEm).toLocaleString("pt-BR"));
+  linha("Quem recebeu", x.recebidoPor || "");
+  linha("Documento de quem recebeu", documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero));
+  return '<div class="exec-detalhe">' + linhas.join("<br>") + resumoEntrega(x) + provaEntrega(x) + '</div>';
+}
 function renderServicosExecutados(){
-  var box = $("servicosExecutados"); if(!box) return;
   var lista = servicosExecutadosLista();
-  if(!lista.length){ box.innerHTML = ""; return; }
   var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
-  box.innerHTML = '<div class="exec-box"><div class="exec-tit">'+check+'Serviços executados ('+lista.length+')</div>' +
-    '<div class="exec-sub">Serviços finalizados, separados dos ativos. Aqui ficam o PDF, a prova da entrega e o link do cliente. O Histórico continua com todos os serviços.</div>' +
-    lista.slice(0,10).map(function(x){
+  var btn = $("executadosBotao");
+  if(btn) btn.innerHTML = '<button class="exec-btn" data-go="executados">'+check+'Serviços executados<span class="exec-qtd">('+lista.length+') ›</span></button>';
+  var box = $("servicosExecutados"); if(!box) return;
+  var idsValidos = {};
+  lista.forEach(function(x){ idsValidos[x.id] = true; });
+  Object.keys(execSelecionados).forEach(function(id){ if(!idsValidos[id]) delete execSelecionados[id]; });
+  var qtdSel = Object.keys(execSelecionados).length;
+  if(!lista.length){
+    box.innerHTML = '<div class="empty">Nenhum serviço executado ainda. Quando finalizar um serviço, ele vem pra esta página e fica guardado aqui pelo tempo que você quiser. Nada apaga sozinho.</div>';
+    return;
+  }
+  box.innerHTML = '<div class="exec-sub">Serviços finalizados, separados dos ativos. Aqui ficam o PDF, a prova da entrega e o link do cliente. Cada executado fica guardado nesta pasta pelo tempo que você quiser, com a data de conclusão no selo verde. Nada apaga sozinho por tempo: só apaga quando você decidir, marcando a caixinha e confirmando. Serviço ativo nunca entra nesta lista.</div>' +
+    '<div class="exec-toolbar"><span class="exec-cont">'+qtdSel+' selecionado(s) de '+lista.length+'</span>' +
+    '<button class="btn btn-danger" data-acao="exec-apagar-selecionados"'+(qtdSel ? '' : ' disabled style="opacity:.45"')+'>Apagar selecionados</button></div>' +
+    lista.map(function(x){
       return '<div class="exec-item">' +
+        '<label class="exec-check"><input type="checkbox" data-exec-check="'+x.id+'"'+(execSelecionados[x.id] ? ' checked' : '')+'>Selecionar pra apagar</label>' +
         '<div class="ativo-cliente">'+textoSeguro(x.cliente||"Sem cliente")+'</div>' +
-        '<div class="ativo-rota">'+textoSeguro(x.origem||"Origem")+' \u2192 '+textoSeguro(x.destino||"Destino")+'</div>' +
-        '<span class="selo-concluido">'+check+'CONCLU\u00cdDO'+(x.entregueEm ? ' \u00b7 '+new Date(x.entregueEm).toLocaleString("pt-BR") : '')+'</span>' +
-        resumoEntrega(x) + provaEntrega(x) +
+        '<div class="ativo-rota">'+textoSeguro(x.origem||"Origem")+' → '+textoSeguro(x.destino||"Destino")+'</div>' +
+        '<span class="selo-concluido">'+check+'CONCLUÍDO'+(x.entregueEm ? ' · '+new Date(x.entregueEm).toLocaleString("pt-BR") : '')+'</span>' +
+        '<div class="btnrow"><button class="btn btn-dark" data-acao="exec-ver" data-id="'+x.id+'">'+(execAbertoId === x.id ? 'Fechar detalhes' : 'Ver tudo que foi feito')+'</button>' +
+        '<button class="btn btn-dark" data-acao="exec-editar" data-id="'+x.id+'">Editar serviço</button></div>' +
+        (execAbertoId === x.id ? detalheExecutado(x) : '') +
         '<div class="btnrow"><button class="btn btn-red" data-acao="doc" data-id="'+x.id+'">PDF do cliente</button>' +
         (x.acompCodigo ? '<button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar link</button><button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button>' : '') +
-        '</div></div>';
-    }).join("") +
-    (lista.length>10 ? '<div class="exec-sub">Mostrando os 10 mais recentes. Todos continuam no Histórico de Serviços.</div>' : '') +
-    '</div>';
+        '</div><div class="btnrow"><button class="btn btn-danger" data-acao="exec-apagar" data-id="'+x.id+'">Apagar este serviço</button></div></div>';
+    }).join("");
 }
 $("servicosExecutados").addEventListener("click", function(e){
   var b = e.target.closest("[data-acao]"); if(!b) return;
   var id = b.getAttribute("data-id"), acao = b.getAttribute("data-acao"), x = null;
+  if(acao === "exec-apagar-selecionados"){
+    var ids = Object.keys(execSelecionados);
+    if(!ids.length){ aviso("Marque a caixinha de pelo menos um serviço executado pra apagar."); return; }
+    confirmar("Apagar " + ids.length + " serviço(s) executado(s) selecionado(s)? Isso remove também do Histórico e não tem volta. Serviço ativo não é apagado.", function(){
+      var permitidos = {};
+      servicosExecutadosLista().forEach(function(sv){ permitidos[sv.id] = true; });
+      ids = ids.filter(function(i){ return permitidos[i]; });
+      ids.forEach(function(i){ removerMidiasDoServico(i); });
+      dados.servicos = dados.servicos.filter(function(sv){ return ids.indexOf(sv.id) < 0; });
+      execSelecionados = {};
+      salvar(); aviso(ids.length + " serviço(s) executado(s) apagado(s).");
+    });
+    return;
+  }
   dados.servicos.forEach(function(sv){ if(sv.id === id) x = sv; });
   if(!x) return;
-  if(acao === "doc"){ docAtual = docDeServico(x); docOrigem = "menu"; ir("documento"); renderDocumento(); }
+  if(acao === "exec-ver"){ execAbertoId = (execAbertoId === id ? "" : id); renderServicosExecutados(); return; }
+  if(acao === "exec-editar"){ editandoDeExecutados = true; editarServico(x); aviso("Editando serviço executado. Ao salvar, a prova (fotos, assinatura, documento e vídeo) continua guardada e ele continua executado, a não ser que você mude o status."); return; }
+  if(acao === "exec-apagar"){
+    confirmar("Apagar este serviço executado de " + (x.cliente||"cliente") + "? Isso remove também do Histórico e não tem volta.", function(){
+      removerMidiasDoServico(id);
+      dados.servicos = dados.servicos.filter(function(sv){ return sv.id !== id; });
+      delete execSelecionados[id];
+      salvar(); aviso("Serviço executado apagado.");
+    });
+    return;
+  }
+  if(acao === "doc"){ docAtual = docDeServico(x); docOrigem = "executados"; ir("documento"); renderDocumento(); }
   if(acao === "acomp-enviar") enviarAcompWhats(x);
   if(acao === "acomp-copiar"){
     var link = linkAcomp(x);
@@ -2220,6 +2317,12 @@ $("servicosExecutados").addEventListener("click", function(e){
     ((x.fotosEntrega||[]).concat(x.fotoEntrega && !(x.fotosEntrega||[]).length ? [x.fotoEntrega] : []))
       .forEach(function(src,i){ setTimeout(function(){ baixarArquivo(src, "foto-entrega-" + (i+1) + ".jpg"); }, 1200 + i*400); });
   }
+});
+$("servicosExecutados").addEventListener("change", function(e){
+  var c = e.target.closest("[data-exec-check]"); if(!c) return;
+  var id = c.getAttribute("data-exec-check");
+  if(c.checked) execSelecionados[id] = true; else delete execSelecionados[id];
+  renderServicosExecutados();
 });
 function renderServicos(){
   var busca = (ler("buscaServico")||"").toLowerCase();
@@ -2637,7 +2740,7 @@ function baixar(nome, conteudo, tipo){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
-$("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","exportar","clientes"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
+$("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","exportar","clientes","executados"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
 $("btn-doc-share").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
 $("btn-doc-whats").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
 $("btn-doc-baixar").addEventListener("click", function(){
