@@ -394,6 +394,25 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .exec-box .exec-tit svg{width:20px;height:20px;color:#fb923c}
 .exec-box .exec-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
 .exec-box .btn{min-height:56px;font-size:16px;font-weight:800}
+
+/* v30 clientes + pedidos */
+.selo-antigo{display:inline-block;background:#16a34a;color:#fff;font-weight:900;font-size:12.5px;border-radius:99px;padding:5px 11px;margin:4px 0}
+.selo-novo{display:inline-block;background:#b45309;color:#fff;font-weight:900;font-size:12.5px;border-radius:99px;padding:5px 11px;margin:4px 0}
+.selo-recente{display:inline-block;background:#334155;color:#fff;font-weight:900;font-size:12.5px;border-radius:99px;padding:5px 11px;margin:4px 0}
+.selo-pedido{display:inline-block;background:#dc2626;color:#fff;font-weight:900;font-size:12.5px;border-radius:99px;padding:5px 11px;margin:4px 0}
+.pedido-card{border:2px solid #dc2626}
+.pedido-dados{font-size:16.5px;line-height:1.55;margin:8px 0}
+.pedido-dados b{color:#fff}
+.pedido-valor{font-size:30px;font-weight:900;color:#22c55e;line-height:1.15}
+.atalhos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.atalhos-grid{grid-template-columns:repeat(3,1fr)}}
+.atalho-btn{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:16px;padding:20px 46px 16px 14px;text-align:left;color:var(--text);font-size:17.5px;font-weight:800;line-height:1.2;min-height:96px;cursor:pointer;width:100%}
+.atalho-btn small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-top:5px}
+.atalho-btn:active{border-color:var(--red)}
+.atalho-cont{position:absolute;top:10px;right:10px;background:#dc2626;color:#fff;font-weight:900;font-size:15px;min-width:30px;height:30px;line-height:30px;border-radius:99px;padding:0 8px}
+.atalho-cont.zero{background:#334155}
+@media(max-width:560px){#listaPedidosNovos .fgrid{grid-template-columns:1fr}}
+.cli-hist{font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
 </style>
 </head>
 <body>
@@ -484,7 +503,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
       </button>
       <button class="menu-card" data-go="clientes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7h18"/></svg>
-        Clientes e Pastas
+        Clientes e Pedidos
       </button>
       <button class="menu-card" data-go="motoqueiros">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.4.2 4 1.7 4.5 4.3"/></svg>
@@ -603,6 +622,18 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <button type="button" data-go="executados" data-pagina-nav="executados">Executados</button>
       <button type="button" data-go="historico" data-pagina-nav="historico">Histórico</button>
     </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3 class="ctitle">Atalhos rápidos</h3>
+      <div class="atalhos-grid">
+        <button class="atalho-btn" type="button" id="atalhoPedidos">Pedidos novos<small>chegou pelo link do cliente</small><span class="atalho-cont zero" id="contPedidos">0</span></button>
+        <button class="atalho-btn" type="button" id="atalhoClientes">Clientes<small>cadastro e pastas</small><span class="atalho-cont zero" id="contClientes">0</span></button>
+        <button class="atalho-btn" type="button" id="atalhoOrcamentos">Orçamentos<small>aguardando o aval do cliente</small><span class="atalho-cont zero" id="contOrcamentos">0</span></button>
+        <button class="atalho-btn" type="button" data-go="ativos">Serviço ativo<small>o que está rodando agora</small><span class="atalho-cont zero" id="contAtivos">0</span></button>
+        <button class="atalho-btn" type="button" data-go="executados">Executados<small>serviços já feitos</small><span class="atalho-cont zero" id="contExecutados">0</span></button>
+        <button class="atalho-btn" type="button" id="atalhoFechamento">Fechamento do mês<small>quanto entrou e quanto falta</small></button>
+      </div>
+    </div>
     <p class="pdate" id="today"></p>
     <div class="dstats">
       <div class="dstat"><small>Serviços ativos agora</small><strong id="dAtivos">0</strong></div>
@@ -638,7 +669,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="dstat"><small>Serviços cadastrados</small><strong id="sServicos">0</strong></div>
         <div class="dstat"><small>Em andamento</small><strong id="sAndamento">0</strong></div>
         <div class="dstat"><small>Quilômetros realizados</small><strong id="sKm">0 km</strong></div>
-        <div class="dstat"><small>Orçamentos</small><strong id="sOrcamentos">0</strong></div>
+        <div class="dstat" id="dstatOrcAguardando" style="cursor:pointer"><small>Orçamentos aguardando aprovação</small><strong id="sOrcamentos">0</strong></div>
       </div>
     </div>
     <div class="card">
@@ -800,10 +831,53 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <!-- ======= CLIENTES (PASTAS) ======= -->
   <section class="view" id="view-clientes">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Clientes</div><div class="spacer"></div></div>
-    <p style="color:var(--muted);font-size:14px;margin:2px 0 10px">Cada cliente tem a sua pasta: todos os serviços dele, com dia, horário, valores, fotos e vídeos, num lugar só. Abra a pasta pra ver tudo que já foi feito pra ele.</p>
-    <button class="btn btn-dark" data-go="limpeza" style="margin:0 0 12px">Escolher o que apagar desta lista</button>
-    <input class="search" id="buscaCliente" placeholder="Buscar cliente...">
-    <div id="listaClientes" style="margin-top:12px"></div>
+    <div class="card pedido-card" id="cardPedidosNovos">
+      <h3 class="ctitle" id="tituloPedidosNovos">Pedidos novos pelo link</h3>
+      <p class="note" style="margin-top:0">Cliente pede pelo link, cai aqui já preenchido. Você só coloca a quilometragem: o valor calcula automático pelo preço por km registrado, com opção de mudar na mão. Depois envia o orçamento no WhatsApp e o PDF.</p>
+      <div id="pedidosAviso"></div>
+      <div id="listaPedidosNovos"></div>
+      <div class="btnrow">
+        <button class="btn btn-dark" type="button" id="btnBuscarPedidos">Buscar pedidos novos agora</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Link de pedir serviço pro cliente</h3>
+      <p class="note" style="margin-top:0">É sempre o mesmo link. O cliente salva no celular e usa quando precisar. Pequenos volumes de até 30 kg.</p>
+      <div class="pedido-dados" id="linkPedidoTxt" style="word-break:break-all"></div>
+      <div class="btnrow">
+        <button class="btn btn-green" type="button" id="btnEnviarLinkPedido">Enviar link no WhatsApp</button>
+        <button class="btn btn-dark" type="button" id="btnCopiarLinkPedido">Copiar link</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle" id="tituloCadastroCliente">Cadastro de clientes</h3>
+      <p class="note" style="margin-top:0">Banco de dados dos seus clientes neste aparelho. Cliente antigo/frequente fica separado de novo/primeira vez. Ao chegar pedido ou ao criar orçamento/serviço, o telefone reconhece e preenche automático.</p>
+      <form id="formCliente">
+        <input type="hidden" id="cliId">
+        <div class="fgrid">
+          <div class="field"><label>Nome do cliente</label><input id="cliNome" placeholder="Ex.: Farmácia Central" required></div>
+          <div class="field"><label>Telefone (WhatsApp)</label><input id="cliTelefone" placeholder="(18) 99999-9999" inputmode="tel"></div>
+          <div class="field full"><label>Endereço de retirada frequente</label><input id="cliEndRetirada" placeholder="Ex.: Rua X, 123, Centro, Assis-SP"></div>
+          <div class="field full"><label>Endereço de entrega frequente</label><input id="cliEndEntrega" placeholder="Ex.: Rua Y, 456, Vila Nova, Assis-SP"></div>
+          <div class="field full"><label>Outros endereços frequentes</label><textarea id="cliEnderecos" rows="2" placeholder="Um endereço por linha"></textarea></div>
+          <div class="field full"><label>Observações</label><input id="cliObs" placeholder="Ex.: paga no Pix, pedir nota, portaria..."></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit" id="btnSalvarCliente">Salvar cliente</button>
+          <button class="btn btn-dark" type="button" id="btnLimparCliente">Limpar</button>
+        </div>
+      </form>
+      <input class="search" id="buscaCadastro" placeholder="Buscar no cadastro por nome ou telefone..." style="margin-top:12px">
+      <div id="listaCadastro" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Pastas dos clientes</h3>
+      <p style="color:var(--muted);font-size:14px;margin:2px 0 10px">Cada cliente tem a sua pasta: todos os serviços dele, com dia, horário, valores, fotos e vídeos, num lugar só.</p>
+      <button class="btn btn-dark" data-go="limpeza" style="margin:0 0 12px">Escolher o que apagar desta lista</button>
+      <input class="search" id="buscaCliente" placeholder="Buscar cliente...">
+      <div id="listaClientes" style="margin-top:12px"></div>
+    </div>
+    <datalist id="clientesNomes"></datalist>
   </section>
 
   <!-- ======= DESPESAS ======= -->
@@ -944,7 +1018,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <div class="note">O orçamento não é contabilizado como dinheiro recebido. O registro só entra no financeiro quando você cadastrar o serviço e informar o valor efetivamente recebido.</div>
     </div>
     <div class="card">
-      <h3 class="ctitle">Orçamentos aguardando aprovação</h3>
+      <h3 class="ctitle" id="tituloOrcPendentes">Orçamentos aguardando aprovação</h3>
       <p class="note" style="margin-top:0">Ficam guardados neste aparelho até o cliente autorizar. Abra um pra continuar de onde parou e criar o serviço sem preencher de novo. Apague manualmente só o que o cliente não aprovar.</p>
       <div id="listaOrcPendentes"></div>
     </div>
@@ -1381,6 +1455,9 @@ var dados = {
   lojaLancamentos: [],
   midias: [],
   orcamentosPendentes: [],
+  clientes: [],
+  pedidosNovos: [],
+  pedidosVistos: [],
   orcamentoAtualId: "",
   seq: 124,
   config: {
@@ -1557,12 +1634,13 @@ function ir(pagina){
   var btns = document.querySelectorAll("#tabbar button");
   for(var j=0;j<btns.length;j++) btns[j].classList.toggle("active", btns[j].getAttribute("data-go") === pagina);
   if(pagina === "relatorios") renderRelatorio();
+  if(pagina === "orcamento" && typeof renderOrcamentosPendentes === "function") renderOrcamentosPendentes();
   if(pagina === "servicos"){ renderServicos();
     if(!$("servicoId").value && !resumoOrcamentoAtivo){ $("svData").value = hojeISO(); $("svHora").value = horaAtual(); } }
   if(pagina === "despesas") renderDespesas();
   if(pagina === "exportar") renderExportar();
   if(pagina === "financeiro") renderFinanceiro();
-  if(pagina === "clientes") renderClientes();
+  if(pagina === "clientes"){ renderClientes(); if(typeof renderClientesCadastro === "function") renderClientesCadastro(); if(typeof renderPedidosNovos === "function") renderPedidosNovos(); if(typeof buscarPedidosNovos === "function") buscarPedidosNovos(false); }
   if(pagina === "limpeza") renderLimpeza();
   if(pagina === "lojas") renderLojas();
   if(pagina === "executados" && typeof renderServicosExecutados === "function") renderServicosExecutados();
@@ -1598,7 +1676,10 @@ function atualizarTudo(){
    (typeof renderMotoqueiros === "function" ? renderMotoqueiros : null),
    (typeof renderSelectMotoqueiros === "function" ? renderSelectMotoqueiros : null),
    (typeof renderLojas === "function" ? renderLojas : null),
-    (typeof renderOrcamentosPendentes === "function" ? renderOrcamentosPendentes : null)
+    (typeof renderOrcamentosPendentes === "function" ? renderOrcamentosPendentes : null),
+   (typeof renderClientesCadastro === "function" ? renderClientesCadastro : null),
+   (typeof renderPedidosNovos === "function" ? renderPedidosNovos : null),
+   (typeof atualizarAtalhos === "function" ? atualizarAtalhos : null)
   ].forEach(function(fn){ if(fn){ try{ fn(); }catch(e){} } });
 }
 
@@ -1661,6 +1742,8 @@ function renderFechamentoMes(){
     '<div class="fech-mes-linha"><span>Sem observação de pagamento</span><b>' + dinheiro(porForma["sem"]) + '</b></div>';
 }
 document.addEventListener("DOMContentLoaded", function(){
+  var dOrc = $("dstatOrcAguardando");
+  if(dOrc) dOrc.addEventListener("click", function(){ ir("orcamento"); setTimeout(function(){ var t = $("tituloOrcPendentes"); if(t) t.scrollIntoView({behavior:"smooth"}); }, 80); });
   var a = $("fechMesAtual"), b = $("fechMesAnterior");
   if(a) a.addEventListener("click", function(){ fechamentoMesOffset = 0; renderFechamentoMes(); });
   if(b) b.addEventListener("click", function(){ fechamentoMesOffset = -1; renderFechamentoMes(); });
@@ -1677,7 +1760,7 @@ function atualizarInicio(){
   $("sServicos").textContent = s.length;
   $("sAndamento").textContent = s.filter(function(x){ return x.status === "Em andamento"; }).length;
   $("sKm").textContent = t.km.toLocaleString("pt-BR") + " km";
-  $("sOrcamentos").textContent = s.filter(function(x){ return x.status === "Orçamento"; }).length;
+  $("sOrcamentos").textContent = (dados.orcamentosPendentes||[]).filter(function(o){ return o.status === "aguardando"; }).length;
   var hoje = hojeISO(), semanaAtras = new Date(Date.now() - 6*86400000).toISOString().slice(0,10), mes = hoje.slice(0,7);
   function recebidoEntre(ini, fim){ return s.filter(function(x){ return x.data >= ini && x.data <= fim; })
     .reduce(function(a,x){ return a + Number(x.recebido||0); }, 0); }
@@ -2020,6 +2103,9 @@ function atualizarAvisoAguardando(){
 }
 function renderOrcamentosPendentes(){
   var box = $("listaOrcPendentes"); if(!box) return;
+  var titOrc = $("tituloOrcPendentes");
+  if(titOrc){ var nAg = (dados.orcamentosPendentes||[]).filter(function(o){ return o.status === "aguardando"; }).length;
+    titOrc.textContent = "Orçamentos aguardando aprovação" + (nAg ? " (" + nAg + ")" : ""); }
   var lista = (dados.orcamentosPendentes||[]).slice().sort(function(a,b){
     return String(b.atualizadoEm||b.criadoEm||"").localeCompare(String(a.atualizadoEm||a.criadoEm||"")); });
   box.innerHTML = lista.length ? lista.map(function(o){
@@ -3934,7 +4020,7 @@ function docDeServico(x){
   var c = custosServico(x);
   var pedagio = Number(x.pedagio||0), adicional = Number(x.adicional||0), adicionalChuva = Number(x.adicionalChuva||0);
   return {
-    numero: x.numero || 0, data: x.data,
+    numero: x.numero || 0, data: x.data, hora: x.hora||"", obs: x.obs||"",
     cliente: x.cliente||"", telefone: x.telefone||"",
     origem: x.origem||"", destino: x.destino||"",
     tipoDoc: x.tipoDoc || x.tipo || "", tempo: x.tempo || "",
@@ -4009,7 +4095,7 @@ function enviarWhats(d){
   var url = "https://wa.me/" + (fone.length >= 10 ? "55" + fone : "") + "?text=" + encodeURIComponent(textoOrcamento(d));
   window.open(url, "_blank");
 }
-$("btnCopiarOrc").addEventListener("click", function(){ copiarTexto(textoOrcamento(docDoOrcamento())); });
+$("btnCopiarOrc").addEventListener("click", function(){ marcarOrcamentoEnviado(); copiarTexto(textoOrcamento(docDoOrcamento())); });
 $("btnWhatsOrc").addEventListener("click", function(){ enviarWhats(docDoOrcamento()); });
 $("btnDocOrc").addEventListener("click", function(){ docAtual = docDoOrcamento(); docOrigem = "orcamento"; ir("documento"); renderDocumento(); });
 $("btnInternoOrc").addEventListener("click", function(){ docAtual = docDoOrcamento(); docOrigem = "orcamento"; ir("interno"); renderInterno(); });
@@ -4100,7 +4186,7 @@ function baixar(nome, conteudo, tipo){
 $("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","historico","exportar","clientes","executados"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
 $("btn-doc-share").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
 $("btn-doc-whats").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
-$("btn-doc-baixar").addEventListener("click", function(){
+$("btn-doc-baixar").addEventListener("click", function(){ if(docAtual && ehOrcamentoDoc(docAtual)) marcarOrcamentoEnviado();
   if(!docAtual) return;
   baixar("orcamento-r1-" + String(docAtual.numero||0).padStart(6,"0") + ".txt", textoOrcamento(docAtual));
   aviso("Documento do orçamento baixado");
@@ -4243,13 +4329,11 @@ function pdfLogoETitulo(ctx, y, logo, larguraLogo, corFretes, desenhar){
     if(logo) ctx.drawImage(logo, (PDF_W - larguraLogo)/2, y, larguraLogo, hLogo);
     ctx.textBaseline = "alphabetic";
     ctx.font = "italic " + pdfFonte(76, 900, "Archivo");
-    var wR1 = ctx.measureText("R1 ").width, wFr = ctx.measureText("FRETES").width;
-    var x0 = (PDF_W - wR1 - wFr)/2, yT = y + hLogo + 16 + 72;
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#e10600";
-    ctx.fillText("R1 ", x0, yT);
+    var tituloPdf = "SILVERIUS R1";
+    pdfAjustar(ctx, tituloPdf, PDF_W - PDF_M*2, 76, 900, "Archivo");
+    ctx.textAlign = "center";
     ctx.fillStyle = corFretes;
-    ctx.fillText("FRETES", x0 + wR1, yT);
+    ctx.fillText(tituloPdf, PDF_W/2, y + hLogo + 16 + 72);
   }
   return hLogo + 16 + 84;
 }
@@ -4281,13 +4365,22 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
   if(desenhar){
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#111";
-    var meta = "Orçamento Nº: " + String(d.numero||0).padStart(6,"0") + "   ·   Data: " + fmtData(d.data);
+    var meta = (ehOrcamentoDoc(d) ? "Orçamento Nº: " : "Comprovante Nº: ") + String(d.numero||0).padStart(6,"0") + "   ·   Data: " + fmtData(d.data) + (d.hora ? " às " + d.hora : "");
     pdfAjustar(ctx, meta, w, 43, 700);
     ctx.fillText(meta, PDF_W/2, y + 43);
     ctx.fillStyle = "#e10600";
     ctx.fillRect(x, y + 66, w, 7);
   }
   y += 52 + 22 + 7 + 28;
+  if(!ehOrcamentoDoc(d) && (d.entregueEm || d.status === "Concluído")){
+    if(desenhar){
+      ctx.fillStyle = "#14532d"; pdfRR(ctx, x, y, w, 110, 20); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      pdfAjustar(ctx, "✓ Serviço executado com sucesso", w - 80, 54, 900, "Archivo");
+      ctx.fillText("✓ Serviço executado com sucesso", PDF_W/2, y + 57);
+    }
+    y += 110 + 28;
+  }
   y += pdfFaixa(ctx, y, "Cliente", desenhar);
   y += pdfCampo(ctx, x + 8, y, w - 16, "Nome", d.cliente || "Não informado", "#6b7280", "#111", desenhar);
   if(d.telefone) y += pdfCampo(ctx, x + 8, y, w - 16, "Telefone", d.telefone, "#6b7280", "#111", desenhar);
@@ -4329,6 +4422,7 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
   if(d.transportando) y += pdfCampo(ctx, x + 8, y, w - 16, "O que foi transportado", d.transportando, "#6b7280", "#111", desenhar);
   if(d.retirarCom || d.retiradoCom) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirar com", d.retiradoCom || d.retirarCom, "#6b7280", "#111", desenhar);
   if(d.entregarPara) y += pdfCampo(ctx, x + 8, y, w - 16, "Entregar para", d.entregarPara, "#6b7280", "#111", desenhar);
+  if(d.obs) y += pdfCampo(ctx, x + 8, y, w - 16, "Observação", d.obs, "#6b7280", "#111", desenhar);
   y += 22;
   y += pdfFaixa(ctx, y, "Valores do Serviço", desenhar);
   y += pdfLinhaValor(ctx, x + 8, y, w - 16, "Frete", dinheiro(d.frete), "#374151", "#111", "#e5e7eb", desenhar);
@@ -4368,6 +4462,7 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     y += pdfFaixa(ctx, y, "Comprovante de Retirada e Entrega", desenhar);
     if(d.retiradaEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirada", new Date(d.retiradaEm).toLocaleString("pt-BR") + (d.retiradoCom ? " · com " + d.retiradoCom : ""), "#6b7280", "#111", desenhar);
     if(d.entregueEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Entrega", new Date(d.entregueEm).toLocaleString("pt-BR") + (d.recebidoPor ? " · recebido por " + d.recebidoPor : ""), "#6b7280", "#111", desenhar);
+    if(d.recebidoPor) y += pdfCampo(ctx, x + 8, y, w - 16, "Quem recebeu", d.recebidoPor, "#6b7280", "#111", desenhar);
     if(documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero))
       y += pdfCampo(ctx, x + 8, y, w - 16, "Documento de quem recebeu", documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero), "#6b7280", "#111", desenhar);
     (d.ocorrencias || []).forEach(function(o){
@@ -4385,9 +4480,10 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     (d._imgsFotoRetirada||[]).forEach(function(img,i){ provas.push({img:img, rot:"Foto da retirada " + (i+1)}); });
     (d._imgsFotoEntrega||[]).forEach(function(img,i){ provas.push({img:img, rot:"Foto da entrega " + (i+1)}); });
     if(d._imgAssinatura) provas.push({img:d._imgAssinatura, rot:"Assinatura de quem recebeu"});
+    (d._imgsOcorrencia||[]).forEach(function(img,i){ provas.push({img:img, rot:"Foto da ocorrência " + (i+1)}); });
     if(d._imgVideoThumb) provas.push({img:d._imgVideoThumb, rot:"Vídeo da entrega (enviado separado no WhatsApp)"});
     if(provas.length){
-      var cols = Math.min(4, provas.length);
+      var cols = Math.min(3, provas.length);
       var larg = (w - 16 - (cols-1)*24) / cols, alt = Math.min(360, larg*0.78);
       var linhasP = Math.ceil(provas.length / cols);
       if(desenhar) provas.forEach(function(it, i){
@@ -4412,7 +4508,7 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
   if(desenhar){
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#333"; ctx.font = pdfFonte(40, 500);
-    ctx.fillText("Orçamento válido por " + dados.config.validade + " dias.", PDF_W/2, y + 40);
+    ctx.fillText(ehOrcamentoDoc(d) ? "Orçamento válido por " + dados.config.validade + " dias." : "Comprovante completo do serviço executado.", PDF_W/2, y + 40);
     ctx.fillStyle = "#111"; ctx.font = pdfFonte(45, 800);
     ctx.fillText("Obrigado por escolher a Silverius R1!", PDF_W/2, y + 40 + 58);
     ctx.fillStyle = "#6b7280"; ctx.font = pdfFonte(37, 600);
@@ -4541,21 +4637,23 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
   if(d._imgAssinatura || d._imgFotoEntrega || d._imgFotoRetirada || d._imgVideoThumb){
     y += pdfCardInterno(ctx, y, "Prova de Entrega", function(ctx2, cx, cy, cw, des){
       var imgs = [];
-      if(d._imgFotoRetirada) imgs.push({img:d._imgFotoRetirada, rot:"Foto da retirada"});
-      if(d._imgFotoEntrega) imgs.push({img:d._imgFotoEntrega, rot:"Foto da entrega"});
+      (d._imgsFotoRetirada||[]).forEach(function(img,i){ imgs.push({img:img, rot:"Foto da retirada " + (i+1)}); });
+      (d._imgsFotoEntrega||[]).forEach(function(img,i){ imgs.push({img:img, rot:"Foto da entrega " + (i+1)}); });
+      if(!imgs.length && d._imgFotoRetirada) imgs.push({img:d._imgFotoRetirada, rot:"Foto da retirada"});
+      if(!imgs.length && d._imgFotoEntrega) imgs.push({img:d._imgFotoEntrega, rot:"Foto da entrega"});
       if(d._imgAssinatura) imgs.push({img:d._imgAssinatura, rot:"Assinatura de quem recebeu"});
       if(d._imgVideoThumb) imgs.push({img:d._imgVideoThumb, rot:"Vídeo da entrega"});
-      var larg = (cw - (imgs.length-1)*24) / imgs.length, alt = 300;
+      var colsI = Math.min(3, imgs.length), larg = (cw - (colsI-1)*24) / colsI, alt = 300;
       if(des) imgs.forEach(function(it, i){
-        var ix = cx + i*(larg+24);
-        ctx2.fillStyle = "#fff"; pdfRR(ctx2, ix, cy, larg, alt, 16); ctx2.fill();
+        var ix = cx + (i % colsI)*(larg+24), iy2 = cy + Math.floor(i / colsI)*(alt + 64);
+        ctx2.fillStyle = "#fff"; pdfRR(ctx2, ix, iy2, larg, alt, 16); ctx2.fill();
         var esc = Math.min(larg/it.img.width, alt/it.img.height);
         var iw = it.img.width*esc, ih = it.img.height*esc;
-        ctx2.drawImage(it.img, ix+(larg-iw)/2, cy+(alt-ih)/2, iw, ih);
+        ctx2.drawImage(it.img, ix+(larg-iw)/2, iy2+(alt-ih)/2, iw, ih);
         ctx2.fillStyle = "#a8a29e"; ctx2.font = pdfFonte(34, 600); ctx2.textAlign = "center";
-        ctx2.fillText(it.rot, ix + larg/2, cy + alt + 44);
+        ctx2.fillText(it.rot, ix + larg/2, iy2 + alt + 44);
       });
-      return alt + 60;
+      return Math.ceil(imgs.length / colsI) * (alt + 64);
     }, desenhar);
   }
   if(desenhar){
@@ -4566,20 +4664,59 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
   y += 52 + 46;
   return y;
 }
-/* Desenha numa página A4, encolhendo só o necessário pra caber tudo. */
-function pdfDesenharPagina(layout, d, logo, fotos, corFundo){
-  var canvas = document.createElement("canvas");
-  canvas.width = PDF_W; canvas.height = PDF_H;
-  var ctx = canvas.getContext("2d");
-  ctx.fillStyle = corFundo; ctx.fillRect(0, 0, PDF_W, PDF_H);
-  var altura = layout(ctx, d, logo, fotos, false);
-  var escala = Math.min(1.04, PDF_H / altura);
-  ctx.save();
-  ctx.translate((PDF_W - PDF_W*escala)/2, (PDF_H - altura*escala)/2);
-  ctx.scale(escala, escala);
+/* Desenha o comprovante completo: se passar de uma página A4, pagina
+   em vez de encolher tudo numa página só (era isso que deixava fotos e
+   dados ilegíveis/sumidos no PDF final). Letras e imagens no tamanho
+   cheio, imagens inteiras sem deformar. */
+function pdfDesenharPaginas(layout, d, logo, fotos, corFundo){
+  var medida = document.createElement("canvas");
+  medida.width = PDF_W; medida.height = 10;
+  var altura = Math.ceil(layout(medida.getContext("2d"), d, logo, fotos, false)) + 40;
+  var alto = document.createElement("canvas");
+  alto.width = PDF_W; alto.height = Math.max(PDF_H, altura);
+  var ctx = alto.getContext("2d");
+  ctx.fillStyle = corFundo; ctx.fillRect(0, 0, alto.width, alto.height);
   layout(ctx, d, logo, fotos, true);
-  ctx.restore();
-  return canvas;
+  if(altura <= PDF_H) return [alto];
+  /* Fatia em páginas A4 procurando uma faixa em branco perto do corte
+     pra não partir foto nem texto no meio quando der. */
+  var paginas = [], y0 = 0, rodape = 64;
+  var dadosImg = null;
+  try { dadosImg = ctx.getImageData(0, 0, PDF_W, alto.height); } catch(e){}
+  function linhaBranca(yy){
+    if(!dadosImg || yy < 0 || yy >= alto.height) return false;
+    var base = yy * PDF_W * 4, claros = 0, total = 0;
+    for(var xx = PDF_M; xx < PDF_W - PDF_M; xx += 8){
+      var i = base + xx * 4; total++;
+      if(dadosImg.data[i] > 242 && dadosImg.data[i+1] > 242 && dadosImg.data[i+2] > 242) claros++;
+    }
+    return total && claros / total > 0.985;
+  }
+  while(y0 < altura){
+    var fim = Math.min(altura, y0 + PDF_H - rodape);
+    if(fim < altura){
+      var corte = fim;
+      for(var yy = fim; yy > fim - 420 && yy > y0 + 600; yy -= 6){
+        if(linhaBranca(yy) && linhaBranca(yy - 12) && linhaBranca(yy + 12)){ corte = yy; break; }
+      }
+      fim = corte;
+    }
+    var pagina = document.createElement("canvas");
+    pagina.width = PDF_W; pagina.height = PDF_H;
+    var pctx = pagina.getContext("2d");
+    pctx.fillStyle = corFundo; pctx.fillRect(0, 0, PDF_W, PDF_H);
+    pctx.drawImage(alto, 0, y0, PDF_W, fim - y0, 0, 0, PDF_W, fim - y0);
+    paginas.push(pagina);
+    y0 = fim;
+  }
+  paginas.forEach(function(pagina, i){
+    var pctx = pagina.getContext("2d");
+    pctx.fillStyle = corFundo; pctx.fillRect(0, PDF_H - rodape, PDF_W, rodape);
+    pctx.fillStyle = corFundo === "#fff" ? "#6b7280" : "#a8a29e";
+    pctx.font = pdfFonte(34, 600); pctx.textAlign = "center"; pctx.textBaseline = "middle";
+    pctx.fillText("Silverius R1 · página " + (i + 1) + " de " + paginas.length, PDF_W/2, PDF_H - rodape/2);
+  });
+  return paginas;
 }
 function pdfCanvasParaJpeg(canvas){
   var url = canvas.toDataURL("image/jpeg", 0.92);
@@ -4588,8 +4725,8 @@ function pdfCanvasParaJpeg(canvas){
   for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
 }
-/* Monta um PDF A4 de uma página com o JPEG embutido (sem biblioteca). */
-function pdfMontar(jpeg, imgW, imgH){
+/* Monta PDF A4 com uma ou mais páginas, JPEG embutido (sem biblioteca). */
+function pdfMontarPaginas(jpegs, imgW, imgH){
   var enc = new TextEncoder();
   var partes = [], pos = 0, offsets = [];
   function empurrar(b){ partes.push(b); pos += b.length; }
@@ -4597,25 +4734,29 @@ function pdfMontar(jpeg, imgW, imgH){
   function objeto(n, corpo){
     offsets[n] = pos;
     texto(n + " 0 obj\n");
-    if(typeof corpo === "string") texto(corpo);
-    else empurrar(corpo);
+    if(typeof corpo === "string") texto(corpo); else empurrar(corpo);
     texto("\nendobj\n");
   }
+  var n = jpegs.length, kids = [];
+  for(var i = 0; i < n; i++) kids.push((3 + i*3) + " 0 R");
   texto("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
   objeto(1, "<< /Type /Catalog /Pages 2 0 R >>");
-  objeto(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-  objeto(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>");
-  offsets[4] = pos;
-  texto("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH +
-        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
-  empurrar(jpeg);
-  texto("\nendstream\nendobj\n");
-  var conteudo = "q 595.28 0 0 841.89 0 0 cm /Im1 Do Q";
-  objeto(5, "<< /Length " + conteudo.length + " >>\nstream\n" + conteudo + "\nendstream");
-  var xref = pos;
-  var tabela = "xref\n0 6\n0000000000 65535 f \n";
-  for(var n = 1; n <= 5; n++) tabela += String(offsets[n]).padStart(10, "0") + " 00000 n \n";
-  texto(tabela + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+  objeto(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
+  jpegs.forEach(function(jpeg, i){
+    var pg = 3 + i*3, im = pg + 1, ct = pg + 2;
+    objeto(pg, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im1 " + im + " 0 R >> >> /Contents " + ct + " 0 R >>");
+    offsets[im] = pos;
+    texto(im + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH +
+          " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n");
+    empurrar(jpeg);
+    texto("\nendstream\nendobj\n");
+    var conteudo = "q 595.28 0 0 841.89 0 0 cm /Im1 Do Q";
+    objeto(ct, "<< /Length " + conteudo.length + " >>\nstream\n" + conteudo + "\nendstream");
+  });
+  var totalObj = 2 + n*3, xref = pos;
+  var tabela = "xref\n0 " + (totalObj + 1) + "\n0000000000 65535 f \n";
+  for(var k = 1; k <= totalObj; k++) tabela += String(offsets[k]).padStart(10, "0") + " 00000 n \n";
+  texto(tabela + "trailer\n<< /Size " + (totalObj + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
   var total = 0;
   partes.forEach(function(p){ total += p.length; });
   var saida = new Uint8Array(total), o = 0;
@@ -4641,42 +4782,40 @@ function pdfCarregarImagem(src){
 function pdfCarregarFotos(d){
   var lista = midiasDoServico(d.servicoId).filter(function(m){ return m.tipo === "foto"; }).slice(0, 6);
   return Promise.all(lista.map(function(m){
-    return new Promise(function(res){
-      var pronto = false;
-      function terminar(src){ if(!pronto){ pronto = true; pdfCarregarImagem(src).then(res); } }
-      if(fotoCache[m.id]) terminar(fotoCache[m.id]);
-      else {
-        carregarFoto(m.id, function(){ terminar(fotoCache[m.id]); });
-        setTimeout(function(){ terminar(fotoCache[m.id] || null); }, 2000);
-      }
-    });
+    var fonte = fotoCache[m.id] ? Promise.resolve(fotoCache[m.id])
+      : Promise.race([idbGet("midias", m.id),
+          new Promise(function(res){ setTimeout(function(){ res(null); }, 8000); })]);
+    return fonte.then(function(src){
+      if(src) fotoCache[m.id] = src;
+      return pdfCarregarImagem(src);
+    }).catch(function(){ return null; });
   })).then(function(imgs){ return imgs.filter(function(i){ return i; }); });
 }
 function gerarPdfComprovante(interno){
   if(!docAtual) return;
+  if(!interno && ehOrcamentoDoc(docAtual) && !docAtual.pedidoId) marcarOrcamentoEnviado();
   var d = docAtual;
   aviso("Gerando PDF...");
   var fotoTranspPdf = (!interno && ehOrcamentoDoc(d)) ? "" : (d.transportadorFoto || (dados.config||{}).transportadorFoto || "");
   var promessas = [pdfCarregarImagem("logo-r1.png"), pdfCarregarImagem(fotoTranspPdf)];
-  promessas.push(interno ? Promise.all([pdfCarregarImagem(d.assinaturaEntrega), pdfCarregarImagem(d.fotoEntrega),
-        pdfCarregarImagem(d.fotoRetirada), pdfCarregarImagem(d.videoThumb)])
-                         : Promise.all([pdfCarregarFotos(d), pdfCarregarImagem(d.assinaturaEntrega),
+  promessas.push(Promise.all([pdfCarregarFotos(d), pdfCarregarImagem(d.assinaturaEntrega),
         Promise.all((d.fotosRetirada&&d.fotosRetirada.length?d.fotosRetirada:[d.fotoRetirada]).filter(Boolean).map(pdfCarregarImagem)),
         Promise.all((d.fotosEntrega&&d.fotosEntrega.length?d.fotosEntrega:[d.fotoEntrega]).filter(Boolean).map(pdfCarregarImagem)),
-        pdfCarregarImagem(d.videoThumb)]));
+        pdfCarregarImagem(d.videoThumb),
+        Promise.all((d.ocorrencias||[]).filter(function(o){ return o.foto; }).map(function(o){ return pdfCarregarImagem(o.foto); }))]));
   Promise.all(promessas).then(function(r){
     var logo = r[0], fotos = r[2]; d._imgTransportador = r[1];
-    if(interno){ d._imgAssinatura = fotos[0]; d._imgFotoEntrega = fotos[1];
-      d._imgFotoRetirada = fotos[2]; d._imgVideoThumb = fotos[3]; fotos = []; }
-    else { d._imgAssinatura = fotos[1]; d._imgFotoRetirada = fotos[2];
-      d._imgsFotoRetirada = fotos[2].filter(Boolean); d._imgsFotoEntrega = fotos[3].filter(Boolean);
-      d._imgFotoRetirada = d._imgsFotoRetirada[0]; d._imgFotoEntrega = d._imgsFotoEntrega[0];
-      d._imgVideoThumb = fotos[4]; fotos = fotos[0]; }
-    var canvas = interno ? pdfDesenharPagina(pdfLayoutInterno, d, logo, null, "#050505")
-                         : pdfDesenharPagina(pdfLayoutCliente, d, logo, fotos, "#fff");
-    var bytes = pdfMontar(pdfCanvasParaJpeg(canvas), canvas.width, canvas.height);
+    d._imgAssinatura = fotos[1];
+    d._imgsFotoRetirada = fotos[2].filter(Boolean); d._imgsFotoEntrega = fotos[3].filter(Boolean);
+    d._imgFotoRetirada = d._imgsFotoRetirada[0]; d._imgFotoEntrega = d._imgsFotoEntrega[0];
+    d._imgVideoThumb = fotos[4]; d._imgsOcorrencia = fotos[5].filter(Boolean);
+    var fotosServico = interno ? [] : fotos[0];
+    var paginas = interno ? pdfDesenharPaginas(pdfLayoutInterno, d, logo, null, "#050505")
+                          : pdfDesenharPaginas(pdfLayoutCliente, d, logo, fotosServico, "#fff");
+    var bytes = pdfMontarPaginas(paginas.map(pdfCanvasParaJpeg), PDF_W, PDF_H);
     var num = String(d.numero||0).padStart(6,"0");
-    pdfBaixar(interno ? "controle-interno-r1-" + num + ".pdf" : "orcamento-r1-" + num + ".pdf", bytes);
+    pdfBaixar(interno ? "controle-interno-silverius-r1-" + num + ".pdf"
+      : (ehOrcamentoDoc(d) ? "orcamento-silverius-r1-" : "comprovante-silverius-r1-") + num + ".pdf", bytes);
     aviso(interno ? "PDF interno gerado" : "PDF do cliente gerado");
   }).catch(function(){
     aviso("Não consegui gerar o PDF agora. Tente de novo.");
@@ -5158,6 +5297,575 @@ $("listaClientes").addEventListener("click", function(e){
   });
 });
 
+/* ================= v30: cadastro de clientes + pedido pelo link =================
+   Soma sem desfazer nada: pastas de clientes continuam, orçamento continua
+   sem nome de quem vai fazer, PDF final continua completo. Pedidos chegam
+   pelo Firebase já existente, caminho separado pedidos_silverius_r1. */
+var PEDIDOS_DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/pedidos_silverius_r1/";
+var buscandoPedidos = false, pedidosRegraFaltando = false;
+
+function soDigitos(s){ return String(s || "").replace(/\D/g, ""); }
+function telChave(s){
+  var d = soDigitos(s);
+  if(d.length > 11 && d.indexOf("55") === 0) d = d.slice(2);
+  return d;
+}
+function clientesLista(){
+  if(!Array.isArray(dados.clientes)) dados.clientes = [];
+  return dados.clientes;
+}
+function pedidosLista(){
+  if(!Array.isArray(dados.pedidosNovos)) dados.pedidosNovos = [];
+  return dados.pedidosNovos;
+}
+function clientePorTelefone(tel){
+  var k = telChave(tel);
+  if(k.length < 8) return null;
+  var achado = null;
+  clientesLista().forEach(function(c){ if(telChave(c.telefone) === k) achado = c; });
+  return achado;
+}
+function clientePorNome(nome){
+  var k = chaveCliente(nome);
+  if(!k || k === "sem cliente") return null;
+  var achado = null;
+  clientesLista().forEach(function(c){ if(chaveCliente(c.nome) === k) achado = c; });
+  return achado;
+}
+function servicosDoCliente(c){
+  var k = telChave(c.telefone);
+  return (dados.servicos || []).filter(function(x){
+    return (k.length >= 8 && telChave(x.telefone) === k) ||
+           chaveCliente(x.cliente) === chaveCliente(c.nome);
+  }).sort(function(a, b){ return String(b.data || "").localeCompare(String(a.data || "")); });
+}
+function movimentoCliente(c){
+  return servicosDoCliente(c).length + Number(c.pedidos || 0);
+}
+function seloCliente(c){
+  var n = movimentoCliente(c);
+  if(n >= 2) return { txt: "CLIENTE ANTIGO · FREQUENTE", cls: "selo-antigo", antigo: true };
+  if(c.primeiraVez || n === 0) return { txt: "NOVO · PRIMEIRA VEZ", cls: "selo-novo", antigo: false };
+  return { txt: "CLIENTE RECENTE", cls: "selo-recente", antigo: false };
+}
+function garantirCliente(nome, telefone, extra){
+  extra = extra || {};
+  var c = clientePorTelefone(telefone) || clientePorNome(nome);
+  if(!c){
+    c = { id: idNovo(), nome: (nome || "").trim() || "Cliente sem nome",
+          telefone: (telefone || "").trim(), enderecoRetirada: "", enderecoEntrega: "",
+          enderecos: "", obs: "", criadoEm: new Date().toISOString(),
+          primeiraVez: !!extra.primeiraVez, pedidos: 0 };
+    clientesLista().push(c);
+  }
+  if(nome && (!c.nome || c.nome === "Cliente sem nome")) c.nome = nome.trim();
+  if(telefone && !c.telefone) c.telefone = telefone.trim();
+  if(extra.retirarEm && !c.enderecoRetirada) c.enderecoRetirada = extra.retirarEm;
+  if(extra.entregarEm && !c.enderecoEntrega) c.enderecoEntrega = extra.entregarEm;
+  if(extra.contarPedido){
+    c.pedidos = Number(c.pedidos || 0) + 1;
+    if(c.pedidos >= 2) c.primeiraVez = false;
+  }
+  c.atualizadoEm = new Date().toISOString();
+  return c;
+}
+
+/* ---------- cadastro de clientes (tela) ---------- */
+function limparFormCliente(){
+  ["cliId","cliNome","cliTelefone","cliEndRetirada","cliEndEntrega","cliEnderecos","cliObs"]
+    .forEach(function(id){ if($(id)) $(id).value = ""; });
+  var t = $("tituloCadastroCliente"); if(t) t.textContent = "Cadastro de clientes";
+  var b = $("btnSalvarCliente"); if(b) b.textContent = "Salvar cliente";
+}
+function cardClienteHTML(c){
+  var selo = seloCliente(c);
+  var servs = servicosDoCliente(c);
+  var total = servs.reduce(function(a, x){ return a + Number(x.valor || 0); }, 0);
+  var ultimos = servs.slice(0, 3).map(function(x){
+    return fmtData(x.data) + " · " + textoSeguro(x.origem || "") + " → " +
+           textoSeguro(x.destino || "") + " · " + dinheiro(x.valor) +
+           " · " + textoSeguro(x.status || "");
+  }).join("<br>");
+  var fone = soDigitos(c.telefone);
+  return '<div class="item">' +
+    '<div class="itemtop"><strong style="font-size:19px">' + textoSeguro(c.nome) + '</strong>' +
+    '<strong>' + dinheiro(total) + '</strong></div>' +
+    '<span class="' + selo.cls + '">' + selo.txt + '</span>' +
+    '<div class="pedido-dados">' +
+      (c.telefone ? '<b>WhatsApp:</b> ' + textoSeguro(c.telefone) + '<br>' : '') +
+      (c.enderecoRetirada ? '<b>Retirada frequente:</b> ' + textoSeguro(c.enderecoRetirada) + '<br>' : '') +
+      (c.enderecoEntrega ? '<b>Entrega frequente:</b> ' + textoSeguro(c.enderecoEntrega) + '<br>' : '') +
+      (c.enderecos ? '<b>Outros endereços:</b> ' + textoSeguro(c.enderecos).replace(/\n/g, "<br>") + '<br>' : '') +
+      (c.obs ? '<b>Observações:</b> ' + textoSeguro(c.obs) + '<br>' : '') +
+    '</div>' +
+    '<div class="cli-hist"><b>Histórico:</b> ' + servs.length + ' serviço(s)' +
+      (Number(c.pedidos || 0) ? ' · ' + c.pedidos + ' pedido(s) pelo link' : '') +
+      (ultimos ? '<br>' + ultimos : '<br>Nenhum serviço ainda.') + '</div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-red" type="button" data-cad-acao="orcamento" data-id="' + c.id + '">Novo orçamento</button>' +
+      (fone.length >= 10
+        ? '<button class="btn btn-green" type="button" data-cad-acao="whats" data-id="' + c.id + '">WhatsApp</button>'
+        : '') +
+    '</div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-dark" type="button" data-cad-acao="editar" data-id="' + c.id + '">Editar</button>' +
+      '<button class="btn btn-danger" type="button" data-cad-acao="apagar" data-id="' + c.id + '">Apagar cliente</button>' +
+    '</div></div>';
+}
+function renderClientesCadastro(){
+  var box = $("listaCadastro"); if(!box) return;
+  var dl = $("clientesNomes");
+  if(dl) dl.innerHTML = clientesLista().map(function(c){
+    return '<option value="' + textoSeguro(c.nome) + '">';
+  }).join("");
+  ["qCliente", "svCliente"].forEach(function(id){
+    var el = $(id); if(el) el.setAttribute("list", "clientesNomes");
+  });
+  var busca = (ler("buscaCadastro") || "").toLowerCase();
+  var lista = clientesLista().filter(function(c){
+    return !busca || c.nome.toLowerCase().indexOf(busca) >= 0 ||
+           soDigitos(c.telefone).indexOf(soDigitos(busca)) >= 0;
+  }).sort(function(a, b){ return a.nome.localeCompare(b.nome); });
+  if(!lista.length){
+    box.innerHTML = '<div class="empty">Nenhum cliente no cadastro ainda. Cadastre acima ou mande o link de pedir serviço: quando o pedido chegar, o cliente entra aqui automático.</div>';
+    return;
+  }
+  var antigos = lista.filter(function(c){ return seloCliente(c).antigo; });
+  var novos = lista.filter(function(c){ return !seloCliente(c).antigo; });
+  box.innerHTML =
+    (antigos.length ? '<h3 class="ctitle" style="margin-top:14px">Clientes antigos / frequentes (' + antigos.length + ')</h3>' +
+      antigos.map(cardClienteHTML).join("") : '') +
+    (novos.length ? '<h3 class="ctitle" style="margin-top:14px">Novos / recentes (' + novos.length + ')</h3>' +
+      novos.map(cardClienteHTML).join("") : '');
+}
+function preencherOrcamentoComCliente(c){
+  if(!c) return;
+  $("qCliente").value = c.nome || "";
+  $("qTelefone").value = c.telefone || "";
+  if(c.enderecoRetirada) $("qOrigem").value = c.enderecoRetirada;
+  if(c.enderecoEntrega) $("qDestino").value = c.enderecoEntrega;
+  dados.orcamentoAtualId = "";
+  calcularOrcamento();
+  ir("orcamento");
+  aviso("Cliente " + c.nome + " preenchido automático. Só colocar a quilometragem.");
+}
+function reconhecerCliente(campoTel, campoNome, campoOrigem, campoDestino){
+  var c = clientePorTelefone(ler(campoTel)) || clientePorNome(ler(campoNome));
+  if(!c) return;
+  if(campoNome && !ler(campoNome).trim()) $(campoNome).value = c.nome || "";
+  if(campoTel && !ler(campoTel).trim()) $(campoTel).value = c.telefone || "";
+  if(campoOrigem && !ler(campoOrigem).trim() && c.enderecoRetirada) $(campoOrigem).value = c.enderecoRetirada;
+  if(campoDestino && !ler(campoDestino).trim() && c.enderecoEntrega) $(campoDestino).value = c.enderecoEntrega;
+  var selo = seloCliente(c);
+  aviso("Cliente reconhecido: " + c.nome + " (" + selo.txt.toLowerCase() + "). Dados preenchidos automático.");
+  if(campoTel === "qTelefone") calcularOrcamento();
+}
+
+/* ---------- pedidos novos pelo link ---------- */
+function linkPedido(){
+  var base = location.href.split("#")[0].split("?")[0];
+  return base.replace(/index\.html$/, "").replace(/\/?$/, "/") + "pedido.html";
+}
+function valorPedido(p, km, manual){
+  var cfg = dados.config || {};
+  var calculado = Math.round(km * (Number(cfg.precoIda || 0) + Number(cfg.precoVolta || 0)) * 100) / 100;
+  var total = manual > 0 ? manual : calculado;
+  return { calculado: calculado, total: total };
+}
+function pedidoPorId(id){
+  var achado = null;
+  pedidosLista().forEach(function(p){ if(p.id === id) achado = p; });
+  return achado;
+}
+function lerPedidoForm(p){
+  var kmEl = $("ped-km-" + p.id), manEl = $("ped-manual-" + p.id), formaEl = $("ped-forma-" + p.id);
+  var km = kmEl ? Math.max(0, Number(kmEl.value) || 0) : Number(p.km || 0);
+  var manual = manEl ? Math.max(0, Number(manEl.value) || 0) : Number(p.valorManual || 0);
+  var forma = formaEl ? formaPagamentoValida(formaEl.value) : formaPagamentoValida(p.formaPagamento);
+  p.km = km; p.valorManual = manual; p.formaPagamento = forma;
+  return { km: km, manual: manual, forma: forma, valores: valorPedido(p, km, manual) };
+}
+function docDoPedido(p){
+  var f = lerPedidoForm(p);
+  if(!p.orcamentoNumero){
+    p.orcamentoNumero = dados.seq;
+    dados.seq = Math.max(dados.seq + 1, p.orcamentoNumero + 1);
+  }
+  var transportando = [p.oQue, p.peso ? "peso aprox. " + p.peso : "",
+                      p.tamanho ? "tamanho aprox. " + p.tamanho : ""]
+                      .filter(Boolean).join(" · ");
+  var doc = {
+    numero: p.orcamentoNumero, data: hojeISO(), pedidoId: p.id,
+    cliente: p.nome || "", telefone: p.telefone || "",
+    origem: p.retirarEm || "", destino: p.entregarEm || "",
+    tipoDoc: "Coletas e Entregas", tempo: "",
+    distancia: f.km, frete: f.valores.total, pedagio: 0, adicional: 0,
+    total: f.valores.total, chuvaModo: "none", chuvaPct: 0, chuvaMinimo: 0,
+    adicionalChuva: 0, custos: custosServico({ kmReal: f.km * 2, kmPrev: 0, pedagio: 0 }),
+    servicoId: null, status: "Orçamento", ehOrcamento: true,
+    formaPagamento: f.forma, transportando: transportando, obs: p.obs || "",
+    transportador: "", placaMoto: "", modeloMoto: "", transportadorFoto: ""
+  };
+  return doc;
+}
+function registrarOrcamentoPedido(p, doc){
+  var existente = null;
+  (dados.orcamentosPendentes || []).forEach(function(o){ if(o.pedidoId === p.id) existente = o; });
+  if(!existente){
+    existente = { id: idNovo(), numero: doc.numero, criadoEm: new Date().toISOString(),
+                  pedidoId: p.id };
+    dados.orcamentosPendentes = dados.orcamentosPendentes || [];
+    dados.orcamentosPendentes.push(existente);
+  }
+  Object.assign(existente, {
+    data: doc.data, cliente: doc.cliente, telefone: doc.telefone,
+    origem: doc.origem, destino: doc.destino, tipoDoc: doc.tipoDoc, tempo: "",
+    ida: doc.distancia, volta: doc.distancia, retorna: true, cobra: true,
+    precoIda: Number((dados.config || {}).precoIda || 0),
+    precoVolta: Number((dados.config || {}).precoVolta || 0),
+    kmReal: doc.distancia * 2, kmCobrados: doc.distancia, frete: doc.frete,
+    pedagio: 0, adicional: 0, total: doc.total, chuvaModo: "none", chuvaPct: 0,
+    chuvaMinimo: 0, adicionalChuva: 0, formaPagamento: doc.formaPagamento,
+    status: existente.status === "aprovado" ? "aprovado" : "aguardando",
+    enviadoEm: new Date().toISOString(), atualizadoEm: new Date().toISOString()
+  });
+  p.status = "orcamento-enviado";
+  garantirCliente(p.nome, p.telefone, { retirarEm: p.retirarEm, entregarEm: p.entregarEm });
+  salvar();
+  renderPedidosNovos(); renderClientesCadastro();
+  if(typeof renderOrcamentosPendentes === "function") renderOrcamentosPendentes();
+}
+function cardPedidoHTML(p){
+  var c = clientePorTelefone(p.telefone) || clientePorNome(p.nome);
+  var selo = c ? seloCliente(c) : { txt: p.primeiraVez ? "NOVO · PRIMEIRA VEZ" : "CLIENTE RECENTE",
+                                    cls: p.primeiraVez ? "selo-novo" : "selo-recente", antigo: false };
+  var f = valorPedido(p, Number(p.km || 0), Number(p.valorManual || 0));
+  var quando = p.criadoEm ? new Date(p.criadoEm).toLocaleString("pt-BR") : "";
+  var forma = formaPagamentoValida(p.formaPagamento);
+  return '<div class="item">' +
+    '<div class="itemtop"><strong style="font-size:20px">' + textoSeguro(p.nome || "Cliente") + '</strong>' +
+    '<strong>' + textoSeguro(quando) + '</strong></div>' +
+    '<span class="selo-pedido">' + (p.status === "orcamento-enviado" ? "ORÇAMENTO ENVIADO · AGUARDANDO AVAL" : "PEDIDO NOVO") + '</span> ' +
+    '<span class="' + selo.cls + '">' + selo.txt + '</span>' +
+    '<div class="pedido-dados">' +
+      (p.telefone ? '<b>WhatsApp:</b> ' + textoSeguro(p.telefone) + '<br>' : '') +
+      '<b>Retirar em:</b> ' + textoSeguro(p.retirarEm || "—") + '<br>' +
+      '<b>Entregar em:</b> ' + textoSeguro(p.entregarEm || "—") + '<br>' +
+      (p.oQue ? '<b>O que vai ser entregue:</b> ' + textoSeguro(p.oQue) + '<br>' : '') +
+      (p.peso ? '<b>Peso aprox.:</b> ' + textoSeguro(p.peso) + '<br>' : '') +
+      (p.tamanho ? '<b>Tamanho aprox.:</b> ' + textoSeguro(p.tamanho) + '<br>' : '') +
+      (p.obs ? '<b>Observações:</b> ' + textoSeguro(p.obs) + '<br>' : '') +
+    '</div>' +
+    '<div class="fgrid">' +
+      '<div class="field"><label>Quilometragem (km de ida)</label>' +
+        '<input type="number" min="0" step="0.1" id="ped-km-' + p.id + '" value="' + (p.km || "") + '" placeholder="Ex.: 12" data-ped-campo="' + p.id + '"></div>' +
+      '<div class="field"><label>Mudar valor na mão (opcional)</label>' +
+        '<input type="number" min="0" step="0.01" id="ped-manual-' + p.id + '" value="' + (p.valorManual || "") + '" placeholder="Deixe vazio pro automático" data-ped-campo="' + p.id + '"></div>' +
+      '<div class="field full"><label>Forma de pagamento</label>' +
+        '<select id="ped-forma-' + p.id + '" data-ped-campo="' + p.id + '">' +
+          '<option value="7030"' + (forma === "7030" ? " selected" : "") + '>70% antes + 30% na entrega</option>' +
+          '<option value="avista"' + (forma === "avista" ? " selected" : "") + '>À vista</option>' +
+          '<option value="sem"' + (forma === "sem" ? " selected" : "") + '>Sem observação de pagamento</option>' +
+        '</select></div>' +
+    '</div>' +
+    '<div style="margin-top:10px"><small style="color:var(--muted)" id="ped-calc-' + p.id + '">' +
+      'Valor automático pelo preço por km registrado: ' + dinheiro(f.calculado) + '</small>' +
+      '<div class="pedido-valor" id="ped-total-' + p.id + '">' + dinheiro(f.total) + '</div></div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-green" type="button" data-ped-acao="whats-orc" data-id="' + p.id + '">Enviar orçamento no WhatsApp</button>' +
+      '<button class="btn btn-red" type="button" data-ped-acao="pdf" data-id="' + p.id + '">Gerar PDF do orçamento</button>' +
+    '</div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-dark" type="button" data-ped-acao="calculadora" data-id="' + p.id + '">Levar pra calculadora</button>' +
+      '<button class="btn btn-dark" type="button" data-ped-acao="mapa" data-id="' + p.id + '">Ver rota no mapa</button>' +
+    '</div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-danger" type="button" data-ped-acao="apagar" data-id="' + p.id + '">Apagar pedido</button>' +
+    '</div></div>';
+}
+function renderPedidosNovos(){
+  var box = $("listaPedidosNovos"); if(!box) return;
+  var tit = $("tituloPedidosNovos");
+  var lista = pedidosLista().slice().sort(function(a, b){
+    return String(b.criadoEm || "").localeCompare(String(a.criadoEm || ""));
+  });
+  var novos = lista.filter(function(p){ return p.status !== "orcamento-enviado"; }).length;
+  if(tit) tit.textContent = "Pedidos novos pelo link" + (novos ? " (" + novos + " esperando)" : "");
+  var avisoBox = $("pedidosAviso");
+  if(avisoBox){
+    avisoBox.innerHTML = pedidosRegraFaltando
+      ? '<div class="note" style="border:1px solid #b45309;border-radius:12px;padding:12px"><b>Ainda falta publicar a regra nova no Firebase.</b> Sem ela, o pedido do cliente não chega aqui. O passo a passo simples está no LEIA-ME do pacote v30: é colar a regra completa e tocar em Publicar, igual você já fez antes, sem apagar nada.</div>'
+      : '';
+  }
+  if(!lista.length){
+    box.innerHTML = '<div class="empty">Nenhum pedido pelo link ainda. Mande o link abaixo pro cliente: quando ele pedir, aparece aqui já preenchido.</div>';
+  } else {
+    var antigos = lista.filter(function(p){
+      var c = clientePorTelefone(p.telefone) || clientePorNome(p.nome);
+      return c && seloCliente(c).antigo;
+    });
+    var recentes = lista.filter(function(p){ return antigos.indexOf(p) < 0; });
+    box.innerHTML =
+      (recentes.length ? '<h3 class="ctitle" style="margin-top:14px">Novos / recentes (' + recentes.length + ')</h3>' +
+        recentes.map(cardPedidoHTML).join("") : '') +
+      (antigos.length ? '<h3 class="ctitle" style="margin-top:14px">Clientes antigos / frequentes (' + antigos.length + ')</h3>' +
+        antigos.map(cardPedidoHTML).join("") : '');
+  }
+  var lt = $("linkPedidoTxt"); if(lt) lt.textContent = linkPedido();
+  atualizarAtalhos();
+}
+function importarPedidos(remotos){
+  if(!remotos || typeof remotos !== "object") return 0;
+  if(!Array.isArray(dados.pedidosVistos)) dados.pedidosVistos = [];
+  var importados = 0, ultimoNome = "";
+  Object.keys(remotos).forEach(function(id){
+    if(dados.pedidosVistos.indexOf(id) >= 0 || pedidoPorId(id)) return;
+    var r = remotos[id] || {};
+    var p = { id: id, nome: String(r.nome || "").slice(0, 120),
+              telefone: String(r.telefone || "").slice(0, 30),
+              retirarEm: String(r.retirarEm || "").slice(0, 300),
+              entregarEm: String(r.entregarEm || "").slice(0, 300),
+              oQue: String(r.oQue || "").slice(0, 300),
+              peso: String(r.peso || "").slice(0, 60),
+              tamanho: String(r.tamanho || "").slice(0, 120),
+              obs: String(r.obs || "").slice(0, 500),
+              primeiraVez: r.primeiraVez === true,
+              criadoEm: r.criadoEm || new Date().toISOString(),
+              status: "novo", km: 0, valorManual: 0,
+              formaPagamento: formaPagamentoValida((dados.config || {}).formaPagamentoPadrao) };
+    pedidosLista().push(p);
+    dados.pedidosVistos.push(id);
+    garantirCliente(p.nome, p.telefone, { primeiraVez: p.primeiraVez, contarPedido: true,
+                                          retirarEm: p.retirarEm, entregarEm: p.entregarEm });
+    importados++; ultimoNome = p.nome;
+  });
+  if(importados){
+    salvar();
+    renderPedidosNovos(); renderClientesCadastro();
+    aviso(importados === 1
+      ? "Pedido novo de " + ultimoNome + " chegou pelo link. Veja em Clientes, Pedidos novos."
+      : importados + " pedidos novos chegaram pelo link. Veja em Clientes, Pedidos novos.");
+  }
+  return importados;
+}
+function buscarPedidosNovos(avisarSeNada){
+  if(buscandoPedidos || !cargaPronta) return Promise.resolve(false);
+  buscandoPedidos = true;
+  return fetch(PEDIDOS_DB + ".json").then(function(r){
+    if(r.status === 401 || r.status === 403){
+      pedidosRegraFaltando = true;
+      renderPedidosNovos();
+      if(avisarSeNada) aviso("A regra nova do Firebase ainda não foi publicada: sem ela o pedido não chega. Passo a passo no LEIA-ME do pacote v30.");
+      return null;
+    }
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    pedidosRegraFaltando = false;
+    return r.json();
+  }).then(function(remotos){
+    buscandoPedidos = false;
+    if(remotos === null) return false;
+    var n = importarPedidos(remotos);
+    renderPedidosNovos();
+    if(avisarSeNada && !n) aviso("Nenhum pedido novo pelo link agora.");
+    return n > 0;
+  }).catch(function(){
+    buscandoPedidos = false;
+    if(avisarSeNada) aviso("Não consegui buscar pedidos agora. Confira a internet e tente de novo.");
+    return false;
+  });
+}
+
+/* ---------- atalhos do Dashboard com contadores ---------- */
+function atualizarAtalhos(){
+  function cont(id, n){
+    var el = $(id); if(!el) return;
+    el.textContent = n;
+    el.classList.toggle("zero", !n);
+  }
+  cont("contPedidos", pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado"; }).length);
+  cont("contClientes", clientesLista().length);
+  cont("contOrcamentos", (dados.orcamentosPendentes || []).filter(function(o){ return o.status === "aguardando"; }).length);
+  cont("contAtivos", typeof servicosAtivos === "function" ? servicosAtivos().length : 0);
+  cont("contExecutados", typeof servicosExecutadosLista === "function" ? servicosExecutadosLista().length : 0);
+  var sp = $("sPedidosNovos");
+  if(sp) sp.textContent = pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado"; }).length;
+}
+function irPedidosNovos(){
+  ir("clientes");
+  setTimeout(function(){
+    var t = $("cardPedidosNovos");
+    if(t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 80);
+  buscarPedidosNovos(false);
+}
+
+/* ---------- ligações da tela ---------- */
+(function ligarClientesPedidos(){
+  var form = $("formCliente");
+  if(form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = ler("cliNome").trim();
+    if(!nome){ aviso("Coloque o nome do cliente."); return; }
+    var id = ler("cliId");
+    var c = null;
+    clientesLista().forEach(function(x){ if(x.id === id) c = x; });
+    if(!c){
+      c = clientePorTelefone(ler("cliTelefone")) || clientePorNome(nome);
+      if(c && !confirmarExistente(c)) return;
+    }
+    if(!c){
+      c = { id: idNovo(), criadoEm: new Date().toISOString(), primeiraVez: true, pedidos: 0 };
+      clientesLista().push(c);
+    }
+    c.nome = nome;
+    c.telefone = ler("cliTelefone").trim();
+    c.enderecoRetirada = ler("cliEndRetirada").trim();
+    c.enderecoEntrega = ler("cliEndEntrega").trim();
+    c.enderecos = ler("cliEnderecos").trim();
+    c.obs = ler("cliObs").trim();
+    c.atualizadoEm = new Date().toISOString();
+    salvar(); limparFormCliente(); renderClientesCadastro();
+    aviso("Cliente " + c.nome + " salvo no cadastro.");
+    function confirmarExistente(existente){
+      aviso("Esse cliente já está no cadastro: " + existente.nome + ". Edite ele na lista abaixo pra não duplicar.");
+      return false;
+    }
+  });
+  var btnLimpar = $("btnLimparCliente");
+  if(btnLimpar) btnLimpar.addEventListener("click", limparFormCliente);
+  var buscaCad = $("buscaCadastro");
+  if(buscaCad) buscaCad.addEventListener("input", renderClientesCadastro);
+
+  var listaCad = $("listaCadastro");
+  if(listaCad) listaCad.addEventListener("click", function(e){
+    var b = e.target.closest("[data-cad-acao]"); if(!b) return;
+    var id = b.getAttribute("data-id"), acao = b.getAttribute("data-cad-acao");
+    var c = null;
+    clientesLista().forEach(function(x){ if(x.id === id) c = x; });
+    if(!c) return;
+    if(acao === "orcamento") preencherOrcamentoComCliente(c);
+    if(acao === "whats"){
+      var fone = soDigitos(c.telefone);
+      window.open("https://wa.me/" + (fone.length >= 10 ? "55" + fone : ""), "_blank");
+    }
+    if(acao === "editar"){
+      $("cliId").value = c.id; $("cliNome").value = c.nome || "";
+      $("cliTelefone").value = c.telefone || "";
+      $("cliEndRetirada").value = c.enderecoRetirada || "";
+      $("cliEndEntrega").value = c.enderecoEntrega || "";
+      $("cliEnderecos").value = c.enderecos || "";
+      $("cliObs").value = c.obs || "";
+      $("tituloCadastroCliente").textContent = "Editar cliente: " + c.nome;
+      $("btnSalvarCliente").textContent = "Salvar alterações";
+      $("formCliente").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    if(acao === "apagar") confirmar("Apagar o cadastro de " + c.nome + "? Os serviços e a pasta dele continuam guardados, só sai o cadastro.", function(){
+      dados.clientes = clientesLista().filter(function(x){ return x.id !== id; });
+      salvar(); renderClientesCadastro();
+      aviso("Cadastro de " + c.nome + " apagado. Serviços e pasta continuam.");
+    });
+  });
+
+  var listaPed = $("listaPedidosNovos");
+  if(listaPed){
+    listaPed.addEventListener("input", function(e){
+      var campo = e.target.closest("[data-ped-campo]"); if(!campo) return;
+      var p = pedidoPorId(campo.getAttribute("data-ped-campo")); if(!p) return;
+      var f = lerPedidoForm(p);
+      var calc = $("ped-calc-" + p.id), tot = $("ped-total-" + p.id);
+      if(calc) calc.textContent = "Valor automático pelo preço por km registrado: " + dinheiro(f.valores.calculado) +
+        (f.manual > 0 ? " · usando o valor que você colocou na mão" : "");
+      if(tot) tot.textContent = dinheiro(f.valores.total);
+      persistir();
+    });
+    listaPed.addEventListener("click", function(e){
+      var b = e.target.closest("[data-ped-acao]"); if(!b) return;
+      var p = pedidoPorId(b.getAttribute("data-id")); if(!p) return;
+      var acao = b.getAttribute("data-ped-acao");
+      if(acao === "apagar"){
+        confirmar("Apagar o pedido de " + (p.nome || "cliente") + "? Ele sai do painel e do banco de pedidos.", function(){
+          dados.pedidosNovos = pedidosLista().filter(function(x){ return x.id !== p.id; });
+          salvar(); renderPedidosNovos();
+          fetch(PEDIDOS_DB + encodeURIComponent(p.id) + ".json", { method: "DELETE" }).catch(function(){});
+          aviso("Pedido apagado.");
+        });
+        return;
+      }
+      if(acao === "mapa"){
+        window.open(mapsLinks(p.retirarEm, p.entregarEm).rota, "_blank");
+        return;
+      }
+      if(acao === "calculadora"){
+        var f0 = lerPedidoForm(p);
+        dados.orcamentoAtualId = "";
+        $("qCliente").value = p.nome || ""; $("qTelefone").value = p.telefone || "";
+        $("qOrigem").value = p.retirarEm || ""; $("qDestino").value = p.entregarEm || "";
+        if(f0.km > 0){ $("qIda").value = f0.km; $("qVolta").value = f0.km; }
+        $("qFormaPagamento").value = f0.forma;
+        calcularOrcamento(); ir("orcamento");
+        aviso("Pedido levado pra calculadora, já preenchido. Confira km e valor e envie o orçamento.");
+        return;
+      }
+      var f = lerPedidoForm(p);
+      if(!(f.km > 0) && !(f.manual > 0)){
+        aviso("Coloque a quilometragem primeiro: o valor calcula automático. Ou coloque o valor na mão.");
+        var kmEl = $("ped-km-" + p.id); if(kmEl) kmEl.focus();
+        return;
+      }
+      var doc = docDoPedido(p);
+      registrarOrcamentoPedido(p, doc);
+      if(acao === "whats-orc"){
+        var extra = doc.transportando ? "\nO que vai ser entregue: " + doc.transportando + "\n" : "";
+        var texto = textoOrcamento(doc).replace("\nPERCURSO", extra + "\nPERCURSO");
+        var fone = soDigitos(p.telefone);
+        window.open("https://wa.me/" + (fone.length >= 10 ? "55" + fone : "") +
+                    "?text=" + encodeURIComponent(texto), "_blank");
+        aviso("Orçamento do pedido enviado e guardado aguardando o aval do cliente. Sem nome de quem vai fazer, como combinado.");
+      }
+      if(acao === "pdf"){
+        docAtual = doc; docOrigem = "clientes";
+        gerarPdfComprovante(false);
+        aviso("PDF do orçamento gerado, completo e sem nome de quem vai fazer. Envie pro cliente no WhatsApp.");
+      }
+    });
+  }
+
+  var btnBuscar = $("btnBuscarPedidos");
+  if(btnBuscar) btnBuscar.addEventListener("click", function(){ buscarPedidosNovos(true); });
+  var btnCopiarLink = $("btnCopiarLinkPedido");
+  if(btnCopiarLink) btnCopiarLink.addEventListener("click", function(){ copiarTexto(linkPedido()); });
+  var btnEnviarLink = $("btnEnviarLinkPedido");
+  if(btnEnviarLink) btnEnviarLink.addEventListener("click", function(){
+    var texto = "Olá! Pra pedir um serviço da Silverius R1 é só abrir este link, preencher e enviar. " +
+      "Pequenos volumes de até 30 kg. Salve o link: é sempre o mesmo, use quando precisar.\n" + linkPedido();
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+  });
+
+  var atPed = $("atalhoPedidos"); if(atPed) atPed.addEventListener("click", irPedidosNovos);
+  var atCli = $("atalhoClientes"); if(atCli) atCli.addEventListener("click", function(){ ir("clientes"); });
+  var atOrc = $("atalhoOrcamentos");
+  if(atOrc) atOrc.addEventListener("click", function(){
+    ir("orcamento");
+    setTimeout(function(){ var t = $("tituloOrcPendentes"); if(t) t.scrollIntoView({ behavior: "smooth" }); }, 80);
+  });
+  var atFech = $("atalhoFechamento");
+  if(atFech) atFech.addEventListener("click", function(){
+    ir("inicio");
+    setTimeout(function(){ var t = $("fechMesTitulo"); if(t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+  });
+
+  [["qTelefone","qCliente","qOrigem","qDestino"],
+   ["svTelefone","svCliente","svOrigem","svDestino"]].forEach(function(ids){
+    var tel = $(ids[0]), nome = $(ids[1]);
+    if(tel) tel.addEventListener("change", function(){ reconhecerCliente(ids[0], ids[1], ids[2], ids[3]); });
+    if(nome) nome.addEventListener("change", function(){ reconhecerCliente(ids[0], ids[1], ids[2], ids[3]); });
+  });
+
+  window.addEventListener("online", function(){ buscarPedidosNovos(false); });
+  setInterval(function(){ buscarPedidosNovos(false); atualizarAtalhos(); }, 60000);
+  setTimeout(function(){ buscarPedidosNovos(false); atualizarAtalhos(); }, 2500);
+})();
+
 /* ---------- WhatsApp interno (separado do cliente) ---------- */
 function textoInterno(d){
   var c = d.custos, lucro = d.total - c.total;
@@ -5633,6 +6341,9 @@ carregarEstado(0).then(function(salvo){
         lojaLancamentos: mesclarListas(dados.lojaLancamentos, salvo.lojaLancamentos),
         midias: mesclarListas(dados.midias, salvo.midias),
         orcamentosPendentes: mesclarListas(dados.orcamentosPendentes, salvo.orcamentosPendentes),
+        clientes: mesclarListas(dados.clientes, salvo.clientes),
+        pedidosNovos: mesclarListas(dados.pedidosNovos, salvo.pedidosNovos),
+        pedidosVistos: Array.from(new Set([].concat(dados.pedidosVistos||[], salvo.pedidosVistos||[]))),
         orcamentoAtualId: dados.orcamentoAtualId || salvo.orcamentoAtualId || "",
         seq: Math.max(dados.seq || 124, salvo.seq || 124),
         config: configAlterada ? Object.assign({}, base, dados.config) : Object.assign({}, base, salvo.config || {})
@@ -5646,6 +6357,9 @@ carregarEstado(0).then(function(salvo){
         lojaLancamentos: salvo.lojaLancamentos || [],
         midias: salvo.midias || [],
         orcamentosPendentes: salvo.orcamentosPendentes || [],
+        clientes: salvo.clientes || [],
+        pedidosNovos: salvo.pedidosNovos || [],
+        pedidosVistos: salvo.pedidosVistos || [],
         orcamentoAtualId: salvo.orcamentoAtualId || "",
         seq: salvo.seq || 124,
         config: Object.assign({}, base, salvo.config || {})
