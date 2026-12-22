@@ -675,6 +675,14 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Cancelado</option>
             </select>
           </div>
+          <div class="field full"><label>Forma de pagamento (observação pro cliente)</label>
+            <select id="svFormaPagamento">
+              <option value="7030">70% antes + 30% na entrega</option>
+              <option value="avista">À vista</option>
+              <option value="sem">Sem observação de pagamento</option>
+            </select>
+            <div class="transp-detalhe" style="margin-top:6px">Você decide na hora, por cliente. O cálculo sai automático do valor combinado e já vai certinho no WhatsApp e no PDF do orçamento. Fica lembrada a última forma usada.</div>
+          </div>
           <div class="field"><label>Pagamento</label>
             <select id="svPagamento">
               <option>PIX</option>
@@ -727,7 +735,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field full"><div class="transp-detalhe">Nome, chave e banco do Pix ficam salvos só no seu aparelho, pra você conferir e copiar na hora de pagar o motoqueiro. Nunca aparecem no link do cliente.</div></div>
           <div class="field full"><label>Foto do motoqueiro (pequena, opcional)</label>
             <div class="transp-linha"><span id="mtFotoBox"></span>
-              <div><div class="transp-detalhe">Foto pequena e redonda, comprimida automaticamente. Aparece no link do cliente e no PDF quando ele fizer o serviço.</div>
+              <div><div class="transp-detalhe">Foto pequena e redonda, comprimida automaticamente. Aparece no link do cliente e no comprovante quando o serviço estiver fechado. No orçamento não aparece.</div>
               <div class="transp-botoes"><button class="btn btn-dark" type="button" id="mtFotoTrocar">Escolher / trocar foto</button>
               <button class="btn btn-dark" type="button" id="mtFotoRemover">Remover foto</button></div></div>
             </div>
@@ -840,6 +848,14 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="field"><label>Pedágio cobrado (R$)</label><input type="number" id="qPedagio" value="0" min="0" step="0.01"></div>
         <div class="field"><label>Adicionais (R$)</label><input type="number" id="qAdicional" value="0" min="0" step="0.01"></div>
         <div class="field full"><label>Tempo estimado</label><input id="qTempo" placeholder="Ex.: ~ 6h30"></div>
+        <div class="field full"><label>Forma de pagamento (observação pro cliente)</label>
+          <select id="qFormaPagamento">
+            <option value="7030">70% antes + 30% na entrega</option>
+            <option value="avista">À vista</option>
+            <option value="sem">Sem observação de pagamento</option>
+          </select>
+          <div class="transp-detalhe" id="qFormaPagamentoNota" style="margin-top:6px"></div>
+        </div>
       </div>
       <hr class="sep">
       <div class="checks">
@@ -1064,7 +1080,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <h3 class="ctitle">Meu perfil de transportador e minha moto</h3>
       <div class="transp-linha"><span id="cfgTranspFotoBox"></span>
         <div><div class="transp-nome">Foto do motoqueiro</div>
-        <div class="transp-detalhe">Escolha uma vez: fica salva neste aparelho e entra sozinha no Serviço ativo, no link do cliente e no PDF. Foto comprimida e redonda.</div>
+        <div class="transp-detalhe">Escolha uma vez: fica salva neste aparelho e entra sozinha no Serviço ativo, no link do cliente e no comprovante do serviço fechado. No orçamento não aparece. Foto comprimida e redonda.</div>
         <div class="transp-botoes"><button class="btn btn-dark" type="button" id="cfgTranspFotoTrocar">Escolher / trocar foto</button>
         <button class="btn btn-dark" type="button" id="cfgTranspFotoRemover">Remover foto</button></div><div class="foto-status" id="cfgFotoStatus">Foto ainda não salva neste aparelho.</div></div>
       </div>
@@ -1314,6 +1330,7 @@ var dados = {
     transportadorNome: "",
     transportadorPlaca: "",
     transportadorFoto: "",
+    formaPagamentoPadrao: "7030",
     pix: ""
   }
 };
@@ -1653,7 +1670,7 @@ function prefillTransportadorForm(){
   if(typeof renderSelectMotoqueiros === "function") renderSelectMotoqueiros();
   var sel = $("svMotoqueiro"); if(sel) sel.value = "";
   var nota = $("svMotoqueiroNota");
-  if(nota) nota.textContent = "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no PDF e no link do cliente.";
+  if(nota) nota.textContent = "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no comprovante e no link do cliente só depois que o serviço for fechado, nunca no orçamento.";
   $("svTransportador").value = c.transportadorNome || "";
   $("svPlacaMoto").value = c.transportadorPlaca || "";
   $("svModeloMoto").value = c.moto || "";
@@ -1737,6 +1754,7 @@ function limparServico(){
   $("svValor").value = 0;
   $("svRecebido").value = 0;
   $("tituloServico").textContent = "Cadastrar serviço";
+  $("svFormaPagamento").value = formaPagamentoValida((dados.config||{}).formaPagamentoPadrao);
   prefillTransportadorForm();
   midiasForm = [];
   midiasRemovidasForm = [];
@@ -1760,6 +1778,7 @@ $("formServico").addEventListener("submit", function(e){
       kmPrev: numero("svKmPrev"), kmReal: numero("svKmReal"),
       valor: valor, recebido: recebido,
       status: ler("svStatus"), pagamento: ler("svPagamento"),
+      formaPagamento: formaPagamentoValida(ler("svFormaPagamento")),
       obs: ler("svObs").trim(),
       transportando: ler("svTransportando").trim(),
       retirarCom: ler("svRetirarCom").trim(),
@@ -1833,6 +1852,7 @@ $("formServico").addEventListener("submit", function(e){
     if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
     /* Só atualiza o MEU perfil quando sou eu mesmo transportando.
        Serviço passado pra outro motoqueiro nunca sobrescreve meu perfil. */
+    dados.config.formaPagamentoPadrao = item.formaPagamento;
     if(!item.motoqueiroId){
       if(item.transportador) dados.config.transportadorNome = item.transportador;
       if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
@@ -1943,10 +1963,10 @@ function payloadAcomp(x){
     previsaoHora: x.hora || "",
     etapas: x.acompEtapas || {},
     transportando: x.transportando || "",
-    transportador: x.transportador || "",
-    placaMoto: x.placaMoto || "",
-    modeloMoto: x.modeloMoto || "",
-    transportadorFoto: (x.transportadorFoto && x.transportadorFoto.length < 140000) ? x.transportadorFoto : "",
+    transportador: (x.status === "Orçamento" || x.status === "Cancelado") ? "" : (x.transportador || ""),
+    placaMoto: (x.status === "Orçamento" || x.status === "Cancelado") ? "" : (x.placaMoto || ""),
+    modeloMoto: (x.status === "Orçamento" || x.status === "Cancelado") ? "" : (x.modeloMoto || ""),
+    transportadorFoto: (x.status !== "Orçamento" && x.status !== "Cancelado" && x.transportadorFoto && x.transportadorFoto.length < 140000) ? x.transportadorFoto : "",
     retirarCom: x.retirarCom || "",
     entregarPara: x.entregarPara || "",
     recebidoPor: x.recebidoPor || "",
@@ -2368,7 +2388,7 @@ function aplicarMotoqueiroNoForm(id){
   fotoTransportadorForm = m.foto || "";
   renderFotoServicoForm();
   if(nota) nota.textContent = "Serviço com " + (m.nome || "outro motoqueiro") +
-    ": nome, foto, placa e modelo dele entram no PDF e no link do cliente. Depois de salvar, no Serviço ativo aparece o botão Enviar execução pro motoqueiro.";
+    ": nome, foto, placa e modelo dele aparecem no comprovante e no link do cliente só depois que o serviço for fechado, nunca no orçamento. Depois de salvar, no Serviço ativo aparece o botão Enviar execução pro motoqueiro.";
 }
 function limparMotoqueiro(){
   var f = $("formMotoqueiro"); if(f) f.reset();
@@ -3231,10 +3251,12 @@ function editarServico(x){
   var mapa = { servicoId:"id", svData:"data", svHora:"hora", svTipo:"tipo", svCliente:"cliente",
     svTelefone:"telefone", svOrigem:"origem", svDestino:"destino", svKmPrev:"kmPrev", svKmReal:"kmReal",
     svValor:"valor", svRecebido:"recebido", svStatus:"status", svPagamento:"pagamento", svObs:"obs",
+    svFormaPagamento:"formaPagamento",
     svValorMotoqueiro:"valorPagarMotoqueiro",
     svTransportando:"transportando", svRetirarCom:"retirarCom", svEntregarPara:"entregarPara",
     svTransportador:"transportador", svPlacaMoto:"placaMoto", svModeloMoto:"modeloMoto" };
   Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
+  $("svFormaPagamento").value = x.formaPagamento ? formaPagamentoValida(x.formaPagamento) : "sem";
   if(!$("svTransportador").value) $("svTransportador").value = (dados.config||{}).transportadorNome || "";
   if(!$("svPlacaMoto").value) $("svPlacaMoto").value = (dados.config||{}).transportadorPlaca || "";
   if(!$("svModeloMoto").value) $("svModeloMoto").value = (dados.config||{}).moto || "";
@@ -3378,6 +3400,7 @@ function calcularOrcamento(){
     kmReal: kmReal, kmCobrados: kmCobrados, frete: frete,
     pedagio: pedagio, adicional: adicional, total: total,
     chuvaModo: chuvaModo, chuvaPct: chuvaPct, chuvaMinimo: chuvaMinimo, adicionalChuva: adicionalChuva,
+    formaPagamento: formaPagamentoValida(ler("qFormaPagamento")),
     servicoId: null
   };
   $("qResultado").textContent = dinheiro(total);
@@ -3388,6 +3411,15 @@ function calcularOrcamento(){
   $("qChuvaResLabel").textContent = rotuloChuva(chuvaModo, chuvaPct, chuvaMinimo);
   $("qChuvaRes").textContent = dinheiro(adicionalChuva);
   $("qAdicionalRes").textContent = dinheiro(adicional);
+  var notaForma = $("qFormaPagamentoNota");
+  if(notaForma){
+    var partesNota = partesPagamento(total, ultimoOrcamento.formaPagamento);
+    notaForma.textContent = ultimoOrcamento.formaPagamento === "7030"
+      ? "No orçamento do cliente sai automático: 70% antes da retirada = " + dinheiro(partesNota.antes) + " e 30% na entrega = " + dinheiro(partesNota.resto) + "."
+      : ultimoOrcamento.formaPagamento === "avista"
+        ? "No orçamento do cliente sai automático: pagamento à vista de " + dinheiro(total) + "."
+        : "Nenhuma observação de pagamento vai no orçamento do cliente.";
+  }
   atualizarBotoesChuva();
   $("qChuvaExplica").textContent = chuvaModo === "none"
     ? "Sem adicional ligado, o orçamento fica no preço normal."
@@ -3408,6 +3440,18 @@ function calcularOrcamento(){
 document.querySelectorAll("[data-chuva]").forEach(function(b){
   b.addEventListener("click", function(){ chuvaModo = b.getAttribute("data-chuva"); calcularOrcamento(); });
 });
+$("qFormaPagamento").addEventListener("change", function(){
+  dados.config.formaPagamentoPadrao = formaPagamentoValida(ler("qFormaPagamento"));
+  var svForma = $("svFormaPagamento"); if(svForma) svForma.value = dados.config.formaPagamentoPadrao;
+  salvar();
+  calcularOrcamento();
+});
+$("svFormaPagamento").addEventListener("change", function(){
+  dados.config.formaPagamentoPadrao = formaPagamentoValida(ler("svFormaPagamento"));
+  var qForma = $("qFormaPagamento"); if(qForma) qForma.value = dados.config.formaPagamentoPadrao;
+  salvar();
+  calcularOrcamento();
+});
 $("qRetorna").addEventListener("change", calcularOrcamento);
 $("qCobraVolta").addEventListener("change", calcularOrcamento);
 $("btnCalcular").addEventListener("click", function(){
@@ -3425,6 +3469,41 @@ function mapsLinks(origem, destino){
 }
 /* Documento unificado: serve pro orçamento calculado e pros serviços salvos */
 var docAtual = null, docOrigem = "orcamento";
+/* Orçamento pro cliente NUNCA leva nome/foto/placa/modelo do motoqueiro.
+   Esses dados só aparecem depois que o cliente fecha o serviço
+   (Agendado/Em andamento/Concluído): acompanhamento, comprovante/PDF
+   final e telas internas. */
+/* Forma de pagamento decidida na hora, por cliente: à vista,
+   70% antes + 30% na entrega, ou sem observação. O cálculo sai
+   automático do total; nunca confundir com valor a pagar ao
+   motoqueiro, que é interno e o cliente nunca vê. */
+function formaPagamentoValida(v){
+  return (v === "avista" || v === "sem" || v === "7030") ? v : "7030";
+}
+function partesPagamento(total, forma){
+  var t = Math.round(Number(total || 0) * 100) / 100;
+  if(forma === "7030"){
+    var antes = Math.round(t * 0.7 * 100) / 100;
+    return { total: t, antes: antes, resto: Math.round((t - antes) * 100) / 100 };
+  }
+  return { total: t, antes: t, resto: 0 };
+}
+function textoFormaPagamento(d){
+  var forma = d && d.formaPagamento ? formaPagamentoValida(d.formaPagamento) : "sem";
+  if(forma === "sem") return "";
+  var p = partesPagamento(d.total, forma);
+  if(ehOrcamentoDoc(d)){
+    return forma === "7030"
+      ? "Caso queira fechar o serviço, trabalhamos com pagamento de 70% antes da retirada, no valor de " + dinheiro(p.antes) + ", e os 30% restantes na entrega, no valor de " + dinheiro(p.resto) + ", assim que o serviço for concluído. O pagamento pode ser feito via Pix. É só confirmar que já organizamos a retirada e enviamos o link para acompanhar a entrega em tempo real."
+      : "Caso queira fechar o serviço, o pagamento é à vista, no valor total de " + dinheiro(p.total) + ", via Pix, antes da retirada. É só confirmar que já organizamos a retirada e enviamos o link para acompanhar a entrega em tempo real.";
+  }
+  return forma === "7030"
+    ? "Forma de pagamento combinada: 70% antes da retirada (" + dinheiro(p.antes) + ") e 30% na entrega (" + dinheiro(p.resto) + "), total de " + dinheiro(p.total) + "."
+    : "Forma de pagamento combinada: à vista, no valor total de " + dinheiro(p.total) + ".";
+}
+function ehOrcamentoDoc(d){
+  return !!d && (d.ehOrcamento === true || d.status === "Orçamento");
+}
 function docDeServico(x){
   var c = custosServico(x);
   var pedagio = Number(x.pedagio||0), adicional = Number(x.adicional||0), adicionalChuva = Number(x.adicionalChuva||0);
@@ -3437,6 +3516,8 @@ function docDeServico(x){
     pedagio: pedagio, adicional: adicional, total: Number(x.valor||0),
     chuvaModo: x.chuvaModo || "none", chuvaPct: Number(x.chuvaPct||0), chuvaMinimo: Number(x.chuvaMinimo||0), adicionalChuva: adicionalChuva,
     custos: c, servicoId: x.id,
+    status: x.status || "", ehOrcamento: x.status === "Orçamento",
+    formaPagamento: x.formaPagamento ? formaPagamentoValida(x.formaPagamento) : "sem",
     transportando: x.transportando||"", retirarCom: x.retirarCom||"", entregarPara: x.entregarPara||"",
     transportador: x.transportador||"", placaMoto: x.placaMoto||"", modeloMoto: x.modeloMoto||"", transportadorFoto: x.transportadorFoto||"",
     recebidoPor: x.recebidoPor||"", entregueEm: x.entregueEm||"",
@@ -3462,8 +3543,9 @@ function docDoOrcamento(){
     pedagio: v.pedagio, adicional: v.adicional, total: v.total,
     chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo, adicionalChuva: v.adicionalChuva,
     custos: c, servicoId: null,
-    transportador: (dados.config||{}).transportadorNome||"", placaMoto: (dados.config||{}).transportadorPlaca||"",
-    modeloMoto: (dados.config||{}).moto||"", transportadorFoto: (dados.config||{}).transportadorFoto||""
+    status: "Orçamento", ehOrcamento: true,
+    formaPagamento: formaPagamentoValida(v.formaPagamento),
+    transportador: "", placaMoto: "", modeloMoto: "", transportadorFoto: ""
   };
 }
 function textoOrcamento(d){
@@ -3477,7 +3559,8 @@ function textoOrcamento(d){
     "VALORES\nFrete: " + dinheiro(d.frete) +
     (Number(d.adicionalChuva||0) > 0 ? "\n" + rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo) + ": " + dinheiro(d.adicionalChuva) : "") +
     "\nPedágios: " + dinheiro(d.pedagio) +
-    "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n\n" +
+    "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n" +
+    (textoFormaPagamento(d) ? "\nFORMA DE PAGAMENTO\n" + textoFormaPagamento(d) + "\n" : "") + "\n" +
     "Coleta no mapa: " + m.origem + "\nEntrega no mapa: " + m.destino + "\nRota: " + m.rota + "\n\n" +
     "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Equipe R1!\nR1 Fretes · Conectando Destinos";
 }
@@ -3515,6 +3598,7 @@ $("btnConverter").addEventListener("click", function(){
   $("svKmReal").value = v.kmReal;
   $("svValor").value = v.total.toFixed(2);
   $("svStatus").value = "Orçamento";
+  $("svFormaPagamento").value = formaPagamentoValida(v.formaPagamento);
   pendenteDoc = { numero: v.numero, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
     adicionalChuva: v.adicionalChuva, chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo };
   ir("servicos");
@@ -3557,6 +3641,7 @@ function renderDocumento(){
       '<div class="doc-line"><span class="lk">' + IC.road + ' Pedágios:</span><b>' + dinheiro(d.pedagio) + '</b></div>' +
       '<div class="doc-line"><span class="lk">' + IC.plus + ' Adicionais:</span><b>' + dinheiro(d.adicional) + '</b></div></div></div>'+
     '<div class="doc-total"><div class="l">VALOR TOTAL</div><div class="v">' + dinheiro(d.total) + '</div></div>'+
+    (textoFormaPagamento(d) ? '<div class="doc-sec"><h3>' + IC.money + ' Forma de Pagamento</h3><div class="body">' + textoSeguro(textoFormaPagamento(d)) + '</div></div>' : '') +
     '<div class="doc-foot">Orçamento válido por ' + dados.config.validade + ' dias.<br><b>Obrigado por escolher a Equipe R1!</b></div>';
   var fotosDoc = midiasDoServico(d.servicoId).filter(function(m){ return m.tipo === "foto"; });
   if(fotosDoc.length){
@@ -3607,6 +3692,7 @@ function renderInterno(){
       '<div class="ci-total"><div class="l">CUSTO TOTAL</div><div class="v">' + dinheiro(c.total) + '</div></div></div>'+
     '<div class="ci-card"><h3>' + IC.trophy + ' Resultado</h3>'+
       '<div class="ci-line"><span class="k">' + IC.money + ' Valor Cobrado:</span><b>' + dinheiro(d.total) + '</b></div>'+
+      (textoFormaPagamento(d) ? '<div class="ci-line"><span class="k">' + IC.money + ' Pagamento do cliente:</span><b>' + textoSeguro(textoFormaPagamento(d)) + '</b></div>' : '') +
       (Number(d.adicionalChuva||0) > 0 ? '<div class="ci-line"><span class="k">' + IC.plus + ' ' + rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo) + ':</span><b>' + dinheiro(d.adicionalChuva) + '</b></div>' : '')+
       '<div class="ci-lucro"><span>Lucro Estimado:</span><span class="v">' + dinheiro(lucro) + '</span></div>'+
       '<p class="private">' + IC.lock + ' Informação Privada</p></div>';
@@ -3788,7 +3874,7 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     linhasServ.forEach(function(l, i){ ctx.fillText(l, x + 8, y + 46 + i*56); });
   }
   y += linhasServ.length*56 + 16;
-  if(d.transportador || d.placaMoto || d.modeloMoto || d._imgTransportador){
+  if(!ehOrcamentoDoc(d) && (d.transportador || d.placaMoto || d.modeloMoto || d._imgTransportador)){
     if(d._imgTransportador){
       if(desenhar){
         ctx.save(); ctx.beginPath(); ctx.arc(x + 8 + 70, y + 70, 70, 0, Math.PI*2); ctx.closePath(); ctx.clip();
@@ -3827,6 +3913,18 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     ctx.fillText(dinheiro(d.total), PDF_W/2, y + 172);
   }
   y += 196 + 30;
+  if(textoFormaPagamento(d)){
+    var partesPdf = partesPagamento(d.total, formaPagamentoValida(d.formaPagamento));
+    y += pdfFaixa(ctx, y, "Forma de Pagamento", desenhar);
+    if(formaPagamentoValida(d.formaPagamento) === "7030"){
+      y += pdfLinhaValor(ctx, x + 8, y, w - 16, "70% antes da retirada", dinheiro(partesPdf.antes), "#374151", "#111", "#e5e7eb", desenhar);
+      y += pdfLinhaValor(ctx, x + 8, y, w - 16, "30% na entrega", dinheiro(partesPdf.resto), "#374151", "#111", null, desenhar);
+    } else {
+      y += pdfLinhaValor(ctx, x + 8, y, w - 16, "À vista (valor total)", dinheiro(partesPdf.total), "#374151", "#111", null, desenhar);
+    }
+    y += pdfCampo(ctx, x + 8, y, w - 16, "Observação", textoFormaPagamento(d), "#6b7280", "#111", desenhar);
+    y += 22;
+  }
   if(fotos && fotos.length){
     y += pdfFaixa(ctx, y, "Fotos do serviço", desenhar);
     if(desenhar) pdfDesenharFotos(ctx, y, fotos);
@@ -3979,6 +4077,7 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
   y += pdfCardInterno(ctx, y, "Resultado", function(ctx2, cx, cy, cw, des){
     var yy = cy;
     yy += pdfLinhaValor(ctx2, cx, yy, cw, "Valor Cobrado", dinheiro(d.total), "#d6d3d1", "#fff", "#2a2b2f", des);
+    if(textoFormaPagamento(d)) yy += pdfCampo(ctx2, cx, yy, cw, "Pagamento do cliente", textoFormaPagamento(d), "#a8a29e", "#fff", des);
     if(Number(d.adicionalChuva||0) > 0)
       yy += pdfLinhaValor(ctx2, cx, yy, cw, rotuloChuva(d.chuvaModo, d.chuvaPct, d.chuvaMinimo), dinheiro(d.adicionalChuva), "#d6d3d1", "#fff", "#2a2b2f", des);
     yy += 16;
@@ -4118,7 +4217,8 @@ function gerarPdfComprovante(interno){
   if(!docAtual) return;
   var d = docAtual;
   aviso("Gerando PDF...");
-  var promessas = [pdfCarregarImagem("logo-r1.png"), pdfCarregarImagem(d.transportadorFoto || (dados.config||{}).transportadorFoto || "")];
+  var fotoTranspPdf = (!interno && ehOrcamentoDoc(d)) ? "" : (d.transportadorFoto || (dados.config||{}).transportadorFoto || "");
+  var promessas = [pdfCarregarImagem("logo-r1.png"), pdfCarregarImagem(fotoTranspPdf)];
   promessas.push(interno ? Promise.all([pdfCarregarImagem(d.assinaturaEntrega), pdfCarregarImagem(d.fotoEntrega),
         pdfCarregarImagem(d.fotoRetirada), pdfCarregarImagem(d.videoThumb)])
                          : Promise.all([pdfCarregarFotos(d), pdfCarregarImagem(d.assinaturaEntrega),
@@ -4289,6 +4389,8 @@ function carregarConfig(){
   atualizarBotoesChuva();
   $("qPrecoIda").value = c.precoIda;
   $("qPrecoVolta").value = c.precoVolta;
+  $("qFormaPagamento").value = formaPagamentoValida(c.formaPagamentoPadrao);
+  $("svFormaPagamento").value = formaPagamentoValida(c.formaPagamentoPadrao);
   motoPreview();
 }
 function motoPreview(){
