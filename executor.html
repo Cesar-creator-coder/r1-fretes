@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<title>Executar serviço · Silverius Entregas &amp; Diligências Empresariais</title>
+<title>Executar serviço · Silverius R1</title>
 <style>
 :root{--bg:#050505;--panel:#111214;--panel2:#17181b;--line:#2a2b2f;--red:#e10600;--red2:#ff2015;
---text:#f5f5f4;--muted:#a8a29e;--silver:#d6d3d1;--green:#22c55e}
+--text:#f5f5f4;--muted:#a8a29e;--silver:#d6d3d1;--green:#22c55e;--amber:#f59e0b;--gray:#6b7280}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(120% 340px at 50% -60px,rgba(225,6,0,.28),transparent 65%),var(--bg);
 color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -19,8 +19,30 @@ display:inline-flex;align-items:center;justify-content:center;font-weight:900;fo
 .topo h1{font-size:21px;margin:10px 0 2px;line-height:1.25}
 .topo p{margin:0;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-.card.atual{border-color:var(--green);box-shadow:0 0 0 1px rgba(34,197,94,.35)}
-.card.feito{border-color:#14532d}
+.card.atual{border-color:var(--amber);box-shadow:0 0 0 2px rgba(245,158,11,.45);animation:etapaPulsa 1.8s ease-in-out infinite}
+.card.feito{border-color:var(--green);background:linear-gradient(160deg,rgba(20,83,45,.35),var(--panel))}
+.card.aguardando{opacity:.62;border-style:dashed}
+@keyframes etapaPulsa{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.25)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.5)}}
+.etapa-tag{display:inline-block;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px;margin-left:8px;vertical-align:middle}
+.etapa-tag.feito{background:#16a34a;color:#fff}
+.etapa-tag.atual{background:var(--amber);color:#1a1200}
+.etapa-tag.aguardando{background:#374151;color:#d1d5db}
+.etapa-atual-grande{font-size:24px;font-weight:900;line-height:1.25;margin:12px 0 4px}
+.etapa-atual-grande .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:9px;vertical-align:baseline}
+.progresso-exec{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 4px;text-align:center}
+.progresso-exec .seg{border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:800;line-height:1.35;background:#26262a;color:#9ca3af;border:1px solid #333}
+.progresso-exec .seg.feito{background:#14532d;color:#86efac;border-color:var(--green)}
+.progresso-exec .seg.atual{background:rgba(245,158,11,.2);color:#fcd34d;border-color:var(--amber);animation:etapaPulsa 1.8s ease-in-out infinite}
+.progresso-exec .seg .hora{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.legenda-cores{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px;font-weight:700}
+.legenda-cores i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.card.feito input,.card.feito .btn{pointer-events:none}
+.btn-problema{background:#7f1d1d;border:1.5px solid #ef4444;color:#fecaca}
+.ocorrencia-box{border:1.5px solid #ef4444;background:rgba(127,29,29,.35);border-radius:14px;padding:13px;margin-top:12px}
+.ocorrencia-box b{color:#fca5a5}
+.ocorrencia-item{margin-top:8px;font-size:15px;line-height:1.5}
+.ocorrencia-item img{width:100px;height:100px;object-fit:cover;border-radius:10px;display:block;margin-top:6px}
+textarea{width:100%;background:#101317;color:var(--text);border:1px solid #39414b;border-radius:10px;padding:13px;font-size:16px;min-height:90px;outline:none;font-family:inherit}
 h2{font-size:19px;margin:0 0 6px}
 .sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 10px}
 .linha{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #232428;padding:9px 0;font-size:15.5px}
@@ -31,9 +53,10 @@ h2{font-size:19px;margin:0 0 6px}
 .rota b{color:#fff}
 .pilula{display:inline-block;background:rgba(34,197,94,.18);border:1px solid var(--green);color:#86efac;
 font-weight:800;font-size:13.5px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
-.passo-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;
+.passo-num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--gray);color:#fff;
 align-items:center;justify-content:center;font-weight:900;margin-right:8px;vertical-align:middle}
 .card.feito .passo-num{background:var(--green)}
+.card.atual .passo-num{background:var(--amber);color:#1a1200}
 .check div{font-size:15px;margin:6px 0;color:var(--silver)}
 .check .ok{color:#4ade80;font-weight:800}
 .check .falta{color:#facc15;font-weight:800}
@@ -68,13 +91,14 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
 #toast.show{opacity:1;transform:translateX(-50%)}
 .transp{display:flex;gap:12px;align-items:center}
 .transp img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--red);flex:0 0 56px}
+.marca-completa{margin:0;font-size:13px;opacity:.75}
 </style>
 </head>
 <body>
 <main>
   <header class="topo">
     <div class="selo">R<em>1</em></div>
-    <h1>Silverius Entregas &amp; Diligências Empresariais</h1>
+    <h1>Silverius R1</h1><p class="marca-completa">Silverius Entregas &amp; Diligências Empresariais</p>
     <p>Executar serviço</p>
   </header>
 
@@ -85,20 +109,23 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
 
   <section id="invalido" class="card estado oculto">
     <h2>Link não encontrado</h2>
-    <p class="sub">Este link de execução não é válido. Confira se ele foi copiado inteiro ou fale com a Silverius no WhatsApp.</p>
+    <p class="sub">Este link de execução não é válido. Confira se ele foi copiado inteiro ou fale com a Silverius R1 no WhatsApp.</p>
     <a class="btn btn-green" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Meu%20link%20de%20execu%C3%A7%C3%A3o%20n%C3%A3o%20abriu.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </section>
 
   <section id="finalizado" class="card estado oculto">
     <div class="icone-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
-    <h2>Serviço finalizado</h2>
-    <p class="sub" id="finalizadoDetalhe">Este serviço já foi executado e o link expirou. Não dá mais pra mexer por aqui: a prova já foi enviada pra Silverius. Obrigado pelo serviço.</p>
-    <a class="btn btn-green" href="https://wa.me/5518998165086" target="_blank" rel="noopener">Falar com a Silverius</a>
+    <h2 style="color:#4ade80;font-size:30px">✓ Serviço executado com sucesso</h2>
+    <p class="sub" id="finalizadoDetalhe">Este serviço já foi executado e o link expirou. Não dá mais pra mexer por aqui: a prova já foi enviada pra Silverius R1. Obrigado pelo serviço.</p>
+    <a class="btn btn-green" href="https://wa.me/5518998165086" target="_blank" rel="noopener">Falar com a Silverius R1</a>
   </section>
 
   <div id="conteudo" class="oculto">
     <section class="card">
       <span class="pilula" id="pilula">Serviço recebido</span>
+      <div class="etapa-atual-grande" id="etapaAtualGrande"></div>
+      <div class="progresso-exec" id="progressoExec"></div>
+      <div class="legenda-cores"><span><i style="background:#22c55e"></i>Verde: feito</span><span><i style="background:#f59e0b"></i>Amarelo: você está aqui</span><span><i style="background:#6b7280"></i>Cinza: ainda falta</span></div>
       <h2 id="tituloServico">Serviço pra executar</h2>
       <p class="sub">Siga os passos na ordem. O cliente acompanha por outro link, separado: conforme você confirma aqui, a tela dele atualiza sozinha.</p>
       <div class="rota" id="rota"></div>
@@ -108,7 +135,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
     </section>
 
     <section class="card" id="cardRetirada">
-      <h2><span class="passo-num">1</span>Retirada</h2>
+      <h2><span class="passo-num">1</span>Retirada<span class="etapa-tag atual" id="tagRetirada">Você está aqui</span></h2>
       <p class="sub">Tire a foto do material e confirme. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado.</p>
       <div class="check" id="checkRetirada"></div>
       <label class="rot" for="retiradaCom">Retirado com (nome, opcional)</label>
@@ -121,7 +148,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
     </section>
 
     <section class="card" id="cardEntrega">
-      <h2><span class="passo-num">2</span>Entrega</h2>
+      <h2><span class="passo-num">2</span>Entrega<span class="etapa-tag aguardando" id="tagEntrega">Aguardando</span></h2>
       <p class="sub">Quando sair, toque em Saiu para entrega. Na entrega: foto, nome de quem recebeu, documento de quem recebeu (CPF ou RG), assinatura com o dedo e finalizar. Ao finalizar, este link expira.</p>
       <div class="check" id="checkEntrega"></div>
       <button class="btn btn-dark" type="button" id="btnSaiu">Saiu para entrega</button>
@@ -143,7 +170,22 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
       <input type="file" id="entregaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
       <div class="thumbs" id="entregaThumbs"></div>
       <button class="btn btn-green" type="button" id="btnFinalizar">Finalizar serviço</button>
-      <p class="note" id="notaPagamento">Até 2 fotos da entrega, comprimidas automaticamente. Depois de finalizar, este link não abre mais pra mexer: fica só o registro com a Silverius.</p>
+      <p class="note" id="notaPagamento">Até 2 fotos da entrega, comprimidas automaticamente. Depois de finalizar, este link não abre mais pra mexer: fica só o registro com a Silverius R1.</p>
+    </section>
+
+    <section class="card" id="cardOcorrencia">
+      <h2>Deu algum problema?</h2>
+      <p class="sub">Relate a ocorrência com observação e hora. Aparece na hora pro cliente e pra Silverius R1, sem apagar as etapas. Foto é opcional, se der pra tirar.</p>
+      <div id="ocorrenciasLista"></div>
+      <button class="btn btn-problema" type="button" id="btnRelatar">Relatar problema</button>
+      <div id="formOcorrencia" class="oculto">
+        <label class="rot" for="ocorrenciaTexto">Observação da ocorrência</label>
+        <textarea id="ocorrenciaTexto" placeholder="Ex.: endereço não encontrado, cliente não atende, material avariado..."></textarea>
+        <label class="btn btn-dark" for="ocorrenciaFotoInput">Foto da ocorrência (opcional)</label>
+        <input type="file" id="ocorrenciaFotoInput" accept="image/*" capture="environment" style="display:none">
+        <div class="thumbs" id="ocorrenciaThumbs"></div>
+        <button class="btn btn-problema" type="button" id="btnEnviarOcorrencia">Enviar ocorrência agora</button>
+      </div>
     </section>
 
     <button class="btn btn-dark" type="button" id="btnAtualizar">Atualizar esta página</button>
@@ -162,7 +204,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
   var TOTAL_MAX_CHARS = 1400000;    /* teto do pacote inteiro enviado */
   var ROTULOS = {recebido:"Serviço recebido", coletado:"Coletado", saiu:"Saiu para entrega", entregue:"Entregue"};
   var codigo = new URLSearchParams(location.search).get("c") || "";
-  var dados = null, fotosRetirada = [], fotosEntrega = [], assinou = false, enviando = false;
+  var dados = null, fotosRetirada = [], fotosEntrega = [], assinou = false, enviando = false, fotoOcorrencia = "";
 
   function $(id){ return document.getElementById(id); }
   function seguro(s){
@@ -218,10 +260,10 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
           var det = "Este serviço já foi executado" +
             (rem.entrega && rem.entrega.em ? " em " + fmtDataHora(rem.entrega.em) : "") +
             (rem.entrega && rem.entrega.recebidoPor ? ", recebido por " + rem.entrega.recebidoPor : "") +
-            ", e o link expirou. Não dá mais pra mexer por aqui: a prova já foi enviada pra Silverius. Obrigado pelo serviço.";
+            ", e o link expirou. Não dá mais pra mexer por aqui: a prova já foi enviada pra Silverius R1. Obrigado pelo serviço.";
           if(Number(rem.valorPagarMotoqueiro || 0) > 0){
             det += " Pagamento de " + Number(rem.valorPagarMotoqueiro).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) +
-              " solicitado/encaminhado para a sua chave Pix cadastrada. Aguarde a confirmação da Silverius.";
+              " solicitado/encaminhado para a sua chave Pix cadastrada. Aguarde a confirmação da Silverius R1.";
           }
           $("finalizadoDetalhe").textContent = det;
           mostrar("finalizado");
@@ -307,15 +349,43 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
     if(dados.entrega && dados.entrega.fotos && dados.entrega.fotos.length && !fotosEntrega.length)
       fotosEntrega = dados.entrega.fotos.slice(0, FOTOS_POR_ETAPA);
     if(dados.entregarPara && !$("recebidoPor").value) $("recebidoPor").value = dados.entregarPara;
+    var entregueFeito = etapa === "entregue";
     $("cardRetirada").className = "card" + (retiradaFeita ? " feito" : " atual");
-    $("cardEntrega").className = "card" + (retiradaFeita ? " atual" : "");
+    $("cardEntrega").className = "card" + (entregueFeito ? " feito" : (retiradaFeita ? " atual" : " aguardando"));
+    var horaRet = dados.etapas && dados.etapas.coletado ? fmtDataHora(dados.etapas.coletado)
+      : (dados.retirada && dados.retirada.em ? fmtDataHora(dados.retirada.em) : "");
+    var tagR = $("tagRetirada"), tagE = $("tagEntrega");
+    tagR.className = "etapa-tag " + (retiradaFeita ? "feito" : "atual");
+    tagR.textContent = retiradaFeita ? "✓ Retirado" + (horaRet ? " · " + horaRet : "") : "● Você está aqui";
+    tagE.className = "etapa-tag " + (entregueFeito ? "feito" : (retiradaFeita ? "atual" : "aguardando"));
+    tagE.textContent = entregueFeito ? "✓ Entregue" : (retiradaFeita ? "● Próxima: entrega" : "Aguardando a retirada");
+    /* Passo 1 feito fica verde e travado: não mexe mais */
+    $("btnRetirada").disabled = retiradaFeita;
+    $("btnRetirada").textContent = retiradaFeita ? "✓ Retirada feita" : "Confirmar retirado";
+    $("retiradaCom").disabled = retiradaFeita;
+    var ordemExec = ["recebido","coletado","saiu","entregue"];
+    var rotExec = {recebido:"Recebido", coletado:"Retirado", saiu:"Saiu p/ entrega", entregue:"Entregue"};
+    var idxExec = Math.max(0, ordemExec.indexOf(etapa));
+    $("progressoExec").innerHTML = ordemExec.map(function(id, i){
+      var cls = entregueFeito || i < idxExec || (i === idxExec && etapa !== "saiu") ? "feito"
+        : (i === idxExec || (i === idxExec + 1 && etapa !== "saiu") ? "atual" : "");
+      var hora = dados.etapas && dados.etapas[id] ? fmtDataHora(dados.etapas[id]) : "";
+      var marca = cls === "feito" ? "✓ " : (cls === "atual" ? "● " : "");
+      return '<div class="seg ' + cls + '">' + marca + rotExec[id] +
+        (hora ? '<span class="hora">' + hora + '</span>' : "") + "</div>";
+    }).join("");
+    var grande = entregueFeito ? ["#22c55e", "✓ Serviço executado com sucesso"]
+      : etapa === "saiu" ? ["#f59e0b", "Você está aqui: a caminho da entrega"]
+      : retiradaFeita ? ["#f59e0b", "Você está aqui: Passo 2, entrega"]
+      : ["#f59e0b", "Você está aqui: Passo 1, retirada"];
+    $("etapaAtualGrande").innerHTML = '<span class="dot" style="background:' + grande[0] + '"></span>' + grande[1];
     $("checkRetirada").innerHTML =
       itemCheck(fotosRetirada.length > 0, "Foto da retirada") +
       itemCheckOpc(!!($("retiradaCom").value || dados.retirarCom), "Nome de quem entregou na coleta (opcional)") +
       itemCheck(retiradaFeita, "Confirmar retirado" +
         (dados.retirada && dados.retirada.em ? " · " + fmtDataHora(dados.retirada.em) : ""));
     $("checkEntrega").innerHTML =
-      itemCheck(saiuFeito, "Saiu para entrega") +
+      itemCheck(saiuFeito, "Saiu para entrega" + (dados.etapas && dados.etapas.saiu ? " · " + fmtDataHora(dados.etapas.saiu) : "")) +
       itemCheck(fotosEntrega.length > 0, "Foto da entrega") +
       itemCheck(!!$("recebidoPor").value, "Nome de quem recebeu") +
       itemCheckDoc(!!$("docNumero").value.trim(), "Documento de quem recebeu (CPF ou RG)") +
@@ -327,6 +397,14 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
         Number(dados.valorPagarMotoqueiro).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) +
         " será solicitado/encaminhado para a sua chave Pix cadastrada. Depois de finalizar, este link não abre mais pra mexer.";
     }
+    var ocs = dados.ocorrencias || [];
+    $("ocorrenciasLista").innerHTML = ocs.length
+      ? '<div class="ocorrencia-box"><b>⚠ Ocorrência registrada</b>' + ocs.map(function(o){
+          return '<div class="ocorrencia-item">' + seguro(o.texto || "") +
+            (o.em ? '<br><small>' + fmtDataHora(o.em) + '</small>' : "") +
+            (o.foto && /^data:image\//.test(o.foto) ? '<img src="' + o.foto + '" alt="Foto da ocorrência">' : "") + "</div>";
+        }).join("") + "</div>"
+      : "";
     renderThumbs("retiradaThumbs", fotosRetirada);
     renderThumbs("entregaThumbs", fotosEntrega);
   }
@@ -468,6 +546,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
           var agora = new Date().toISOString();
           var etapas = Object.assign({}, dados.etapas || {}, mudancas.etapas || {});
           var corpo = { etapa: etapaAcomp, etapas: etapas, atualizadoEm: agora };
+          if(mudancas.ocorrencias) corpo.ocorrencias = mudancas.ocorrencias;
           if(mudancas.retirada && mudancas.retirada.em) corpo.retiradaEm = mudancas.retirada.em;
           if(mudancas.entrega && mudancas.entrega.em){
             corpo.entregueEm = mudancas.entrega.em;
@@ -548,7 +627,36 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
         ? "Serviço finalizado com sucesso. Pagamento de " +
           Number(dados.valorPagarMotoqueiro).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) +
           " solicitado/encaminhado para a sua chave Pix cadastrada. Este link expirou."
-        : "Serviço finalizado com sucesso. A prova foi enviada pra Silverius e este link expirou.");
+        : "Serviço finalizado com sucesso. A prova foi enviada pra Silverius R1 e este link expirou.");
+      buscar();
+    });
+  });
+  $("btnRelatar").addEventListener("click", function(){
+    $("formOcorrencia").classList.toggle("oculto");
+    $("ocorrenciaTexto").focus();
+  });
+  $("ocorrenciaFotoInput").addEventListener("change", function(){
+    var arq = this.files && this.files[0]; this.value = "";
+    if(!arq) return;
+    comprimirFoto(arq, function(dataUrl){
+      if(!dataUrl) return;
+      fotoOcorrencia = dataUrl;
+      $("ocorrenciaThumbs").innerHTML = '<img src="' + dataUrl + '" alt="Foto da ocorrência">';
+    });
+  });
+  $("btnEnviarOcorrencia").addEventListener("click", function(){
+    if(!dados) return;
+    var texto = $("ocorrenciaTexto").value.trim();
+    if(!texto){ aviso("Escreva a observação da ocorrência antes de enviar."); return; }
+    var agora = new Date().toISOString();
+    var nova = { em: agora, texto: texto, foto: fotoOcorrencia || "",
+      origem: "motoqueiro", quem: dados.motoqueiroNome || "Motoqueiro" };
+    var lista = (dados.ocorrencias || []).concat([nova]);
+    gravar({ ocorrencias: lista, atualizadoEm: agora }, dados.etapa || "recebido", function(){
+      aviso("Ocorrência enviada. Já aparece pro cliente e pra Silverius R1, sem apagar as etapas.");
+      fotoOcorrencia = ""; $("ocorrenciaTexto").value = "";
+      $("ocorrenciaThumbs").innerHTML = "";
+      $("formOcorrencia").classList.add("oculto");
       buscar();
     });
   });
