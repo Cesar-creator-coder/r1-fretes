@@ -1,5 +1,5 @@
-const CACHE = "r1-fretes-v18-executados-pagina";
-const ASSETS = ["./", "./index.html", "./rastreio.html", "./manifest.webmanifest", "./logo-r1.png", "./moto-hero.webp", "./icon-192.png", "./icon-512.png"];
+const CACHE = "r1-fretes-v22-rotulos-documento";
+const ASSETS = ["./", "./index.html", "./rastreio.html", "./executor.html", "./manifest.webmanifest", "./logo-r1.png", "./moto-hero.webp", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
