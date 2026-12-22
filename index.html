@@ -183,6 +183,25 @@ nav#tabbar button{flex:1;min-width:0;background:transparent;border:none;color:va
 nav#tabbar button svg{width:22px;height:22px}
 nav#tabbar button.active{color:#fff;background:#342027}
 
+/* ---------- assinatura da entrega ---------- */
+.entrega-resumo{font-size:13.5px;color:var(--silver);line-height:1.55;margin-top:6px}
+.entrega-prova{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.entrega-prova figure{margin:0;flex:1 1 140px}
+.entrega-prova img{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.entrega-prova img.foto{object-fit:cover}
+.entrega-prova figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+#modal-entrega .box{max-width:460px;max-height:92vh;overflow:auto}
+#assinaturaCanvas{width:100%;height:180px;background:#fff;border-radius:12px;touch-action:none;display:block}
+.entrega-hora{font-size:15px;font-weight:700;color:var(--green,#22c55e);margin:8px 0}
+/* ---------- transportador (nome, placa, modelo, foto) ---------- */
+.transp-foto{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--red);background:#222;flex:0 0 64px}
+.transp-foto-vazia{width:64px;height:64px;border-radius:50%;border:3px dashed #4b5563;background:#1a1d22;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;flex:0 0 64px;padding:4px;box-sizing:border-box}
+.transp-linha{display:flex;gap:12px;align-items:center;margin:8px 0}
+.transp-linha .transp-foto,.transp-linha .transp-foto-vazia{width:52px;height:52px;flex-basis:52px}
+.transp-nome{font-weight:800;font-size:16px;line-height:1.3}
+.transp-detalhe{color:var(--muted);font-size:13.5px;line-height:1.45}
+.transp-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.transp-botoes .btn{flex:1 1 auto}
 /* ---------- modal e toast ---------- */
 .modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
@@ -284,6 +303,23 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .acomp-etapas .btn{min-height:48px;font-size:14.5px}
 .btn-etapa-atual{background:linear-gradient(135deg,#22c55e,#15803d)!important;color:#fff!important;border-color:#22c55e!important}
 .acomp-codigo{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all}
+.ativo-box{margin:14px 0 4px;border:1.5px solid #22c55e;background:linear-gradient(160deg,rgba(20,83,45,.35),rgba(18,20,24,.9));border-radius:18px;padding:16px;box-shadow:0 0 0 1px rgba(34,197,94,.25),0 10px 28px rgba(0,0,0,.45)}
+.ativo-tit{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;letter-spacing:.02em}
+.ativo-tit svg{width:24px;height:24px;color:#4ade80;flex:none}
+.ativo-ponto{width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:ativoPulsa 1.6s infinite;flex:none}
+@keyframes ativoPulsa{0%,100%{opacity:1}50%{opacity:.35}}
+.ativo-sub{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.45}
+.ativo-item{margin-top:14px;background:rgba(0,0,0,.35);border:1px solid #2b3138;border-radius:14px;padding:14px}
+.ativo-item .ativo-cliente{font-weight:800;font-size:17px}
+.ativo-item .ativo-rota{font-size:15px;margin-top:4px;line-height:1.45}
+.ativo-item .ativo-etapa-atual{display:inline-block;margin-top:8px;background:rgba(34,197,94,.18);border:1px solid #22c55e;color:#86efac;font-weight:800;font-size:13.5px;border-radius:999px;padding:5px 12px}
+.ativo-item .acomp-etapas .btn{min-height:54px;font-size:15.5px;font-weight:700}
+.ativo-minimizar{margin-left:auto;background:rgba(0,0,0,.35);border:1px solid #22c55e;color:#86efac;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:800;font-size:14.5px;cursor:pointer;flex:none}
+.ativo-faixa{margin:14px 0 4px;display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:linear-gradient(160deg,rgba(20,83,45,.35),rgba(18,20,24,.9));border:1.5px solid #22c55e;border-radius:16px;padding:14px 16px;color:#fff;cursor:pointer;min-height:56px}
+.ativo-faixa svg{width:22px;height:22px;color:#4ade80;flex:none}
+.ativo-faixa .ativo-faixa-txt{flex:1;font-size:15.5px;line-height:1.4}
+.ativo-faixa .ativo-faixa-txt b{font-size:16.5px}
+.ativo-faixa .ativo-expandir{color:#86efac;font-weight:800;font-size:14.5px;flex:none}
 </style>
 </head>
 <body>
@@ -321,6 +357,8 @@ nav#tabbar button.active{color:#fff;background:#342027}
       <div class="tagline">Fretes, Entregas e Transporte</div>
     </div>
 
+
+    <div id="servicoAtivo"></div>
 
     <div class="weather-card" id="weatherCard">
       <div class="weather-top">
@@ -486,6 +524,20 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field"><label>Telefone</label><input id="svTelefone" placeholder="WhatsApp"></div>
           <div class="field"><label>Origem</label><input id="svOrigem" placeholder="Local de saída"></div>
           <div class="field"><label>Destino</label><input id="svDestino" placeholder="Local de chegada"></div>
+          <div class="field full"><label>O que está sendo transportado</label><input id="svTransportando" placeholder="Ex.: Caixa com documentos, remédio, peça..."></div>
+          <div class="field"><label>Retirar com (nome)</label><input id="svRetirarCom" placeholder="Quem entrega na coleta"></div>
+          <div class="field"><label>Entregar para (nome)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
+          <div class="field"><label>Nome do motoqueiro / transportador</label><input id="svTransportador" placeholder="Quem está transportando"></div>
+          <div class="field"><label>Placa da moto</label><input id="svPlacaMoto" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
+          <div class="field full"><label>Modelo da moto</label><input id="svModeloMoto" placeholder="Ex.: Yamaha FZ25 2021"></div>
+          <div class="field full"><label>Foto do motoqueiro neste serviço</label>
+            <div class="transp-linha"><span id="svTranspFotoBox"></span>
+              <div><div class="transp-detalhe">Vem da foto salva no seu perfil. Se outro motoqueiro fizer este serviço, troque só aqui, sem apagar a foto salva.</div>
+              <div class="transp-botoes"><button class="btn btn-dark" type="button" id="svTranspFotoTrocar">Trocar foto deste serviço</button>
+              <button class="btn btn-dark" type="button" id="svTranspFotoSalva">Usar foto salva</button></div></div>
+            </div>
+            <input type="file" id="svTranspFotoInput" accept="image/*" style="display:none">
+          </div>
           <div class="field"><label>Km previstos</label><input type="number" min="0" step="0.1" id="svKmPrev" value="0"></div>
           <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="svKmReal" value="0"></div>
           <div class="field"><label>Valor combinado (R$)</label><input type="number" min="0" step="0.01" id="svValor" value="0"></div>
@@ -509,7 +561,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
               <option>Outro</option>
             </select>
           </div>
-          <div class="field full"><label>Observações</label><textarea id="svObs" placeholder="Detalhes do serviço..."></textarea></div>
+          <div class="field full"><label>Observações</label><textarea id="svObs" placeholder="Observação: detalhes, cuidados, referência..."></textarea></div>
         </div>
         <div style="margin-top:2px">
           <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin-bottom:6px">Fotos e vídeo do serviço (opcional)</label>
@@ -518,9 +570,9 @@ nav#tabbar button.active{color:#fff;background:#342027}
             <label class="btn btn-dark" for="svVideoInput" style="margin-top:0">Filmar / anexar vídeo</label>
           </div>
           <input type="file" id="svFotoInput" accept="image/*" capture="environment" multiple style="display:none">
-          <input type="file" id="svVideoInput" accept="video/*" capture="camcorder" style="display:none">
+          <input type="file" id="svVideoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,video/*" capture="environment" style="display:none">
           <div class="thumbs" id="svMidias"></div>
-          <p class="note" style="margin-top:8px">Foto da fachada, do objeto ou da entrega, só quando precisar. As fotos entram no documento do cliente; o vídeo fica guardado na pasta do cliente. Toque no × pra remover uma mídia antes de salvar.</p>
+          <p class="note" style="margin-top:8px">Limites: até 6 fotos e 1 vídeo curto de até 30 segundos e 25 MB. As fotos são comprimidas automaticamente pra não encher o aparelho. Fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico do serviço dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp.</p>
         </div>
         <div class="btnrow">
           <button class="btn btn-red" type="submit">Salvar serviço</button>
@@ -848,8 +900,17 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <section class="view" id="view-ajustes">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Ajustes do Aplicativo</div><div class="spacer"></div></div>
     <div class="card" id="ajuste-moto">
-      <h3 class="ctitle">Minha motocicleta</h3>
+      <h3 class="ctitle">Meu perfil de transportador e minha moto</h3>
+      <div class="transp-linha"><span id="cfgTranspFotoBox"></span>
+        <div><div class="transp-nome">Foto do motoqueiro</div>
+        <div class="transp-detalhe">Escolha uma vez: fica salva neste aparelho e entra sozinha no Serviço ativo, no link do cliente e no PDF. Foto comprimida e redonda.</div>
+        <div class="transp-botoes"><button class="btn btn-dark" type="button" id="cfgTranspFotoTrocar">Escolher / trocar foto</button>
+        <button class="btn btn-dark" type="button" id="cfgTranspFotoRemover">Remover foto</button></div></div>
+      </div>
+      <input type="file" id="cfgTranspFotoInput" accept="image/*" style="display:none">
       <div class="fgrid">
+        <div class="field"><label>Nome do motoqueiro / transportador</label><input id="cfgTransportador" placeholder="Seu nome"></div>
+        <div class="field"><label>Placa da moto</label><input id="cfgPlacaMoto" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
         <div class="field full"><label>Modelo da moto</label><input id="cfgMoto" value="Yamaha FZ25 2021"></div>
         <div class="field"><label>Gasolina (R$/litro)</label><input type="number" id="cfgGasolina" value="6.62" step="0.01"></div>
         <div class="field"><label>Consumo (km/l)</label><input type="number" id="cfgConsumo" value="25" step="0.1"></div>
@@ -858,7 +919,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="field full"><label>Meta diária (R$)</label><input type="number" id="cfgMeta" value="250" step="1"></div>
       </div>
       <p class="note" id="moto-preview" style="margin-top:2px"></p>
-      <button class="btn btn-red" id="btnSalvarMoto">Salvar configurações da moto</button>
+      <button class="btn btn-red" id="btnSalvarMoto">Salvar perfil e configurações da moto</button>
     </div>
     <div class="card" id="ajuste-precos">
       <h3 class="ctitle">Preços do orçamento</h3>
@@ -971,6 +1032,46 @@ nav#tabbar button.active{color:#fff;background:#342027}
 </nav>
 
 <!-- ======= MODAIS ======= -->
+<div class="modal" id="modal-retirada"><div class="box">
+  <h3 class="ctitle" style="margin-top:0">Confirmar retirada</h3>
+  <p id="retiradaResumo"></p>
+  <div class="entrega-hora" id="retiradaHora"></div>
+  <div class="field full"><label>Retirado com (nome)</label><input id="retiradaCom" placeholder="Quem entregou na coleta"></div>
+  <div class="btnrow"><label class="btn btn-dark" for="retiradaFotoInput" style="margin-top:0">Fotos da retirada (até 3)</label></div>
+  <input type="file" id="retiradaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
+  <div class="thumbs" id="retiradaFotoThumb"></div>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="retiradaConfirmar">Confirmar retirada</button>
+  <button class="btn btn-dark" type="button" id="retiradaCancelar">Cancelar</button></div>
+  <p class="note">Até 3 fotos da retirada, comprimidas automaticamente. Ficam guardadas dentro do aplicativo, neste aparelho, e entram no comprovante do cliente. No link, o cliente vê só o horário da coleta. Pra baixar pra galeria, use o botão Baixar no Histórico.</p>
+</div></div>
+<div class="modal" id="modal-entrega"><div class="box">
+  <h3 class="ctitle" style="margin-top:0">Confirmar entrega</h3>
+  <p id="entregaResumo"></p>
+  <div class="entrega-hora" id="entregaHora"></div>
+  <div class="field full"><label>Nome de quem recebeu</label><input id="entregaRecebidoPor" placeholder="Nome de quem recebeu"></div>
+  <div class="field"><label>Documento (opcional)</label><select id="entregaDocTipo"><option value="">Sem documento</option><option value="CPF">CPF</option><option value="RG">RG</option></select></div>
+  <div class="field"><label>Número do documento (opcional)</label><input id="entregaDocNumero" inputmode="numeric" autocomplete="off" placeholder="Só se a pessoa quiser informar"></div>
+  <p class="note">Documento é opcional, não é obrigatório. Ele fica guardado só neste aparelho e no seu PDF interno. No PDF do cliente aparece mascarado e no link de acompanhamento nunca aparece.</p>
+  <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin:12px 0 6px">Assinatura de quem recebeu (desenhe com o dedo)</label>
+  <canvas id="assinaturaCanvas" width="760" height="360"></canvas>
+  <div class="btnrow"><button class="btn btn-dark" type="button" id="assinaturaLimpar">Limpar assinatura</button>
+  <label class="btn btn-dark" for="entregaFotoInput" style="margin-top:0">Fotos da entrega (até 3)</label></div>
+  <input type="file" id="entregaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
+  <div class="thumbs" id="entregaFotoThumb"></div>
+  <div class="btnrow"><label class="btn btn-dark" for="entregaVideoInput" style="margin-top:0">Gravar / anexar vídeo da entrega</label></div>
+  <input type="file" id="entregaVideoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,video/*" capture="environment" style="display:none">
+  <div class="thumbs" id="entregaVideoThumb"></div>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="entregaConfirmar">Confirmar entrega</button>
+  <button class="btn btn-dark" type="button" id="entregaCancelar">Cancelar</button></div>
+  <p class="note">Limites: até 3 fotos da entrega e 1 vídeo curto de até 30 segundos e 25 MB (MP4, WebM, MOV ou 3GP). Fotos são comprimidas automaticamente. Assinatura, fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp. O cliente vê no link apenas o horário e o nome de quem recebeu.</p>
+</div></div>
+<div class="modal" id="modal-video"><div class="box" style="max-width:520px">
+  <h3 class="ctitle" style="margin-top:0">Vídeo da entrega</h3>
+  <video id="videoPlayer" controls playsinline style="width:100%;max-height:60vh;background:#000;border-radius:12px"></video>
+  <p class="note">Este vídeo está guardado dentro do aplicativo, neste aparelho. Use Baixar pra salvar na galeria/Downloads.</p>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="videoBaixar">Baixar pra galeria/Downloads</button>
+  <button class="btn btn-dark" type="button" id="videoFechar">Fechar</button></div>
+</div></div>
 <div class="modal" id="modal-confirm">
   <div class="box">
     <p id="confirm-msg"></p>
@@ -1040,6 +1141,9 @@ var dados = {
     chuvaLeveMin: 5,
     chuvaFortePct: 20,
     chuvaForteMin: 10,
+    transportadorNome: "",
+    transportadorPlaca: "",
+    transportadorFoto: "",
     pix: ""
   }
 };
@@ -1210,6 +1314,7 @@ function atualizarTudo(){
   atualizarInicio();
   atualizarMenu();
   renderServicos();
+  if(typeof renderServicoAtivo === "function") renderServicoAtivo();
   renderDespesas();
   renderRelatorio();
   if(typeof renderLojas === "function") renderLojas();
@@ -1264,6 +1369,91 @@ function custosServico(x){
 }
 function lucroServico(x){ return Number(x.valor||0) - custosServico(x).total; }
 
+/* ---------- transportador: nome, placa, modelo e foto ---------- */
+var fotoTransportadorForm = "";
+function formatarPlaca(v){
+  var p = String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,7);
+  if(/^[A-Z]{3}[0-9]{4}$/.test(p)) return p.slice(0,3) + "-" + p.slice(3);
+  return p;
+}
+function fotoTransportadorHTML(foto, nome){
+  return foto ? '<img class="transp-foto" src="' + foto + '" alt="Foto de ' + textoSeguro(nome||"transportador") + '">'
+              : '<span class="transp-foto-vazia">Sem foto</span>';
+}
+function renderFotoPerfil(){
+  var box = $("cfgTranspFotoBox"); if(!box) return;
+  box.innerHTML = fotoTransportadorHTML((dados.config||{}).transportadorFoto || "", (dados.config||{}).transportadorNome || "");
+}
+function renderFotoServicoForm(){
+  var box = $("svTranspFotoBox"); if(!box) return;
+  box.innerHTML = fotoTransportadorHTML(fotoTransportadorForm, ler("svTransportador"));
+}
+function comprimirFotoTransportador(arquivo){
+  return new Promise(function(res){
+    var url = URL.createObjectURL(arquivo);
+    var img = new Image();
+    img.onload = function(){
+      var lado = Math.min(img.width, img.height) || 1;
+      var sx = (img.width - lado) / 2, sy = (img.height - lado) / 2;
+      var cv = document.createElement("canvas"); cv.width = 320; cv.height = 320;
+      cv.getContext("2d").drawImage(img, sx, sy, lado, lado, 0, 0, 320, 320);
+      URL.revokeObjectURL(url);
+      res(cv.toDataURL("image/jpeg", 0.78));
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+function prefillTransportadorForm(){
+  var c = dados.config || {};
+  $("svTransportador").value = c.transportadorNome || "";
+  $("svPlacaMoto").value = c.transportadorPlaca || "";
+  $("svModeloMoto").value = c.moto || "";
+  fotoTransportadorForm = c.transportadorFoto || "";
+  renderFotoServicoForm();
+}
+document.addEventListener("DOMContentLoaded", function(){
+  try{ prefillTransportadorForm(); renderFotoPerfil(); }catch(e){}
+  ["svPlacaMoto","cfgPlacaMoto"].forEach(function(id){
+    var el = $(id); if(!el) return;
+    el.addEventListener("input", function(){ el.value = formatarPlaca(el.value); });
+  });
+  var cfgInput = $("cfgTranspFotoInput");
+  if(cfgInput){
+    $("cfgTranspFotoTrocar").addEventListener("click", function(){ cfgInput.click(); });
+    $("cfgTranspFotoRemover").addEventListener("click", function(){
+      dados.config.transportadorFoto = ""; configAlterada = true; salvar(); renderFotoPerfil();
+      aviso("Foto do transportador removida do perfil salvo.");
+    });
+    cfgInput.addEventListener("change", function(e){
+      var arq = e.target.files && e.target.files[0]; e.target.value = "";
+      if(!arq) return;
+      comprimirFotoTransportador(arq).then(function(dataUrl){
+        if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
+        dados.config.transportadorFoto = dataUrl; configAlterada = true; salvar(); renderFotoPerfil();
+        aviso("Foto do transportador salva neste aparelho.");
+      });
+    });
+  }
+  var svInput = $("svTranspFotoInput");
+  if(svInput){
+    $("svTranspFotoTrocar").addEventListener("click", function(){ svInput.click(); });
+    $("svTranspFotoSalva").addEventListener("click", function(){
+      fotoTransportadorForm = (dados.config||{}).transportadorFoto || "";
+      renderFotoServicoForm(); aviso("Usando a foto salva no perfil neste serviço.");
+    });
+    svInput.addEventListener("change", function(e){
+      var arq = e.target.files && e.target.files[0]; e.target.value = "";
+      if(!arq) return;
+      comprimirFotoTransportador(arq).then(function(dataUrl){
+        if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
+        fotoTransportadorForm = dataUrl; renderFotoServicoForm();
+        aviso("Foto trocada só neste serviço. A foto salva no perfil continua guardada.");
+      });
+    });
+  }
+});
+
 /* ---------- serviços ---------- */
 var pendenteDoc = null;
 function limparServico(){
@@ -1277,6 +1467,7 @@ function limparServico(){
   $("svValor").value = 0;
   $("svRecebido").value = 0;
   $("tituloServico").textContent = "Cadastrar serviço";
+  prefillTransportadorForm();
   midiasForm = [];
   midiasRemovidasForm = [];
   renderMidiasForm();
@@ -1300,6 +1491,26 @@ $("formServico").addEventListener("submit", function(e){
       valor: valor, recebido: recebido,
       status: ler("svStatus"), pagamento: ler("svPagamento"),
       obs: ler("svObs").trim(),
+      transportando: ler("svTransportando").trim(),
+      retirarCom: ler("svRetirarCom").trim(),
+      entregarPara: ler("svEntregarPara").trim(),
+      transportador: ler("svTransportador").trim(),
+      placaMoto: formatarPlaca(ler("svPlacaMoto")),
+      modeloMoto: ler("svModeloMoto").trim(),
+      transportadorFoto: fotoTransportadorForm || "",
+      recebidoPor: anterior ? (anterior.recebidoPor||"") : "",
+      recebidoDocTipo: anterior ? (anterior.recebidoDocTipo||"") : "",
+      recebidoDocNumero: anterior ? (anterior.recebidoDocNumero||"") : "",
+      entregueEm: anterior ? (anterior.entregueEm||"") : "",
+      assinaturaEntrega: anterior ? (anterior.assinaturaEntrega||"") : "",
+      fotoEntrega: anterior ? (anterior.fotoEntrega||"") : "",
+      fotoRetirada: anterior ? (anterior.fotoRetirada||"") : "",
+      retiradaEm: anterior ? (anterior.retiradaEm||"") : "",
+      retiradoCom: anterior ? (anterior.retiradoCom||"") : "",
+      videoEntrega: anterior ? (anterior.videoEntrega||null) : null,
+      videoThumb: anterior ? (anterior.videoThumb||"") : "",
+      fotosRetirada: anterior ? (anterior.fotosRetirada||[]) : [],
+      fotosEntrega: anterior ? (anterior.fotosEntrega||[]) : [],
       pedagio: anterior ? Number(anterior.pedagio||0) : (pendenteDoc ? pendenteDoc.pedagio : 0),
       adicional: anterior ? Number(anterior.adicional||0) : (pendenteDoc ? pendenteDoc.adicional : 0),
       adicionalChuva: anterior ? Number(anterior.adicionalChuva||0) : (pendenteDoc ? Number(pendenteDoc.adicionalChuva||0) : 0),
@@ -1321,6 +1532,9 @@ $("formServico").addEventListener("submit", function(e){
     if(!anterior && pendenteDoc) dados.seq = Math.max(dados.seq, pendenteDoc.numero + 1);
     var index = dados.servicos.findIndex(function(x){ return x.id === id; });
     if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
+    if(item.transportador) dados.config.transportadorNome = item.transportador;
+    if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
+    if(item.modeloMoto) dados.config.moto = item.modeloMoto;
     aplicarMidiasForm(item.id);
     salvar();
     if(item.acompCodigo) sincronizarAcomp(item, true);
@@ -1364,6 +1578,16 @@ function payloadAcomp(x){
     previsaoData: x.data || "",
     previsaoHora: x.hora || "",
     etapas: x.acompEtapas || {},
+    transportando: x.transportando || "",
+    transportador: x.transportador || "",
+    placaMoto: x.placaMoto || "",
+    modeloMoto: x.modeloMoto || "",
+    transportadorFoto: (x.transportadorFoto && x.transportadorFoto.length < 140000) ? x.transportadorFoto : "",
+    retirarCom: x.retirarCom || "",
+    entregarPara: x.entregarPara || "",
+    recebidoPor: x.recebidoPor || "",
+    entregueEm: x.entregueEm || "",
+    retiradaEm: x.retiradaEm || "",
     atualizadoEm: new Date().toISOString(),
     empresa: "Silverius Entregas & Diligências Empresariais",
     whatsapp: "5518998165086"
@@ -1403,6 +1627,297 @@ function enviarAcompWhats(x){
     : "https://wa.me/?text=" + encodeURIComponent(msg);
   window.open(url, "_blank");
 }
+function resumoEntrega(x){
+  var partes = [];
+  if(x.transportador || x.placaMoto || x.modeloMoto)
+    partes.push("Transportador: " + textoSeguro([x.transportador, x.modeloMoto, x.placaMoto ? "placa " + x.placaMoto : ""].filter(Boolean).join(" · ")));
+  if(x.transportando) partes.push("Transportando: " + textoSeguro(x.transportando));
+  if(x.retirarCom) partes.push("Retirar com: " + textoSeguro(x.retirarCom));
+  if(x.entregarPara) partes.push("Entregar para: " + textoSeguro(x.entregarPara));
+  if(x.obs) partes.push("Obs.: " + textoSeguro(x.obs));
+  return partes.length ? '<div class="entrega-resumo">' + partes.join("<br>") + '</div>' : "";
+}
+function documentoMascarado(tipo, numero){
+  var dig = String(numero||"").replace(/\D/g,"");
+  if(!tipo || !dig) return "";
+  if(tipo === "CPF" && dig.length >= 5) return "CPF ***.***." + dig.slice(6,9) + "-**";
+  if(dig.length >= 4) return tipo + " ***" + dig.slice(-3);
+  return tipo + " ***";
+}
+function cpfValido(numero){
+  var d = String(numero||"").replace(/\D/g,"");
+  if(d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for(var t=9;t<11;t++){
+    var soma=0;
+    for(var i=0;i<t;i++) soma += Number(d[i])*(t+1-i);
+    var resto = (soma*10)%11;
+    if(resto===10) resto=0;
+    if(resto !== Number(d[t])) return false;
+  }
+  return true;
+}
+function mascaraCpf(valor){
+  var d = String(valor||"").replace(/\D/g,"").slice(0,11);
+  if(d.length>9) return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6,9)+"-"+d.slice(9);
+  if(d.length>6) return d.slice(0,3)+"."+d.slice(3,6)+"."+d.slice(6);
+  if(d.length>3) return d.slice(0,3)+"."+d.slice(3);
+  return d;
+}
+function provaEntrega(x){
+  if(!x.entregueEm && !x.assinaturaEntrega && !x.fotoEntrega && !x.fotoRetirada && !x.videoEntrega) return "";
+  var quando = x.entregueEm ? new Date(x.entregueEm).toLocaleString("pt-BR") : "";
+  var h = '<div class="entrega-resumo"><b>Entregue' + (quando ? " em " + quando : "") +
+    (x.recebidoPor ? " · Recebido por " + textoSeguro(x.recebidoPor) : "") +
+    (documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero) ? " · " + documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero) : "") + '</b></div><div class="entrega-prova">';
+  if(x.assinaturaEntrega) h += '<figure><img src="' + x.assinaturaEntrega + '" alt="Assinatura de quem recebeu"><figcaption>Assinatura de quem recebeu</figcaption></figure>';
+  var fr = (x.fotosRetirada && x.fotosRetirada.length) ? x.fotosRetirada : (x.fotoRetirada ? [x.fotoRetirada] : []);
+  var fe = (x.fotosEntrega && x.fotosEntrega.length) ? x.fotosEntrega : (x.fotoEntrega ? [x.fotoEntrega] : []);
+  fr.forEach(function(src,i){ h += '<figure><img class="foto" src="' + src + '" alt="Foto da retirada"><figcaption>Foto da retirada ' + (i+1) + (x.retiradaEm ? " · " + new Date(x.retiradaEm).toLocaleString("pt-BR") : "") + '</figcaption></figure>'; });
+  fe.forEach(function(src,i){ h += '<figure><img class="foto" src="' + src + '" alt="Foto da entrega"><figcaption>Foto da entrega ' + (i+1) + '</figcaption></figure>'; });
+  if(x.videoThumb) h += '<figure><img class="foto" src="' + x.videoThumb + '" alt="Vídeo da entrega"><figcaption>Vídeo da entrega (guardado no aparelho)</figcaption></figure>';
+  h += '</div>';
+  h += '<div class="entrega-resumo">Fotos, assinatura e vídeo ficam guardados dentro do aplicativo, neste aparelho. Não estão na galeria até você baixar.</div>';
+  h += '<div class="btnrow">' +
+    (fr.length || fe.length ? '<button class="btn btn-dark" data-acao="fotos-baixar" data-id="' + x.id + '">Baixar fotos pra galeria/Downloads</button>' : '') +
+    (x.assinaturaEntrega ? '<button class="btn btn-dark" data-acao="assinatura-baixar" data-id="' + x.id + '">Baixar assinatura</button>' : '') + '</div>';
+  if(x.videoEntrega) h += '<div class="btnrow"><button class="btn btn-green" data-acao="video-enviar" data-id="' + x.id + '">Enviar vídeo no WhatsApp</button>' +
+    '<button class="btn btn-dark" data-acao="video-ver" data-id="' + x.id + '">Ver vídeo</button>' +
+    '<button class="btn btn-dark" data-acao="video-baixar" data-id="' + x.id + '">Baixar vídeo</button></div>';
+  return h;
+}
+/* confirmação de entrega: assinatura com o dedo + foto opcional + hora */
+var entregaAtual = null, assinaturaDesenhou = false, fotoEntregaTemp = "", videoEntregaTemp = null, videoThumbTemp = "", retiradaAtual = null, fotoRetiradaTemp = "", fotosRetiradaTemp = [], fotosEntregaTemp = [];
+function renderThumbsEtapa(id, lista){
+  var box = $(id); if(!box) return;
+  box.innerHTML = lista.map(function(src){
+    return '<img src="' + src + '" style="width:100px;height:100px;object-fit:cover;border-radius:10px">';
+  }).join("") + (lista.length ? '<div class="entrega-resumo">' + lista.length + ' de ' + LIMITE_FOTOS_ETAPA + ' fotos</div>' : "");
+}
+function abrirConfirmarRetirada(x){
+  retiradaAtual = x; fotosRetiradaTemp = (x.fotosRetirada && x.fotosRetirada.length) ? x.fotosRetirada.slice() : (x.fotoRetirada ? [x.fotoRetirada] : []); fotoRetiradaTemp = fotosRetiradaTemp[0] || "";
+  $("retiradaResumo").textContent = (x.cliente||"Cliente") + " · " + (x.origem||"") +
+    (x.transportando ? " · " + x.transportando : "");
+  $("retiradaHora").textContent = "Hora da retirada: " + new Date().toLocaleString("pt-BR");
+  $("retiradaCom").value = x.retiradoCom || x.retirarCom || "";
+  renderThumbsEtapa("retiradaFotoThumb", fotosRetiradaTemp);
+  $("modal-retirada").classList.add("show");
+}
+var LIMITE_FOTOS_ETAPA = 3, LIMITE_VIDEO_SEG = 30, LIMITE_VIDEO_MB = 25;
+function validarVideo(arq, depois){
+  if(!arq) return;
+  var tipoOk = !arq.type || arq.type.indexOf("video/") === 0 ||
+    /\.(mp4|webm|mov|3gp|mkv|avi)$/i.test(arq.name || "");
+  if(!tipoOk){ aviso("Esse arquivo não é vídeo. Grave ou escolha um vídeo MP4, WebM, MOV ou 3GP."); return; }
+  if(arq.size > LIMITE_VIDEO_MB*1024*1024){
+    aviso("Vídeo muito grande: " + (arq.size/1048576).toFixed(1) + " MB. O limite é " +
+      LIMITE_VIDEO_MB + " MB e " + LIMITE_VIDEO_SEG + " segundos. Grave um vídeo mais curto."); return;
+  }
+  var v = document.createElement("video"), url = URL.createObjectURL(arq), pronto = false;
+  function terminar(dur){ if(pronto) return; pronto = true; URL.revokeObjectURL(url);
+    if(dur && isFinite(dur) && dur > LIMITE_VIDEO_SEG + 1){
+      aviso("Vídeo muito longo: " + Math.round(dur) + " segundos. O limite é " +
+        LIMITE_VIDEO_SEG + " segundos. Grave um vídeo mais curto."); return;
+    }
+    depois(arq, dur || 0);
+  }
+  v.preload = "metadata"; v.muted = true; v.playsInline = true;
+  v.onloadedmetadata = function(){ terminar(v.duration); };
+  v.onerror = function(){ terminar(0); };
+  setTimeout(function(){ terminar(0); }, 4000);
+  v.src = url;
+}
+function baixarArquivo(blobOuDataUrl, nome){
+  var a = document.createElement("a");
+  a.href = typeof blobOuDataUrl === "string" ? blobOuDataUrl : URL.createObjectURL(blobOuDataUrl);
+  a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  aviso("Baixando " + nome + " pra galeria/Downloads do aparelho.");
+}
+function lerFotoReduzida(arq, depois){
+  var img = new Image(), url = URL.createObjectURL(arq);
+  img.onload = function(){
+    var escala = Math.min(1, 900 / Math.max(img.width, img.height));
+    var cv = document.createElement("canvas");
+    cv.width = Math.round(img.width*escala); cv.height = Math.round(img.height*escala);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url); depois(cv.toDataURL("image/jpeg", 0.72));
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); depois(""); };
+  img.src = url;
+}
+function enviarVideoWhats(x){
+  idbGet("blobs", "video-entrega-" + x.id).then(function(blob){
+    if(!blob){ aviso("Vídeo não encontrado neste aparelho."); return; }
+    var nome = (x.videoEntrega && x.videoEntrega.nome) || "video-entrega.mp4";
+    var arq = new File([blob], nome, {type: blob.type || "video/mp4"});
+    if(navigator.canShare && navigator.canShare({files:[arq]})){
+      navigator.share({files:[arq], title:"Vídeo da entrega",
+        text:"Vídeo da entrega · Silverius Entregas & Diligências Empresariais"}).catch(function(){});
+    } else {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = nome;
+      document.body.appendChild(a); a.click(); a.remove();
+      aviso("Vídeo baixado. Anexe ele na conversa do WhatsApp do cliente.");
+      var fone = String(x.telefone||"").replace(/\D/g,"");
+      if(fone.length === 10 || fone.length === 11) fone = "55" + fone;
+      if(fone.length >= 12) window.open("https://wa.me/" + fone + "?text=" +
+        encodeURIComponent("Segue o vídeo da entrega do seu serviço."), "_blank");
+    }
+  });
+}
+var videoAtualServico = null;
+function verVideoEntrega(x){
+  idbGet("blobs", "video-entrega-" + x.id).then(function(blob){
+    if(!blob){ aviso("Vídeo não encontrado neste aparelho."); return; }
+    videoAtualServico = x;
+    var player = $("videoPlayer");
+    if(player.dataset.url) URL.revokeObjectURL(player.dataset.url);
+    player.dataset.url = URL.createObjectURL(blob);
+    player.src = player.dataset.url;
+    $("modal-video").classList.add("show");
+    player.play().catch(function(){});
+  });
+}
+function baixarVideoEntrega(x){
+  idbGet("blobs", "video-entrega-" + x.id).then(function(blob){
+    if(!blob){ aviso("Vídeo não encontrado neste aparelho."); return; }
+    baixarArquivo(blob, (x.videoEntrega && x.videoEntrega.nome) || "video-entrega.mp4");
+  });
+}
+function abrirConfirmarEntrega(x){
+  entregaAtual = x; assinaturaDesenhou = false; fotosEntregaTemp = (x.fotosEntrega && x.fotosEntrega.length) ? x.fotosEntrega.slice() : (x.fotoEntrega ? [x.fotoEntrega] : []); fotoEntregaTemp = fotosEntregaTemp[0] || ""; renderThumbsEtapa("entregaFotoThumb", fotosEntregaTemp); videoEntregaTemp = null; videoThumbTemp = x.videoThumb || "";
+  $("entregaVideoThumb").innerHTML = x.videoEntrega ? '<div class="entrega-resumo">Vídeo já guardado neste aparelho.</div>' : "";
+  $("entregaResumo").textContent = (x.cliente||"Cliente") + " · " + (x.origem||"") + " → " + (x.destino||"") +
+    (x.transportando ? " · " + x.transportando : "");
+  $("entregaHora").textContent = "Hora da entrega: " + new Date().toLocaleString("pt-BR");
+  $("entregaRecebidoPor").value = x.recebidoPor || x.entregarPara || "";
+  $("entregaDocTipo").value = x.recebidoDocTipo || "";
+  $("entregaDocNumero").value = x.recebidoDocNumero || "";
+  $("entregaFotoThumb").innerHTML = fotoEntregaTemp ? '<img src="' + fotoEntregaTemp + '" style="width:110px;height:110px;object-fit:cover;border-radius:10px">' : "";
+  var c = $("assinaturaCanvas"), ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle = "#111"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  $("modal-entrega").classList.add("show");
+}
+(function(){
+  var c = null, desenhando = false, ultimo = null;
+  function pos(e){ var r = c.getBoundingClientRect();
+    return { x:(e.clientX-r.left)*c.width/r.width, y:(e.clientY-r.top)*c.height/r.height }; }
+  document.addEventListener("DOMContentLoaded", function(){});
+  window.addEventListener("load", function(){
+    c = $("assinaturaCanvas"); if(!c) return;
+    c.addEventListener("pointerdown", function(e){ desenhando = true; ultimo = pos(e); c.setPointerCapture(e.pointerId); e.preventDefault(); });
+    c.addEventListener("pointermove", function(e){ if(!desenhando) return; var p = pos(e), ctx = c.getContext("2d");
+      ctx.beginPath(); ctx.moveTo(ultimo.x, ultimo.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ultimo = p; assinaturaDesenhou = true; e.preventDefault(); });
+    ["pointerup","pointercancel"].forEach(function(ev){ c.addEventListener(ev, function(){ desenhando = false; }); });
+    $("entregaDocNumero").addEventListener("input", function(e){
+      if($("entregaDocTipo").value === "CPF") e.target.value = mascaraCpf(e.target.value);
+    });
+    $("entregaDocTipo").addEventListener("change", function(){
+      if(this.value === "CPF") $("entregaDocNumero").value = mascaraCpf($("entregaDocNumero").value);
+    });
+    $("assinaturaLimpar").addEventListener("click", function(){ var ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height); assinaturaDesenhou = false; });
+    $("entregaCancelar").addEventListener("click", function(){ $("modal-entrega").classList.remove("show"); entregaAtual = null; });
+    $("entregaFotoInput").addEventListener("change", function(e){
+      var arquivos = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
+      arquivos.forEach(function(arq){
+        if(fotosEntregaTemp.length >= LIMITE_FOTOS_ETAPA){
+          aviso("Limite de " + LIMITE_FOTOS_ETAPA + " fotos na entrega."); return; }
+        lerFotoReduzida(arq, function(dataUrl){
+          if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
+          if(fotosEntregaTemp.length >= LIMITE_FOTOS_ETAPA) return;
+          fotosEntregaTemp.push(dataUrl); fotoEntregaTemp = fotosEntregaTemp[0];
+          renderThumbsEtapa("entregaFotoThumb", fotosEntregaTemp);
+        });
+      });
+    });
+    $("videoFechar").addEventListener("click", function(){
+      var player = $("videoPlayer"); player.pause(); player.removeAttribute("src"); player.load();
+      $("modal-video").classList.remove("show");
+    });
+    $("videoBaixar").addEventListener("click", function(){ if(videoAtualServico) baixarVideoEntrega(videoAtualServico); });
+    $("retiradaCancelar").addEventListener("click", function(){ $("modal-retirada").classList.remove("show"); retiradaAtual = null; });
+    $("retiradaFotoInput").addEventListener("change", function(e){
+      var arquivos = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
+      arquivos.forEach(function(arq){
+        if(fotosRetiradaTemp.length >= LIMITE_FOTOS_ETAPA){
+          aviso("Limite de " + LIMITE_FOTOS_ETAPA + " fotos na retirada."); return; }
+        lerFotoReduzida(arq, function(dataUrl){
+          if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
+          if(fotosRetiradaTemp.length >= LIMITE_FOTOS_ETAPA) return;
+          fotosRetiradaTemp.push(dataUrl); fotoRetiradaTemp = fotosRetiradaTemp[0];
+          renderThumbsEtapa("retiradaFotoThumb", fotosRetiradaTemp);
+        });
+      });
+    });
+    $("retiradaConfirmar").addEventListener("click", function(){
+      var x = retiradaAtual; if(!x) return;
+      x.retiradoCom = $("retiradaCom").value.trim();
+      x.fotosRetirada = fotosRetiradaTemp.slice(0, LIMITE_FOTOS_ETAPA); x.fotoRetirada = x.fotosRetirada[0] || "";
+      x.retiradaEm = new Date().toISOString();
+      x.acompEtapa = "coletado";
+      x.acompEtapas = x.acompEtapas || {}; x.acompEtapas.coletado = x.retiradaEm;
+      $("modal-retirada").classList.remove("show"); retiradaAtual = null;
+      salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
+      aviso("Retirada confirmada com foto e hora. Etapa: Coletado.");
+    });
+    $("entregaVideoInput").addEventListener("change", function(e){
+      var arq = e.target.files && e.target.files[0]; e.target.value = ""; if(!arq) return;
+      validarVideo(arq, function(arqOk, duracao){
+      videoEntregaTemp = arqOk; videoEntregaTemp._duracao = duracao; arq = arqOk;
+      var v = document.createElement("video"), url = URL.createObjectURL(arq);
+      v.muted = true; v.playsInline = true; v.src = url;
+      v.addEventListener("loadeddata", function(){ try{ v.currentTime = Math.min(0.5, (v.duration||1)/2); }catch(err){} });
+      v.addEventListener("seeked", function(){
+        var cv = document.createElement("canvas");
+        var escala = Math.min(1, 640 / Math.max(v.videoWidth||640, v.videoHeight||360));
+        cv.width = Math.round((v.videoWidth||640)*escala); cv.height = Math.round((v.videoHeight||360)*escala);
+        cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+        videoThumbTemp = cv.toDataURL("image/jpeg", 0.72);
+        $("entregaVideoThumb").innerHTML = '<img src="' + videoThumbTemp + '" style="width:160px;height:100px;object-fit:cover;border-radius:10px"><div class="entrega-resumo">Vídeo curto anexado. Ele fica no aparelho e vai separado no WhatsApp, não entra no PDF.</div>';
+        URL.revokeObjectURL(url);
+      });
+      v.addEventListener("error", function(){
+        $("entregaVideoThumb").innerHTML = '<div class="entrega-resumo">Vídeo anexado (' +
+          (arq.size/1048576).toFixed(1) + ' MB). Ele fica dentro do aplicativo, neste aparelho, e vai separado no WhatsApp.</div>';
+      });
+      aviso("Vídeo anexado: " + (arq.size/1048576).toFixed(1) + " MB" +
+        (duracao ? ", " + Math.round(duracao) + " segundos" : "") + ".");
+      });
+    });
+    $("entregaConfirmar").addEventListener("click", function(){
+      var x = entregaAtual; if(!x) return;
+      var nome = $("entregaRecebidoPor").value.trim();
+      if(!nome){ aviso("Escreva o nome de quem recebeu."); return; }
+      var docTipo = $("entregaDocTipo").value;
+      var docNumero = $("entregaDocNumero").value.trim();
+      if(docNumero && !docTipo){ aviso("Escolha se o documento é RG ou CPF, ou apague o número."); return; }
+      if(docTipo === "CPF" && docNumero && !cpfValido(docNumero)){
+        aviso("Esse CPF parece incompleto ou inválido. Confira ou deixe o documento em branco, ele é opcional."); return;
+      }
+      x.recebidoPor = nome;
+      x.recebidoDocTipo = docNumero ? docTipo : "";
+      x.recebidoDocNumero = docNumero;
+      x.entregueEm = new Date().toISOString();
+      if(assinaturaDesenhou) x.assinaturaEntrega = c.toDataURL("image/png");
+      x.fotosEntrega = fotosEntregaTemp.slice(0, LIMITE_FOTOS_ETAPA); x.fotoEntrega = x.fotosEntrega[0] || "";
+      if(videoEntregaTemp){
+        idbSet("blobs", "video-entrega-" + x.id, videoEntregaTemp);
+        x.videoEntrega = { nome: videoEntregaTemp.name || "video-entrega.mp4",
+          tamanho: videoEntregaTemp.size, duracao: videoEntregaTemp._duracao || 0, em: new Date().toISOString() };
+        if(videoThumbTemp) x.videoThumb = videoThumbTemp;
+      }
+      x.acompEtapa = "entregue";
+      x.acompEtapas = x.acompEtapas || {};
+      x.acompEtapas.entregue = x.entregueEm;
+      if(x.status === "Agendado" || x.status === "Em andamento") x.status = "Concluído";
+      $("modal-entrega").classList.remove("show"); entregaAtual = null;
+      salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
+      aviso("Entrega confirmada com assinatura e hora. Saiu do Serviço ativo e continua no Histórico.");
+    });
+  });
+})();
 function blocoAcomp(x){
   var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   if(!x.acompCodigo){
@@ -1423,6 +1938,86 @@ function blocoAcomp(x){
     '</div>';
 }
 
+
+/* ---------- serviço ativo (tela principal) ---------- */
+function servicosAtivos(){
+  return (dados.servicos||[]).filter(function(x){
+    return (x.status === "Agendado" || x.status === "Em andamento") && (x.acompEtapa||"recebido") !== "entregue";
+  }).sort(function(a,b){ return ((a.data||"")+(a.hora||"")).localeCompare((b.data||"")+(b.hora||"")); });
+}
+function ativoMinimizado(){
+  try{ return localStorage.getItem("r1_servico_ativo_min") === "1"; }catch(e){ return false; }
+}
+function definirAtivoMinimizado(min){
+  try{ localStorage.setItem("r1_servico_ativo_min", min ? "1" : "0"); }catch(e){}
+  renderServicoAtivo();
+}
+function renderServicoAtivo(){
+  var box = $("servicoAtivo"); if(!box) return;
+  var ativos = servicosAtivos();
+  if(!ativos.length){ box.innerHTML = ""; return; }
+  var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  if(ativoMinimizado()){
+    var resumo = ativos.map(function(x){ return textoSeguro((x.cliente||"Cliente").split(" ")[0]) + ": " + ACOMP_ROTULOS[x.acompEtapa||"recebido"]; }).join(" · ");
+    box.innerHTML = '<button type="button" class="ativo-faixa" data-acao="ativo-expandir" aria-label="Expandir Serviço ativo"><span class="ativo-ponto"></span>'+pin+
+      '<span class="ativo-faixa-txt"><b>Serviço ativo ('+ativos.length+')</b><br>'+resumo+'</span>'+
+      '<span class="ativo-expandir">Expandir</span></button>';
+    return;
+  }
+  box.innerHTML = '<div class="ativo-box"><div class="ativo-tit"><span class="ativo-ponto"></span>'+pin+'Serviço ativo'+(ativos.length>1?' ('+ativos.length+')':'')+
+    '<button type="button" class="ativo-minimizar" data-acao="ativo-minimizar" aria-label="Minimizar Serviço ativo">Minimizar</button></div>'+
+    '<div class="ativo-sub">Toque na etapa conforme o serviço anda. Cada cliente tem seu link próprio e acompanha só o dele.</div>'+
+    ativos.map(function(x){
+      var atual = x.acompEtapa || "recebido";
+      return '<div class="ativo-item">'+
+        '<div class="ativo-cliente">'+textoSeguro(x.cliente||"Sem cliente")+'</div>'+
+        '<div class="ativo-rota">'+textoSeguro(x.origem||"Origem")+' → '+textoSeguro(x.destino||"Destino")+'</div>'+
+        '<small>'+fmtData(x.data)+' '+textoSeguro(x.hora||"")+' · '+textoSeguro(x.tipo||"")+'</small><br>'+
+        ((x.transportador || x.placaMoto || x.modeloMoto || x.transportadorFoto)
+          ? '<div class="transp-linha">'+fotoTransportadorHTML(x.transportadorFoto||"", x.transportador||"")+
+            '<div><div class="transp-nome">'+textoSeguro(x.transportador||"Transportador")+'</div>'+
+            '<div class="transp-detalhe">'+textoSeguro([x.modeloMoto, x.placaMoto ? "Placa " + x.placaMoto : ""].filter(Boolean).join(" · "))+'</div></div></div>' : '')+
+        '<span class="ativo-etapa-atual">Etapa atual: '+ACOMP_ROTULOS[atual]+
+          (x.acompEtapas && x.acompEtapas[atual] ? ' · ' + new Date(x.acompEtapas[atual]).toLocaleString("pt-BR") : '')+'</span>'+
+        ((x.acompEtapas && (x.acompEtapas.recebido || x.acompEtapas.coletado || x.acompEtapas.saiu))
+          ? '<div class="entrega-resumo">'+ACOMP_ETAPAS.filter(function(e){ return x.acompEtapas[e]; })
+              .map(function(e){ return ACOMP_ROTULOS[e] + " " + new Date(x.acompEtapas[e]).toLocaleString("pt-BR"); }).join(" · ")+'</div>' : '')+
+        resumoEntrega(x) +
+        blocoAcomp(x)+'</div>';
+    }).join("")+'</div>';
+}
+$("servicoAtivo").addEventListener("click", function(e){
+  var b = e.target.closest("[data-acao]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-acao");
+  if(acao === "ativo-minimizar"){ definirAtivoMinimizado(true); return; }
+  if(acao === "ativo-expandir"){ definirAtivoMinimizado(false); return; }
+  var x = null;
+  dados.servicos.forEach(function(s){ if(s.id === id) x = s; });
+  if(!x) return;
+  if(acao === "acomp-criar"){
+    x.acompCodigo = gerarCodigoAcomp(); x.acompEtapa = "recebido";
+    x.acompEtapas = {recebido: new Date().toISOString()};
+    salvar(); sincronizarAcomp(x, true); aviso("Acompanhamento criado. Envie o link pro cliente.");
+  }
+  if(acao === "acomp-etapa"){
+    var etapa = b.getAttribute("data-etapa");
+    if(etapa === "coletado"){ abrirConfirmarRetirada(x); return; }
+    if(etapa === "entregue" && (x.acompEtapa||"recebido") !== "entregue"){ abrirConfirmarEntrega(x); return; }
+    x.acompEtapa = etapa;
+    x.acompEtapas = x.acompEtapas || {};
+    if(!x.acompEtapas[etapa]) x.acompEtapas[etapa] = new Date().toISOString();
+    salvar(); sincronizarAcomp(x, false);
+    aviso(etapa === "entregue" ? "Entregue. Saiu do Serviço ativo e continua no Histórico." : "Etapa atualizada: " + ACOMP_ROTULOS[etapa]);
+  }
+  if(acao === "acomp-enviar") enviarAcompWhats(x);
+  if(acao === "acomp-copiar"){
+    var link = linkAcomp(x);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){ aviso("Link de acompanhamento copiado."); }, function(){ aviso(link); });
+    } else aviso(link);
+  }
+});
+
 function renderServicos(){
   var busca = (ler("buscaServico")||"").toLowerCase();
   var lista = dados.servicos.slice()
@@ -1442,7 +2037,7 @@ function renderServicos(){
       '<div class="btnrow">'+
         '<button class="btn btn-dark" data-acao="editar" data-id="'+x.id+'">Editar</button>'+
         '<button class="btn btn-danger" data-acao="excluir" data-id="'+x.id+'">Excluir</button>'+
-      '</div>'+ blocoAcomp(x) +'</div>';
+      '</div>'+ resumoEntrega(x) + provaEntrega(x) + blocoAcomp(x) +'</div>';
   }).join("") : '<div class="empty">Nenhum serviço encontrado.</div>';
 }
 $("buscaServico").addEventListener("input", renderServicos);
@@ -1464,6 +2059,8 @@ $("listaServicos").addEventListener("click", function(e){
   }
   if(acao === "acomp-etapa" && x){
     var etapa = b.getAttribute("data-etapa");
+    if(etapa === "coletado"){ abrirConfirmarRetirada(x); return; }
+    if(etapa === "entregue" && (x.acompEtapa||"recebido") !== "entregue"){ abrirConfirmarEntrega(x); return; }
     x.acompEtapa = etapa;
     x.acompEtapas = x.acompEtapas || {};
     if(!x.acompEtapas[etapa]) x.acompEtapas[etapa] = new Date().toISOString();
@@ -1477,14 +2074,31 @@ $("listaServicos").addEventListener("click", function(e){
       navigator.clipboard.writeText(link).then(function(){ aviso("Link de acompanhamento copiado."); }, function(){ aviso(link); });
     } else aviso(link);
   }
+  if(acao === "video-enviar" && x) enviarVideoWhats(x);
+  if(acao === "video-baixar" && x) baixarVideoEntrega(x);
+  if(acao === "fotos-baixar" && x){
+    ((x.fotosRetirada||[]).concat(x.fotoRetirada && !(x.fotosRetirada||[]).length ? [x.fotoRetirada] : []))
+      .forEach(function(src,i){ setTimeout(function(){ baixarArquivo(src, "foto-retirada-" + (i+1) + ".jpg"); }, i*400); });
+    ((x.fotosEntrega||[]).concat(x.fotoEntrega && !(x.fotosEntrega||[]).length ? [x.fotoEntrega] : []))
+      .forEach(function(src,i){ setTimeout(function(){ baixarArquivo(src, "foto-entrega-" + (i+1) + ".jpg"); }, 1200 + i*400); });
+  }
+  if(acao === "assinatura-baixar" && x && x.assinaturaEntrega) baixarArquivo(x.assinaturaEntrega, "assinatura-entrega.png");
+  if(acao === "video-ver" && x) verVideoEntrega(x);
   if(acao === "doc" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("documento"); renderDocumento(); }
   if(acao === "interno" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("interno"); renderInterno(); }
 });
 function editarServico(x){
   var mapa = { servicoId:"id", svData:"data", svHora:"hora", svTipo:"tipo", svCliente:"cliente",
     svTelefone:"telefone", svOrigem:"origem", svDestino:"destino", svKmPrev:"kmPrev", svKmReal:"kmReal",
-    svValor:"valor", svRecebido:"recebido", svStatus:"status", svPagamento:"pagamento", svObs:"obs" };
+    svValor:"valor", svRecebido:"recebido", svStatus:"status", svPagamento:"pagamento", svObs:"obs",
+    svTransportando:"transportando", svRetirarCom:"retirarCom", svEntregarPara:"entregarPara",
+    svTransportador:"transportador", svPlacaMoto:"placaMoto", svModeloMoto:"modeloMoto" };
   Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
+  if(!$("svTransportador").value) $("svTransportador").value = (dados.config||{}).transportadorNome || "";
+  if(!$("svPlacaMoto").value) $("svPlacaMoto").value = (dados.config||{}).transportadorPlaca || "";
+  if(!$("svModeloMoto").value) $("svModeloMoto").value = (dados.config||{}).moto || "";
+  fotoTransportadorForm = x.transportadorFoto || (dados.config||{}).transportadorFoto || "";
+  renderFotoServicoForm();
   $("tituloServico").textContent = "Editar serviço";
   carregarMidiasForm(x.id);
   ir("servicos");
@@ -1666,7 +2280,16 @@ function docDeServico(x){
     distancia: c.km, frete: Number(x.valor||0) - pedagio - adicional - adicionalChuva,
     pedagio: pedagio, adicional: adicional, total: Number(x.valor||0),
     chuvaModo: x.chuvaModo || "none", chuvaPct: Number(x.chuvaPct||0), chuvaMinimo: Number(x.chuvaMinimo||0), adicionalChuva: adicionalChuva,
-    custos: c, servicoId: x.id
+    custos: c, servicoId: x.id,
+    transportando: x.transportando||"", retirarCom: x.retirarCom||"", entregarPara: x.entregarPara||"",
+    transportador: x.transportador||"", placaMoto: x.placaMoto||"", modeloMoto: x.modeloMoto||"", transportadorFoto: x.transportadorFoto||"",
+    recebidoPor: x.recebidoPor||"", entregueEm: x.entregueEm||"",
+    recebidoDocTipo: x.recebidoDocTipo||"", recebidoDocNumero: x.recebidoDocNumero||"",
+    acompEtapas: x.acompEtapas||{},
+    assinaturaEntrega: x.assinaturaEntrega||"", fotoEntrega: x.fotoEntrega||"",
+    fotoRetirada: x.fotoRetirada||"", retiradaEm: x.retiradaEm||"", retiradoCom: x.retiradoCom||"",
+    videoEntrega: x.videoEntrega||null, videoThumb: x.videoThumb||"",
+    fotosRetirada: x.fotosRetirada||[], fotosEntrega: x.fotosEntrega||[]
   };
 }
 function docDoOrcamento(){
@@ -1682,7 +2305,9 @@ function docDoOrcamento(){
     distancia: v.kmCobrados, frete: v.frete,
     pedagio: v.pedagio, adicional: v.adicional, total: v.total,
     chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo, adicionalChuva: v.adicionalChuva,
-    custos: c, servicoId: null
+    custos: c, servicoId: null,
+    transportador: (dados.config||{}).transportadorNome||"", placaMoto: (dados.config||{}).transportadorPlaca||"",
+    modeloMoto: (dados.config||{}).moto||"", transportadorFoto: (dados.config||{}).transportadorFoto||""
   };
 }
 function textoOrcamento(d){
@@ -2006,7 +2631,29 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     ctx.fillStyle = "#111"; ctx.font = pdfFonte(46, 700);
     linhasServ.forEach(function(l, i){ ctx.fillText(l, x + 8, y + 46 + i*56); });
   }
-  y += linhasServ.length*56 + 16 + 22;
+  y += linhasServ.length*56 + 16;
+  if(d.transportador || d.placaMoto || d.modeloMoto || d._imgTransportador){
+    if(d._imgTransportador){
+      if(desenhar){
+        ctx.save(); ctx.beginPath(); ctx.arc(x + 8 + 70, y + 70, 70, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+        ctx.drawImage(d._imgTransportador, x + 8, y, 140, 140); ctx.restore();
+        ctx.beginPath(); ctx.arc(x + 8 + 70, y + 70, 70, 0, Math.PI*2);
+        ctx.lineWidth = 6; ctx.strokeStyle = "#d90429"; ctx.stroke();
+      }
+      var tx = x + 8 + 168, tw = w - 16 - 168, ty = y;
+      ty += pdfCampo(ctx, tx, ty, tw, "Transportador", d.transportador || "—", "#6b7280", "#111", desenhar);
+      if(d.modeloMoto) ty += pdfCampo(ctx, tx, ty, tw, "Moto", d.modeloMoto, "#6b7280", "#111", desenhar);
+      if(d.placaMoto) ty += pdfCampo(ctx, tx, ty, tw, "Placa", d.placaMoto, "#6b7280", "#111", desenhar);
+      y += Math.max(140, ty - y) + 18;
+    } else {
+      if(d.transportador) y += pdfCampo(ctx, x + 8, y, w - 16, "Transportador", d.transportador, "#6b7280", "#111", desenhar);
+      if(d.modeloMoto || d.placaMoto) y += pdfCampo(ctx, x + 8, y, w - 16, "Moto", [d.modeloMoto, d.placaMoto ? "placa " + d.placaMoto : ""].filter(Boolean).join(" · "), "#6b7280", "#111", desenhar);
+    }
+  }
+  if(d.transportando) y += pdfCampo(ctx, x + 8, y, w - 16, "O que foi transportado", d.transportando, "#6b7280", "#111", desenhar);
+  if(d.retirarCom || d.retiradoCom) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirar com", d.retiradoCom || d.retirarCom, "#6b7280", "#111", desenhar);
+  if(d.entregarPara) y += pdfCampo(ctx, x + 8, y, w - 16, "Entregar para", d.entregarPara, "#6b7280", "#111", desenhar);
+  y += 22;
   y += pdfFaixa(ctx, y, "Valores do Serviço", desenhar);
   y += pdfLinhaValor(ctx, x + 8, y, w - 16, "Frete", dinheiro(d.frete), "#374151", "#111", "#e5e7eb", desenhar);
   if(Number(d.adicionalChuva||0) > 0)
@@ -2028,6 +2675,46 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     y += pdfFaixa(ctx, y, "Fotos do serviço", desenhar);
     if(desenhar) pdfDesenharFotos(ctx, y, fotos);
     y += pdfFotosAltura(fotos.length) + 28;
+  }
+  if(d.retiradaEm || d.entregueEm || d._imgAssinatura || d._imgFotoRetirada || d._imgFotoEntrega || d.videoEntrega){
+    y += pdfFaixa(ctx, y, "Comprovante de Retirada e Entrega", desenhar);
+    if(d.retiradaEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirada", new Date(d.retiradaEm).toLocaleString("pt-BR") + (d.retiradoCom ? " · com " + d.retiradoCom : ""), "#6b7280", "#111", desenhar);
+    if(d.entregueEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Entrega", new Date(d.entregueEm).toLocaleString("pt-BR") + (d.recebidoPor ? " · recebido por " + d.recebidoPor : ""), "#6b7280", "#111", desenhar);
+    if(documentoMascarado(d.recebidoDocTipo, d.recebidoDocNumero))
+      y += pdfCampo(ctx, x + 8, y, w - 16, "Documento de quem recebeu", documentoMascarado(d.recebidoDocTipo, d.recebidoDocNumero), "#6b7280", "#111", desenhar);
+    var etapasPdf = [];
+    if(d.acompEtapas && d.acompEtapas.recebido) etapasPdf.push("Recebido " + new Date(d.acompEtapas.recebido).toLocaleString("pt-BR"));
+    if(d.acompEtapas && d.acompEtapas.coletado) etapasPdf.push("Coletado " + new Date(d.acompEtapas.coletado).toLocaleString("pt-BR"));
+    if(d.acompEtapas && d.acompEtapas.saiu) etapasPdf.push("Saiu para entrega " + new Date(d.acompEtapas.saiu).toLocaleString("pt-BR"));
+    if(d.acompEtapas && d.acompEtapas.entregue) etapasPdf.push("Entregue " + new Date(d.acompEtapas.entregue).toLocaleString("pt-BR"));
+    if(etapasPdf.length) y += pdfCampo(ctx, x + 8, y, w - 16, "Etapas", etapasPdf.join(" · "), "#6b7280", "#111", desenhar);
+    var provas = [];
+    (d._imgsFotoRetirada||[]).forEach(function(img,i){ provas.push({img:img, rot:"Foto da retirada " + (i+1)}); });
+    (d._imgsFotoEntrega||[]).forEach(function(img,i){ provas.push({img:img, rot:"Foto da entrega " + (i+1)}); });
+    if(d._imgAssinatura) provas.push({img:d._imgAssinatura, rot:"Assinatura de quem recebeu"});
+    if(d._imgVideoThumb) provas.push({img:d._imgVideoThumb, rot:"Vídeo da entrega (enviado separado no WhatsApp)"});
+    if(provas.length){
+      var cols = Math.min(4, provas.length);
+      var larg = (w - 16 - (cols-1)*24) / cols, alt = Math.min(360, larg*0.78);
+      var linhasP = Math.ceil(provas.length / cols);
+      if(desenhar) provas.forEach(function(it, i){
+        var ix = x + 8 + (i % cols)*(larg+24), iy = y + Math.floor(i / cols)*(alt + 122);
+        ctx.fillStyle = "#f8fafc"; pdfRR(ctx, ix, iy, larg, alt, 16); ctx.fill();
+        ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 2; pdfRR(ctx, ix, iy, larg, alt, 16); ctx.stroke();
+        var esc = Math.min(larg/it.img.width, alt/it.img.height);
+        var iw = it.img.width*esc, ih = it.img.height*esc;
+        ctx.drawImage(it.img, ix+(larg-iw)/2, iy+(alt-ih)/2, iw, ih);
+        ctx.fillStyle = "#374151"; ctx.font = pdfFonte(32, 700); ctx.textAlign = "center";
+        pdfQuebrar(ctx, it.rot, larg).slice(0,2).forEach(function(l, li){ ctx.fillText(l, ix + larg/2, iy + alt + 42 + li*40); });
+      });
+      y += linhasP*(alt + 122) + 18;
+    }
+    if(d.videoEntrega && !d._imgVideoThumb){
+      if(desenhar){ ctx.fillStyle = "#374151"; ctx.font = pdfFonte(38, 600); ctx.textAlign = "left";
+        ctx.fillText("Vídeo da entrega guardado e enviado separado no WhatsApp.", x + 8, y + 40); }
+      y += 64;
+    }
+    y += 10;
   }
   if(desenhar){
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
@@ -2086,6 +2773,32 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
     yy += pdfCampo(ctx2, cx, yy, cw, "Origem", d.origem || "—", "#a8a29e", "#fff", des);
     yy += pdfCampo(ctx2, cx, yy, cw, "Destino", d.destino || "—", "#a8a29e", "#fff", des);
     yy += pdfCampo(ctx2, cx, yy, cw, "Distância", c.km + " km", "#a8a29e", "#fff", des);
+    if(d.transportador) yy += pdfCampo(ctx2, cx, yy, cw, "Transportador", d.transportador, "#a8a29e", "#fff", des);
+    if(d.modeloMoto || d.placaMoto) yy += pdfCampo(ctx2, cx, yy, cw, "Moto", [d.modeloMoto, d.placaMoto ? "placa " + d.placaMoto : ""].filter(Boolean).join(" · "), "#a8a29e", "#fff", des);
+    if(d._imgTransportador){
+      if(des){
+        ctx2.save(); ctx2.beginPath(); ctx2.arc(cx + 55, yy + 55, 55, 0, Math.PI*2); ctx2.closePath(); ctx2.clip();
+        ctx2.drawImage(d._imgTransportador, cx, yy, 110, 110); ctx2.restore();
+        ctx2.beginPath(); ctx2.arc(cx + 55, yy + 55, 55, 0, Math.PI*2);
+        ctx2.lineWidth = 5; ctx2.strokeStyle = "#d90429"; ctx2.stroke();
+        ctx2.fillStyle = "#a8a29e"; ctx2.font = pdfFonte(36, 600); ctx2.textAlign = "left";
+        ctx2.fillText("Foto do transportador", cx + 132, yy + 66);
+      }
+      yy += 128;
+    }
+    if(d.acompEtapas && (d.acompEtapas.recebido || d.acompEtapas.coletado || d.acompEtapas.saiu || d.acompEtapas.entregue)){
+      var etInt = [];
+      [["recebido","Recebido"],["coletado","Coletado"],["saiu","Saiu para entrega"],["entregue","Entregue"]].forEach(function(p){
+        if(d.acompEtapas[p[0]]) etInt.push(p[1] + " " + new Date(d.acompEtapas[p[0]]).toLocaleString("pt-BR"));
+      });
+      yy += pdfCampo(ctx2, cx, yy, cw, "Etapas (data e hora)", etInt.join(" · "), "#a8a29e", "#fff", des);
+    }
+    if(d.transportando) yy += pdfCampo(ctx2, cx, yy, cw, "Transportando", d.transportando, "#a8a29e", "#fff", des);
+    if(d.retirarCom) yy += pdfCampo(ctx2, cx, yy, cw, "Retirar com", d.retirarCom, "#a8a29e", "#fff", des);
+    if(d.entregarPara) yy += pdfCampo(ctx2, cx, yy, cw, "Entregar para", d.entregarPara, "#a8a29e", "#fff", des);
+    if(d.entregueEm) yy += pdfCampo(ctx2, cx, yy, cw, "Entregue em", new Date(d.entregueEm).toLocaleString("pt-BR"), "#a8a29e", "#fff", des);
+    if(d.recebidoPor) yy += pdfCampo(ctx2, cx, yy, cw, "Recebido por", d.recebidoPor, "#a8a29e", "#fff", des);
+    if(d.recebidoDocTipo && d.recebidoDocNumero) yy += pdfCampo(ctx2, cx, yy, cw, "Documento de quem recebeu", d.recebidoDocTipo + " " + d.recebidoDocNumero, "#a8a29e", "#fff", des);
     return yy - cy;
   }, desenhar);
   y += pdfCardInterno(ctx, y, "Custos Estimados", function(ctx2, cx, cy, cw, des){
@@ -2131,6 +2844,26 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
     yy += 154;
     return yy - cy;
   }, desenhar);
+  if(d._imgAssinatura || d._imgFotoEntrega || d._imgFotoRetirada || d._imgVideoThumb){
+    y += pdfCardInterno(ctx, y, "Prova de Entrega", function(ctx2, cx, cy, cw, des){
+      var imgs = [];
+      if(d._imgFotoRetirada) imgs.push({img:d._imgFotoRetirada, rot:"Foto da retirada"});
+      if(d._imgFotoEntrega) imgs.push({img:d._imgFotoEntrega, rot:"Foto da entrega"});
+      if(d._imgAssinatura) imgs.push({img:d._imgAssinatura, rot:"Assinatura de quem recebeu"});
+      if(d._imgVideoThumb) imgs.push({img:d._imgVideoThumb, rot:"Vídeo da entrega"});
+      var larg = (cw - (imgs.length-1)*24) / imgs.length, alt = 300;
+      if(des) imgs.forEach(function(it, i){
+        var ix = cx + i*(larg+24);
+        ctx2.fillStyle = "#fff"; pdfRR(ctx2, ix, cy, larg, alt, 16); ctx2.fill();
+        var esc = Math.min(larg/it.img.width, alt/it.img.height);
+        var iw = it.img.width*esc, ih = it.img.height*esc;
+        ctx2.drawImage(it.img, ix+(larg-iw)/2, cy+(alt-ih)/2, iw, ih);
+        ctx2.fillStyle = "#a8a29e"; ctx2.font = pdfFonte(34, 600); ctx2.textAlign = "center";
+        ctx2.fillText(it.rot, ix + larg/2, cy + alt + 44);
+      });
+      return alt + 60;
+    }, desenhar);
+  }
   if(desenhar){
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#f87171"; ctx.font = pdfFonte(42, 700);
@@ -2229,10 +2962,21 @@ function gerarPdfComprovante(interno){
   if(!docAtual) return;
   var d = docAtual;
   aviso("Gerando PDF...");
-  var promessas = [pdfCarregarImagem("logo-r1.png")];
-  promessas.push(interno ? Promise.resolve([]) : pdfCarregarFotos(d));
+  var promessas = [pdfCarregarImagem("logo-r1.png"), pdfCarregarImagem(d.transportadorFoto || (dados.config||{}).transportadorFoto || "")];
+  promessas.push(interno ? Promise.all([pdfCarregarImagem(d.assinaturaEntrega), pdfCarregarImagem(d.fotoEntrega),
+        pdfCarregarImagem(d.fotoRetirada), pdfCarregarImagem(d.videoThumb)])
+                         : Promise.all([pdfCarregarFotos(d), pdfCarregarImagem(d.assinaturaEntrega),
+        Promise.all((d.fotosRetirada&&d.fotosRetirada.length?d.fotosRetirada:[d.fotoRetirada]).filter(Boolean).map(pdfCarregarImagem)),
+        Promise.all((d.fotosEntrega&&d.fotosEntrega.length?d.fotosEntrega:[d.fotoEntrega]).filter(Boolean).map(pdfCarregarImagem)),
+        pdfCarregarImagem(d.videoThumb)]));
   Promise.all(promessas).then(function(r){
-    var logo = r[0], fotos = r[1];
+    var logo = r[0], fotos = r[2]; d._imgTransportador = r[1];
+    if(interno){ d._imgAssinatura = fotos[0]; d._imgFotoEntrega = fotos[1];
+      d._imgFotoRetirada = fotos[2]; d._imgVideoThumb = fotos[3]; fotos = []; }
+    else { d._imgAssinatura = fotos[1]; d._imgFotoRetirada = fotos[2];
+      d._imgsFotoRetirada = fotos[2].filter(Boolean); d._imgsFotoEntrega = fotos[3].filter(Boolean);
+      d._imgFotoRetirada = d._imgsFotoRetirada[0]; d._imgFotoEntrega = d._imgsFotoEntrega[0];
+      d._imgVideoThumb = fotos[4]; fotos = fotos[0]; }
     var canvas = interno ? pdfDesenharPagina(pdfLayoutInterno, d, logo, null, "#050505")
                          : pdfDesenharPagina(pdfLayoutCliente, d, logo, fotos, "#fff");
     var bytes = pdfMontar(pdfCanvasParaJpeg(canvas), canvas.width, canvas.height);
@@ -2369,6 +3113,9 @@ $("btn-export-csv").addEventListener("click", function(){
 /* ---------- ajustes ---------- */
 function carregarConfig(){
   var c = dados.config;
+  $("cfgTransportador").value = c.transportadorNome || "";
+  $("cfgPlacaMoto").value = c.transportadorPlaca || "";
+  renderFotoPerfil();
   $("cfgMoto").value = c.moto;
   $("cfgGasolina").value = c.gasolina;
   $("cfgConsumo").value = c.consumo;
@@ -2399,6 +3146,9 @@ function motoPreview(){
 ["cfgConsumo","cfgGasolina","cfgManutencao","cfgDocumentacao"].forEach(function(id){ $(id).addEventListener("input", motoPreview); });
 $("btnSalvarMoto").addEventListener("click", function(){
   configAlterada = true;
+  dados.config.transportadorNome = ler("cfgTransportador").trim();
+  dados.config.transportadorPlaca = formatarPlaca(ler("cfgPlacaMoto"));
+  $("cfgPlacaMoto").value = dados.config.transportadorPlaca;
   dados.config.moto = ler("cfgMoto");
   dados.config.gasolina = numero("cfgGasolina");
   dados.config.consumo = numero("cfgConsumo") || dados.config.consumo;
@@ -2406,7 +3156,7 @@ $("btnSalvarMoto").addEventListener("click", function(){
   dados.config.documentacao = numero("cfgDocumentacao");
   dados.config.meta = numero("cfgMeta");
   salvar();
-  aviso("Configurações da moto salvas!");
+  aviso("Perfil do transportador e moto salvos!");
 });
 $("btnSalvarPrecos").addEventListener("click", function(){
   configAlterada = true;
@@ -2525,13 +3275,13 @@ function comprimirFoto(arquivo){
     var img = new Image();
     img.onload = function(){
       var maior = Math.max(img.width, img.height) || 1;
-      var escala = Math.min(1, 1280 / maior);
+      var escala = Math.min(1, 1024 / maior);
       var cv = document.createElement("canvas");
       cv.width = Math.round(img.width * escala);
       cv.height = Math.round(img.height * escala);
       cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
       URL.revokeObjectURL(url);
-      res(cv.toDataURL("image/jpeg", 0.82));
+      res(cv.toDataURL("image/jpeg", 0.75));
     };
     img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
     img.src = url;
@@ -2541,6 +3291,8 @@ $("svFotoInput").addEventListener("change", function(e){
   var arquivos = Array.prototype.slice.call(e.target.files || []);
   e.target.value = "";
   arquivos.forEach(function(arq){
+    if(midiasForm.filter(function(m){ return m.tipo === "foto"; }).length >= 6){
+      aviso("Limite de 6 fotos por serviço."); return; }
     comprimirFoto(arq).then(function(dataUrl){
       if(dataUrl){ midiasForm.push({ tempId: idNovo(), tipo: "foto", dataUrl: dataUrl, nova: true }); renderMidiasForm(); }
       else aviso("Não foi possível ler essa foto.");
@@ -2551,9 +3303,11 @@ $("svVideoInput").addEventListener("change", function(e){
   var arq = e.target.files && e.target.files[0];
   e.target.value = "";
   if(!arq) return;
-  midiasForm.push({ tempId: idNovo(), tipo: "video", blob: arq, nova: true });
-  renderMidiasForm();
-  aviso("Vídeo anexado. Ele entra ao salvar o serviço.");
+  validarVideo(arq, function(arqOk){
+    midiasForm.push({ tempId: idNovo(), tipo: "video", blob: arqOk, nova: true });
+    renderMidiasForm();
+    aviso("Vídeo anexado (" + (arqOk.size/1048576).toFixed(1) + " MB). Ele entra ao salvar o serviço e fica guardado dentro do aplicativo, neste aparelho.");
+  });
 });
 function renderMidiasForm(){
   var box = $("svMidias");
