@@ -1,0 +1,31 @@
+{
+ "name": "Silverius R1",
+ "short_name": "Silverius R1",
+ "description": "Pedir e acompanhar serviço da Silverius Entregas & Diligências Empresariais. Pequenos volumes de até 30 kg.",
+ "id": "./pedido.html",
+ "start_url": "./pedido.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#050505",
+ "theme_color": "#0a0a0a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
