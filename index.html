@@ -403,6 +403,9 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .pedido-card{border:2px solid #dc2626}
 .pedido-dados{font-size:16.5px;line-height:1.55;margin:8px 0}
 .pedido-dados b{color:#fff}
+.mapas-pedido{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mapas-pedido a{flex:1 1 30%;min-width:140px;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 10px;font-weight:700;font-size:15px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px}
+.mapas-pedido a:active{border-color:#e10600}
 .pedido-valor{font-size:30px;font-weight:900;color:#22c55e;line-height:1.15}
 .atalhos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:700px){.atalhos-grid{grid-template-columns:repeat(3,1fr)}}
@@ -842,7 +845,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
     </div>
     <div class="card">
       <h3 class="ctitle">Link de pedir serviço pro cliente</h3>
-      <p class="note" style="margin-top:0">É sempre o mesmo link. O cliente salva no celular e usa quando precisar. Pequenos volumes de até 30 kg.</p>
+      <p class="note" style="margin-top:0">Link geral, pra cliente novo ou particular. É sempre o mesmo link: o cliente salva no celular e usa quando precisar. Pequenos volumes de até 30 kg. <b>Clínica ou cliente recorrente não usa este:</b> no cadastro de cada cliente abaixo tem o botão do link só dele, separado, sem nenhuma clínica ver a outra.</p>
       <div class="pedido-dados" id="linkPedidoTxt" style="word-break:break-all"></div>
       <div class="btnrow">
         <button class="btn btn-green" type="button" id="btnEnviarLinkPedido">Enviar link no WhatsApp</button>
@@ -857,6 +860,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div class="fgrid">
           <div class="field"><label>Nome do cliente</label><input id="cliNome" placeholder="Ex.: Farmácia Central" required></div>
           <div class="field"><label>Telefone (WhatsApp)</label><input id="cliTelefone" placeholder="(18) 99999-9999" inputmode="tel"></div>
+          <div class="field"><label>Tipo de cliente</label><select id="cliTipo"><option value="particular">Particular</option><option value="clinica">Clínica</option><option value="empresa">Empresa</option><option value="farmacia">Farmácia</option><option value="advocacia">Advocacia</option><option value="outro">Outro</option></select></div>
           <div class="field full"><label>Endereço de retirada frequente</label><input id="cliEndRetirada" placeholder="Ex.: Rua X, 123, Centro, Assis-SP"></div>
           <div class="field full"><label>Endereço de entrega frequente</label><input id="cliEndEntrega" placeholder="Ex.: Rua Y, 456, Vila Nova, Assis-SP"></div>
           <div class="field full"><label>Outros endereços frequentes</label><textarea id="cliEnderecos" rows="2" placeholder="Um endereço por linha"></textarea></div>
@@ -2022,8 +2026,8 @@ document.addEventListener("DOMContentLoaded", function(){
     md.textContent = d.classList.contains("oculto") ? "Mais detalhes do Pix" : "Esconder detalhes do Pix";
   });
   var novo = $("btnNovoOrcamento");
-  if(novo) novo.addEventListener("click", function(){
-    dados.orcamentoAtualId = "";
+  novo.addEventListener("click", function(){
+    dados.orcamentoAtualId = ""; pedidoAtualId = "";
     ["qCliente","qTelefone","qOrigem","qDestino","qTempo"].forEach(function(id){ $(id).value = ""; });
     $("qIda").value = 100; $("qVolta").value = 100; $("qPedagio").value = 0; $("qAdicional").value = 0;
     chuvaModo = "none";
@@ -2060,6 +2064,7 @@ function snapshotOrcamento(enviado){
     dados.orcamentosPendentes.push(atual);
     dados.orcamentoAtualId = atual.id;
   }
+  if(typeof pedidoAtualId !== "undefined" && pedidoAtualId && !atual.pedidoId) atual.pedidoId = pedidoAtualId;
   Object.assign(atual, {
     data: v.data, cliente: v.cliente, telefone: v.telefone, origem: v.origem, destino: v.destino,
     tipoDoc: v.tipoDoc, tempo: v.tempo, ida: v.ida, volta: v.volta, retorna: v.retorna, cobra: v.cobra,
@@ -2076,6 +2081,7 @@ function snapshotOrcamento(enviado){
   return atual;
 }
 var orcSalvarTimer = null;
+var pedidoAtualId = "";
 function agendarSalvarOrcamento(){
   if(!cargaPronta || !orcamentoTemConteudo()) return;
   clearTimeout(orcSalvarTimer);
@@ -2124,6 +2130,7 @@ function renderOrcamentosPendentes(){
 function restaurarOrcamento(o){
   if(!o) return;
   dados.orcamentoAtualId = o.id;
+  pedidoAtualId = o.pedidoId || "";
   $("qCliente").value = o.cliente || ""; $("qTelefone").value = o.telefone || "";
   $("qOrigem").value = o.origem || ""; $("qDestino").value = o.destino || "";
   if(o.tipoDoc) $("qTipo").value = o.tipoDoc;
@@ -2252,12 +2259,40 @@ $("formServico").addEventListener("submit", function(e){
       acompCodigo: anterior ? (anterior.acompCodigo||"") : "",
       acompEtapa: anterior ? (anterior.acompEtapa||"recebido") : "recebido",
       acompEtapas: anterior ? (anterior.acompEtapas||{}) : {},
-      acompPendente: anterior ? !!anterior.acompPendente : false
+      acompPendente: anterior ? !!anterior.acompPendente : false,
+      ocorrencias: anterior ? (anterior.ocorrencias||[]) : [],
+      pedidoId: anterior ? (anterior.pedidoId||"") : (pendenteDoc ? (pendenteDoc.pedidoId||"") : "")
     };
-    if(!item.acompCodigo && item.status !== "Orçamento" && item.status !== "Cancelado"){
+    /* Link unico: servico nascido de pedido pelo link continua no MESMO
+       codigo que o cliente ja tem guardado. Cada pedido tem o seu codigo,
+       pedidos simultaneos nunca se misturam. */
+    var pedidoLigado = item.pedidoId && typeof pedidoPorId === "function" ? pedidoPorId(item.pedidoId) : null;
+    if(pedidoLigado && pedidoLigado.acompCodigo && !item.acompCodigo){
+      item.acompCodigo = pedidoLigado.acompCodigo;
+      item.acompEtapas = Object.assign({}, item.acompEtapas);
+      if(!item.acompEtapas.pedido && pedidoLigado.criadoEm) item.acompEtapas.pedido = pedidoLigado.criadoEm;
+      if(!item.acompEtapas.orcamento && pedidoLigado.orcamentoEnviadoEm) item.acompEtapas.orcamento = pedidoLigado.orcamentoEnviadoEm;
+    }
+    if(item.status === "Orçamento" && pedidoLigado){
+      item.acompEtapa = "orcamento";
+    } else if(item.status === "Cancelado" && pedidoLigado){
+      item.acompEtapa = "cancelado";
+      item.acompEtapas = Object.assign({}, item.acompEtapas);
+      if(!item.acompEtapas.cancelado) item.acompEtapas.cancelado = new Date().toISOString();
+    } else if(!item.acompCodigo && item.status !== "Orçamento" && item.status !== "Cancelado"){
       item.acompCodigo = gerarCodigoAcomp();
       item.acompEtapa = item.status === "Concluído" ? "entregue" : "recebido";
       item.acompEtapas = {}; item.acompEtapas[item.acompEtapa] = new Date().toISOString();
+    } else if(item.acompCodigo && item.status !== "Orçamento" && item.status !== "Cancelado" &&
+              (item.acompEtapa === "pedido" || item.acompEtapa === "orcamento")){
+      /* cliente aprovou e o servico fechou: avanca no mesmo link */
+      item.acompEtapa = item.status === "Concluído" ? "entregue" : "recebido";
+      item.acompEtapas = Object.assign({}, item.acompEtapas);
+      if(!item.acompEtapas[item.acompEtapa]) item.acompEtapas[item.acompEtapa] = new Date().toISOString();
+    }
+    if(pedidoLigado && item.status !== "Orçamento" && item.status !== "Cancelado"){
+      pedidoLigado.status = "aprovado";
+      pedidoLigado.servicoId = item.id;
     }
     if(!anterior && pendenteDoc) dados.seq = Math.max(dados.seq, pendenteDoc.numero + 1);
     var index = dados.servicos.findIndex(function(x){ return x.id === id; });
@@ -2394,6 +2429,9 @@ function payloadAcomp(x){
     }),
     entregueEm: x.entregueEm || "",
     retiradaEm: x.retiradaEm || "",
+    valor: Number(x.valor || 0),
+    formaPagamento: x.formaPagamento || "sem",
+    pedidoId: x.pedidoId || "",
     atualizadoEm: new Date().toISOString(),
     empresa: "Silverius R1 · Silverius Entregas & Diligências Empresariais",
     whatsapp: "5518998165086"
@@ -3979,6 +4017,25 @@ function mapsLinks(origem, destino){
     rota: "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d
   };
 }
+/* Links gratuitos do Google Maps gerados dos enderecos preenchidos:
+   retirada, entrega e rota completa. Sem endereco, sem link quebrado. */
+function textoMaps(origem, destino){
+  var m = mapsLinks(origem, destino), linhas = [];
+  if(String(origem || "").trim()) linhas.push("Retirada no mapa: " + m.origem);
+  if(String(destino || "").trim()) linhas.push("Entrega no mapa: " + m.destino);
+  if(String(origem || "").trim() && String(destino || "").trim()) linhas.push("Rota completa: " + m.rota);
+  return linhas.join("\n");
+}
+function botoesMapsHTML(origem, destino){
+  var m = mapsLinks(origem, destino), b = [];
+  if(String(origem || "").trim())
+    b.push('<a href="' + m.origem + '" target="_blank" rel="noopener">Retirada no mapa</a>');
+  if(String(destino || "").trim())
+    b.push('<a href="' + m.destino + '" target="_blank" rel="noopener">Entrega no mapa</a>');
+  if(String(origem || "").trim() && String(destino || "").trim())
+    b.push('<a href="' + m.rota + '" target="_blank" rel="noopener">Rota completa</a>');
+  return b.length ? '<div class="mapas-pedido">' + b.join("") + '</div>' : "";
+}
 /* Documento unificado: serve pro orçamento calculado e pros serviços salvos */
 var docAtual = null, docOrigem = "orcamento";
 /* Orçamento pro cliente NUNCA leva nome/foto/placa/modelo do motoqueiro.
@@ -4062,7 +4119,7 @@ function docDoOrcamento(){
   };
 }
 function textoOrcamento(d){
-  var m = mapsLinks(d.origem, d.destino);
+  var mapas = textoMaps(d.origem, d.destino);
   return "SILVERIUS R1\nSilverius Entregas & Diligências Empresariais\nORÇAMENTO Nº " + String(d.numero||0).padStart(6,"0") + "\n" +
     "Data: " + fmtData(d.data) + "\n\n" +
     "Cliente: " + (d.cliente||"Não informado") + "\n\n" +
@@ -4074,7 +4131,7 @@ function textoOrcamento(d){
     "\nPedágios: " + dinheiro(d.pedagio) +
     "\nAdicionais: " + dinheiro(d.adicional) + "\nVALOR TOTAL: " + dinheiro(d.total) + "\n" +
     (textoFormaPagamento(d) ? "\nFORMA DE PAGAMENTO\n" + textoFormaPagamento(d) + "\n" : "") + "\n" +
-    "Coleta no mapa: " + m.origem + "\nEntrega no mapa: " + m.destino + "\nRota: " + m.rota + "\n\n" +
+    (mapas ? mapas + "\n\n" : "") +
     "Orçamento válido por " + dados.config.validade + " dias.\nObrigado por escolher a Silverius R1!\nSilverius Entregas & Diligências Empresariais · Conectando Destinos";
 }
 function copiarTexto(txt){
@@ -4117,7 +4174,7 @@ $("btnConverter").addEventListener("click", function(){
   $("svStatus").value = "Orçamento";
   $("svFormaPagamento").value = formaPagamentoValida(v.formaPagamento);
   var orcGuardado = snapshotOrcamento(false); persistir();
-  pendenteDoc = { numero: orcGuardado.numero, orcamentoId: orcGuardado.id, pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
+  pendenteDoc = { numero: orcGuardado.numero, orcamentoId: orcGuardado.id, pedidoId: orcGuardado.pedidoId || "", pedagio: v.pedagio, adicional: v.adicional, tempo: v.tempo, tipoDoc: v.tipoDoc,
     adicionalChuva: v.adicionalChuva, chuvaModo: v.chuvaModo, chuvaPct: v.chuvaPct, chuvaMinimo: v.chuvaMinimo };
   mostrarResumoOrcamento(Object.assign({}, v, { numero: orcGuardado.numero }));
   atualizarFechamentoForm(); atualizarResumoTransportador();
@@ -5310,6 +5367,9 @@ function telChave(s){
   if(d.length > 11 && d.indexOf("55") === 0) d = d.slice(2);
   return d;
 }
+var TIPOS_CLIENTE = {clinica:"Clínica", empresa:"Empresa", particular:"Particular", farmacia:"Farmácia", advocacia:"Advocacia", outro:"Outro"};
+function tipoClienteValido(t){ return TIPOS_CLIENTE[t] ? t : "particular"; }
+function rotuloTipoCliente(t){ return TIPOS_CLIENTE[tipoClienteValido(t)]; }
 function clientesLista(){
   if(!Array.isArray(dados.clientes)) dados.clientes = [];
   return dados.clientes;
@@ -5355,11 +5415,13 @@ function garantirCliente(nome, telefone, extra){
     c = { id: idNovo(), nome: (nome || "").trim() || "Cliente sem nome",
           telefone: (telefone || "").trim(), enderecoRetirada: "", enderecoEntrega: "",
           enderecos: "", obs: "", criadoEm: new Date().toISOString(),
-          primeiraVez: !!extra.primeiraVez, pedidos: 0 };
+          primeiraVez: !!extra.primeiraVez, pedidos: 0,
+          tipoCliente: tipoClienteValido(extra.tipoCliente) };
     clientesLista().push(c);
   }
   if(nome && (!c.nome || c.nome === "Cliente sem nome")) c.nome = nome.trim();
   if(telefone && !c.telefone) c.telefone = telefone.trim();
+  if(extra.tipoCliente) c.tipoCliente = tipoClienteValido(extra.tipoCliente);
   if(extra.retirarEm && !c.enderecoRetirada) c.enderecoRetirada = extra.retirarEm;
   if(extra.entregarEm && !c.enderecoEntrega) c.enderecoEntrega = extra.entregarEm;
   if(extra.contarPedido){
@@ -5373,7 +5435,9 @@ function garantirCliente(nome, telefone, extra){
 /* ---------- cadastro de clientes (tela) ---------- */
 function limparFormCliente(){
   ["cliId","cliNome","cliTelefone","cliEndRetirada","cliEndEntrega","cliEnderecos","cliObs"]
+    .concat([])
     .forEach(function(id){ if($(id)) $(id).value = ""; });
+  var tp = $("cliTipo"); if(tp) tp.value = "particular";
   var t = $("tituloCadastroCliente"); if(t) t.textContent = "Cadastro de clientes";
   var b = $("btnSalvarCliente"); if(b) b.textContent = "Salvar cliente";
 }
@@ -5390,7 +5454,8 @@ function cardClienteHTML(c){
   return '<div class="item">' +
     '<div class="itemtop"><strong style="font-size:19px">' + textoSeguro(c.nome) + '</strong>' +
     '<strong>' + dinheiro(total) + '</strong></div>' +
-    '<span class="' + selo.cls + '">' + selo.txt + '</span>' +
+    '<span class="' + selo.cls + '">' + selo.txt + '</span> ' +
+    '<span class="selo-recente">' + textoSeguro(rotuloTipoCliente(c.tipoCliente)) + '</span>' +
     '<div class="pedido-dados">' +
       (c.telefone ? '<b>WhatsApp:</b> ' + textoSeguro(c.telefone) + '<br>' : '') +
       (c.enderecoRetirada ? '<b>Retirada frequente:</b> ' + textoSeguro(c.enderecoRetirada) + '<br>' : '') +
@@ -5406,6 +5471,10 @@ function cardClienteHTML(c){
       (fone.length >= 10
         ? '<button class="btn btn-green" type="button" data-cad-acao="whats" data-id="' + c.id + '">WhatsApp</button>'
         : '') +
+    '</div>' +
+    '<div class="btnrow">' +
+      '<button class="btn btn-green" type="button" data-cad-acao="link-cliente" data-id="' + c.id + '">Link só deste cliente</button>' +
+      '<button class="btn btn-dark" type="button" data-cad-acao="copiar-link-cliente" data-id="' + c.id + '">Copiar link dele</button>' +
     '</div>' +
     '<div class="btnrow">' +
       '<button class="btn btn-dark" type="button" data-cad-acao="editar" data-id="' + c.id + '">Editar</button>' +
@@ -5424,7 +5493,8 @@ function renderClientesCadastro(){
   var busca = (ler("buscaCadastro") || "").toLowerCase();
   var lista = clientesLista().filter(function(c){
     return !busca || c.nome.toLowerCase().indexOf(busca) >= 0 ||
-           soDigitos(c.telefone).indexOf(soDigitos(busca)) >= 0;
+           rotuloTipoCliente(c.tipoCliente).toLowerCase().indexOf(busca) >= 0 ||
+           (soDigitos(busca) && soDigitos(c.telefone).indexOf(soDigitos(busca)) >= 0);
   }).sort(function(a, b){ return a.nome.localeCompare(b.nome); });
   if(!lista.length){
     box.innerHTML = '<div class="empty">Nenhum cliente no cadastro ainda. Cadastre acima ou mande o link de pedir serviço: quando o pedido chegar, o cliente entra aqui automático.</div>';
@@ -5465,6 +5535,42 @@ function reconhecerCliente(campoTel, campoNome, campoOrigem, campoDestino){
 function linkPedido(){
   var base = location.href.split("#")[0].split("?")[0];
   return base.replace(/index\.html$/, "").replace(/\/?$/, "/") + "pedido.html";
+}
+/* v32 privacidade: link especifico por cliente recorrente/clinica.
+   Codigo proprio e estavel guardado no cadastro; os dados que vao no
+   link sao SO os daquele cliente (nome, telefone, tipo e enderecos
+   frequentes dele). Nenhuma lista de clinicas/clientes existe no link
+   do cliente: uma clinica nunca ve a outra. */
+function codigoLinkCliente(c){
+  if(!/^[A-Za-z0-9_-]{16,64}$/.test(String(c.linkCodigo || ""))){
+    var alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    var bytes = new Uint8Array(22);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+    else for(var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    var cod = "";
+    for(var j = 0; j < bytes.length; j++) cod += alfabeto[bytes[j] % alfabeto.length];
+    c.linkCodigo = cod;
+    salvar();
+  }
+  return c.linkCodigo;
+}
+function linkDoCliente(c){
+  var dadosLink = {
+    k: codigoLinkCliente(c),
+    nome: c.nome || "", telefone: c.telefone || "",
+    tipoCliente: tipoClienteValido(c.tipoCliente),
+    retirarEm: c.enderecoRetirada || "", entregarEm: c.enderecoEntrega || ""
+  };
+  var json = JSON.stringify(dadosLink);
+  var b64 = btoa(unescape(encodeURIComponent(json)))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return linkPedido() + "#p=" + b64;
+}
+function clientePorLinkCodigo(k){
+  if(!k) return null;
+  var achado = null;
+  clientesLista().forEach(function(c){ if(c.linkCodigo && c.linkCodigo === k) achado = c; });
+  return achado;
 }
 function valorPedido(p, km, manual){
   var cfg = dados.config || {};
@@ -5529,11 +5635,42 @@ function registrarOrcamentoPedido(p, doc){
     status: existente.status === "aprovado" ? "aprovado" : "aguardando",
     enviadoEm: new Date().toISOString(), atualizadoEm: new Date().toISOString()
   });
-  p.status = "orcamento-enviado";
-  garantirCliente(p.nome, p.telefone, { retirarEm: p.retirarEm, entregarEm: p.entregarEm });
+  if(p.status !== "aprovado") p.status = "orcamento-enviado";
+  p.orcamentoEnviadoEm = new Date().toISOString();
+  sincronizarPedidoCliente(p, doc);
+  garantirCliente(p.nome, p.telefone, { tipoCliente: p.tipoCliente, retirarEm: p.retirarEm, entregarEm: p.entregarEm });
   salvar();
   renderPedidosNovos(); renderClientesCadastro();
   if(typeof renderOrcamentosPendentes === "function") renderOrcamentosPendentes();
+}
+/* Link unico: atualiza o acompanhamento do cliente no MESMO codigo do
+   pedido. Orcamento nunca leva nome/foto/placa de quem vai fazer. */
+function sincronizarPedidoCliente(p, doc){
+  if(!p || !p.acompCodigo || p.status === "aprovado") return;
+  var agora = new Date().toISOString();
+  var corpo = {
+    etapa: "orcamento",
+    tipo: "Entrega",
+    cliente: String(p.nome || "").split(" ")[0] || "",
+    origem: p.retirarEm || "", destino: p.entregarEm || "",
+    previsaoData: "", previsaoHora: "",
+    etapas: { pedido: p.criadoEm || agora, orcamento: agora },
+    transportando: doc ? (doc.transportando || "") : (p.oQue || ""),
+    transportador: "", placaMoto: "", modeloMoto: "", transportadorFoto: "",
+    retirarCom: "", entregarPara: "", recebidoPor: "",
+    ocorrencias: [],
+    valor: doc ? Number(doc.total || 0) : 0,
+    formaPagamento: doc ? (doc.formaPagamento || "sem") : "sem",
+    orcamentoNumero: doc ? (doc.numero || 0) : 0,
+    pedidoId: p.id || "",
+    atualizadoEm: agora,
+    empresa: "Silverius R1 \u00b7 Silverius Entregas & Dilig\u00eancias Empresariais",
+    whatsapp: "5518998165086"
+  };
+  fetch(ACOMP_DB + encodeURIComponent(p.acompCodigo) + ".json", {
+    method: "PUT", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(corpo)
+  }).catch(function(){});
 }
 function cardPedidoHTML(p){
   var c = clientePorTelefone(p.telefone) || clientePorNome(p.nome);
@@ -5545,8 +5682,10 @@ function cardPedidoHTML(p){
   return '<div class="item">' +
     '<div class="itemtop"><strong style="font-size:20px">' + textoSeguro(p.nome || "Cliente") + '</strong>' +
     '<strong>' + textoSeguro(quando) + '</strong></div>' +
-    '<span class="selo-pedido">' + (p.status === "orcamento-enviado" ? "ORÇAMENTO ENVIADO · AGUARDANDO AVAL" : "PEDIDO NOVO") + '</span> ' +
-    '<span class="' + selo.cls + '">' + selo.txt + '</span>' +
+    '<span class="selo-pedido">' + (p.status === "aprovado" ? "APROVADO · SERVIÇO FECHADO" : p.status === "orcamento-enviado" ? "ORÇAMENTO ENVIADO · AGUARDANDO AVAL" : "PEDIDO NOVO") + '</span> ' +
+    '<span class="' + selo.cls + '">' + selo.txt + '</span> ' +
+    '<span class="selo-recente">' + textoSeguro(rotuloTipoCliente(p.tipoCliente || (c && c.tipoCliente))) + '</span>' +
+    (p.clienteLinkCodigo ? ' <span class="selo-antigo">LINK SÓ DELE</span>' : '') +
     '<div class="pedido-dados">' +
       (p.telefone ? '<b>WhatsApp:</b> ' + textoSeguro(p.telefone) + '<br>' : '') +
       '<b>Retirar em:</b> ' + textoSeguro(p.retirarEm || "—") + '<br>' +
@@ -5556,6 +5695,7 @@ function cardPedidoHTML(p){
       (p.tamanho ? '<b>Tamanho aprox.:</b> ' + textoSeguro(p.tamanho) + '<br>' : '') +
       (p.obs ? '<b>Observações:</b> ' + textoSeguro(p.obs) + '<br>' : '') +
     '</div>' +
+    botoesMapsHTML(p.retirarEm, p.entregarEm) +
     '<div class="fgrid">' +
       '<div class="field"><label>Quilometragem (km de ida)</label>' +
         '<input type="number" min="0" step="0.1" id="ped-km-' + p.id + '" value="' + (p.km || "") + '" placeholder="Ex.: 12" data-ped-campo="' + p.id + '"></div>' +
@@ -5594,7 +5734,7 @@ function renderPedidosNovos(){
   var avisoBox = $("pedidosAviso");
   if(avisoBox){
     avisoBox.innerHTML = pedidosRegraFaltando
-      ? '<div class="note" style="border:1px solid #b45309;border-radius:12px;padding:12px"><b>Ainda falta publicar a regra nova no Firebase.</b> Sem ela, o pedido do cliente não chega aqui. O passo a passo simples está no LEIA-ME do pacote v30: é colar a regra completa e tocar em Publicar, igual você já fez antes, sem apagar nada.</div>'
+      ? '<div class="note" style="border:1px solid #b45309;border-radius:12px;padding:12px"><b>Ainda falta publicar a regra nova no Firebase.</b> Sem ela, o pedido do cliente não chega aqui. O passo a passo simples está no LEIA-ME do pacote v31: é colar a regra completa e tocar em Publicar, igual você já fez antes, sem apagar nada.</div>'
       : '';
   }
   if(!lista.length){
@@ -5630,12 +5770,23 @@ function importarPedidos(remotos){
               tamanho: String(r.tamanho || "").slice(0, 120),
               obs: String(r.obs || "").slice(0, 500),
               primeiraVez: r.primeiraVez === true,
+              tipoCliente: tipoClienteValido(r.tipoCliente),
+              clienteLinkCodigo: /^[A-Za-z0-9_-]{16,64}$/.test(String(r.clienteLinkCodigo || "")) ? String(r.clienteLinkCodigo) : "",
               criadoEm: r.criadoEm || new Date().toISOString(),
+              acompCodigo: /^[A-Za-z0-9_-]{16,64}$/.test(String(r.acompCodigo || "")) ? String(r.acompCodigo) : "",
               status: "novo", km: 0, valorManual: 0,
               formaPagamento: formaPagamentoValida((dados.config || {}).formaPagamentoPadrao) };
     pedidosLista().push(p);
     dados.pedidosVistos.push(id);
+    var donoLink = clientePorLinkCodigo(p.clienteLinkCodigo);
+    if(donoLink){ p.nome = donoLink.nome || p.nome; p.tipoCliente = tipoClienteValido(donoLink.tipoCliente); }
+    /* Identificacao so interna: cliente nao responde isso no formulario.
+       Novo/primeira vez = telefone/nome ainda nao estavam no cadastro
+       (nem veio pelo link so dele); historico manda no selo do painel. */
+    var conhecido = donoLink || clientePorTelefone(p.telefone) || clientePorNome(p.nome);
+    p.primeiraVez = !conhecido;
     garantirCliente(p.nome, p.telefone, { primeiraVez: p.primeiraVez, contarPedido: true,
+                                          tipoCliente: p.tipoCliente,
                                           retirarEm: p.retirarEm, entregarEm: p.entregarEm });
     importados++; ultimoNome = p.nome;
   });
@@ -5655,7 +5806,7 @@ function buscarPedidosNovos(avisarSeNada){
     if(r.status === 401 || r.status === 403){
       pedidosRegraFaltando = true;
       renderPedidosNovos();
-      if(avisarSeNada) aviso("A regra nova do Firebase ainda não foi publicada: sem ela o pedido não chega. Passo a passo no LEIA-ME do pacote v30.");
+      if(avisarSeNada) aviso("A regra nova do Firebase ainda não foi publicada: sem ela o pedido não chega. Passo a passo no LEIA-ME do pacote v31.");
       return null;
     }
     if(!r.ok) throw new Error("HTTP " + r.status);
@@ -5682,13 +5833,13 @@ function atualizarAtalhos(){
     el.textContent = n;
     el.classList.toggle("zero", !n);
   }
-  cont("contPedidos", pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado"; }).length);
+  cont("contPedidos", pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado" && p.status !== "aprovado"; }).length);
   cont("contClientes", clientesLista().length);
   cont("contOrcamentos", (dados.orcamentosPendentes || []).filter(function(o){ return o.status === "aguardando"; }).length);
   cont("contAtivos", typeof servicosAtivos === "function" ? servicosAtivos().length : 0);
   cont("contExecutados", typeof servicosExecutadosLista === "function" ? servicosExecutadosLista().length : 0);
   var sp = $("sPedidosNovos");
-  if(sp) sp.textContent = pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado"; }).length;
+  if(sp) sp.textContent = pedidosLista().filter(function(p){ return p.status !== "orcamento-enviado" && p.status !== "aprovado"; }).length;
 }
 function irPedidosNovos(){
   ir("clientes");
@@ -5719,6 +5870,7 @@ function irPedidosNovos(){
     }
     c.nome = nome;
     c.telefone = ler("cliTelefone").trim();
+    c.tipoCliente = tipoClienteValido(ler("cliTipo"));
     c.enderecoRetirada = ler("cliEndRetirada").trim();
     c.enderecoEntrega = ler("cliEndEntrega").trim();
     c.enderecos = ler("cliEnderecos").trim();
@@ -5743,6 +5895,21 @@ function irPedidosNovos(){
     var c = null;
     clientesLista().forEach(function(x){ if(x.id === id) c = x; });
     if(!c) return;
+    if(acao === "link-cliente" || acao === "copiar-link-cliente"){
+      var linkDele = linkDoCliente(c);
+      if(acao === "copiar-link-cliente"){
+        copiarTexto(linkDele);
+        aviso("Link só de " + c.nome + " copiado. Mande só pra ele: abre já preenchido com os dados dele, sem mostrar nenhum outro cliente.");
+      } else {
+        var foneLink = soDigitos(c.telefone);
+        var textoLink = "Olá, " + c.nome + "! Pra pedir um serviço da Silverius R1 é só abrir o seu link, conferir e enviar. " +
+          "Ele já vem preenchido com os seus dados. Salve no celular (ou adicione na tela inicial): é sempre o mesmo, use quando precisar.\n" + linkDele;
+        window.open("https://wa.me/" + (foneLink.length >= 10 ? "55" + foneLink : "") +
+                    "?text=" + encodeURIComponent(textoLink), "_blank");
+        aviso("Link só de " + c.nome + " pronto pra enviar. Nenhum outro cliente aparece nele.");
+      }
+      renderClientesCadastro();
+    }
     if(acao === "orcamento") preencherOrcamentoComCliente(c);
     if(acao === "whats"){
       var fone = soDigitos(c.telefone);
@@ -5751,6 +5918,7 @@ function irPedidosNovos(){
     if(acao === "editar"){
       $("cliId").value = c.id; $("cliNome").value = c.nome || "";
       $("cliTelefone").value = c.telefone || "";
+      $("cliTipo").value = tipoClienteValido(c.tipoCliente);
       $("cliEndRetirada").value = c.enderecoRetirada || "";
       $("cliEndEntrega").value = c.enderecoEntrega || "";
       $("cliEnderecos").value = c.enderecos || "";
@@ -5797,7 +5965,7 @@ function irPedidosNovos(){
       }
       if(acao === "calculadora"){
         var f0 = lerPedidoForm(p);
-        dados.orcamentoAtualId = "";
+        dados.orcamentoAtualId = ""; pedidoAtualId = p.id;
         $("qCliente").value = p.nome || ""; $("qTelefone").value = p.telefone || "";
         $("qOrigem").value = p.retirarEm || ""; $("qDestino").value = p.entregarEm || "";
         if(f0.km > 0){ $("qIda").value = f0.km; $("qVolta").value = f0.km; }
