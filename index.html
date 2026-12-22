@@ -360,11 +360,11 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .motoca-item{background:#111519;border:1px solid var(--line);padding:13px;border-radius:12px;margin-top:10px}
 .motoca-check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;min-height:32px;margin-bottom:8px}
 .motoca-check input[type="checkbox"]{width:22px;height:22px;min-height:22px;accent-color:var(--red);flex:0 0 22px}
-.exec-box{margin-top:12px;border:1px solid #7c2d12;background:rgba(124,45,18,.16);border-radius:14px;padding:12px}
+.exec-box{margin:12px 0;border:2px solid #16a34a;background:linear-gradient(160deg,rgba(22,163,74,.20),rgba(18,20,24,.95));border-radius:16px;padding:14px;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
 .exec-box .exec-tit{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
 .exec-box .exec-tit svg{width:20px;height:20px;color:#fb923c}
 .exec-box .exec-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
-.exec-box .btn{min-height:52px}
+.exec-box .btn{min-height:56px;font-size:16px;font-weight:800}
 </style>
 </head>
 <body>
@@ -646,7 +646,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field"><label>Entregar para (nome, necessário)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
           <div class="field full"><label>Quem vai transportar</label>
             <select id="svMotoqueiro"><option value="">Eu mesmo (meu perfil salvo)</option></select>
-            <div class="transp-detalhe" id="svMotoqueiroNota" style="margin-top:6px">Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no PDF e no link do cliente.</div>
+            <div class="transp-detalhe" id="svMotoqueiroNota" style="margin-top:6px">Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui, deixe o Status em Agendado ou Em andamento e salve: o aplicativo abre o Serviço ativo com o botão verde Enviar execução pro motoqueiro logo no topo do cartão.</div>
           </div>
           <div class="field full"><label>Valor a pagar ao motoqueiro (R$, opcional)</label><input type="number" min="0" step="0.01" id="svValorMotoqueiro" value="0">
             <div class="transp-detalhe" style="margin-top:6px">Só quando outro motoqueiro executar. Ao finalizar pelo link, ele vê que o pagamento desse valor foi solicitado/encaminhado pra chave Pix cadastrada dele. O cliente nunca vê esse valor nem a chave.</div>
@@ -1855,6 +1855,15 @@ $("formServico").addEventListener("submit", function(e){
         aviso("Serviço executado nº " + item.numero + " atualizado e salvo, com a prova guardada. Ele continua em Serviços executados.");
         return;
       }
+      if(item.motoqueiroId && (item.status === "Agendado" || item.status === "Em andamento")){
+        ir("ativos");
+        window.scrollTo(0,0);
+        aviso("Serviço nº " + item.numero + " salvo. Toque no botão verde Enviar execução pro motoqueiro, logo no topo do cartão, pra mandar o link pra ele.");
+        return;
+      }
+      if(item.motoqueiroId && item.status === "Orçamento"){
+        aviso("Serviço salvo como Orçamento. Pra enviar o link pro motoqueiro, edite o serviço, mude o Status pra Agendado ou Em andamento e salve de novo.");
+      }
       var campoBusca = $("buscaServico"); if(campoBusca) campoBusca.value = "";
       histFiltro = "todos";
       var fbtns = document.querySelectorAll("[data-hist-filtro]");
@@ -2297,7 +2306,7 @@ $("sucessoExecutados").addEventListener("click", function(){
 function blocoAcomp(x){
   var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   if(!x.acompCodigo){
-    return '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
+    return execBoxHTML(x) + '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
       '<div class="acomp-sub">Crie o link pra o cliente acompanhar pelo mapa, sem instalar nada.</div>'+
       '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-criar" data-id="'+x.id+'">Criar acompanhamento</button></div></div>';
   }
@@ -2305,13 +2314,13 @@ function blocoAcomp(x){
   var botoes = ACOMP_ETAPAS.map(function(etapa){
     return '<button class="btn '+(etapa===atual?'btn-etapa-atual':'btn-dark')+'" data-acao="acomp-etapa" data-etapa="'+etapa+'" data-id="'+x.id+'">'+ACOMP_ROTULOS[etapa]+'</button>';
   }).join("");
-  return '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
+  return execBoxHTML(x) + '<div class="acomp-box"><div class="acomp-tit">'+pin+' Acompanhamento do cliente</div>'+
     '<div class="acomp-sub">Toque na etapa conforme o serviço anda. A tela do cliente atualiza sozinha.</div>'+
     '<div class="acomp-etapas">'+botoes+'</div>'+
     '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar acompanhamento</button>'+
     '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>'+
     (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '')+
-    '</div>' + execBoxHTML(x);
+    '</div>';
 }
 
 
@@ -2569,9 +2578,9 @@ function payloadExec(x){
 function execBoxHTML(x){
   var icone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg>';
   if(!x.motoqueiroId && !x.execCodigo){
-    return '<div class="exec-box"><div class="exec-tit">' + icone + 'Outro motoqueiro vai executar?</div>' +
-      '<div class="exec-sub">Escolha um motoqueiro do grupo no cadastro deste serviço e envie o link de execução pra ele. Ele faz retirada e entrega pelo celular, sem instalar nada, e o link morre ao finalizar. O cliente acompanha por outro link, separado.</div>' +
-      '<div class="btnrow"><button class="btn btn-dark" data-acao="exec-escolher" data-id="' + x.id + '">Escolher motoqueiro neste serviço</button></div></div>';
+    return '<div class="exec-box"><div class="exec-tit">' + icone + 'Link pro motoqueiro executar</div>' +
+      '<div class="exec-sub">Pra enviar o link, primeiro escolha o motoqueiro em <b>Quem vai transportar</b> no cadastro deste serviço e salve. Aí aparece aqui o botão verde <b>Enviar execução pro motoqueiro</b>. Ele faz retirada e entrega pelo celular, sem instalar nada, e o link morre ao finalizar.</div>' +
+      '<div class="btnrow"><button class="btn btn-green" data-acao="exec-escolher" data-id="' + x.id + '">Escolher motoqueiro pra enviar o link</button></div></div>';
   }
   var nome = x.transportador || "motoqueiro do grupo";
   var estado = x.execFinalizado
@@ -2605,7 +2614,7 @@ function execBoxHTML(x){
       (valorPag > 0 ? '<button class="btn btn-dark" data-acao="exec-copiar-valor" data-id="' + x.id + '">Copiar valor a pagar</button>' : '') +
       '</div>';
   }
-  return '<div class="exec-box"><div class="exec-tit">' + icone + 'Execução por outro motoqueiro</div>' +
+  return '<div class="exec-box"><div class="exec-tit">' + icone + 'Link pro motoqueiro executar</div>' +
     '<div class="exec-sub">' + estado + '</div>' + pag +
     '<div class="btnrow"><button class="btn btn-green" data-acao="exec-enviar" data-id="' + x.id + '">Enviar execução pro motoqueiro</button>' +
     (x.execCodigo && !x.execFinalizado
@@ -2880,7 +2889,7 @@ function passoGuiadoHTML(x){
   function item(ok, txt){ return '<div><span class="'+(ok?'ok':'falta')+'">'+(ok?'Feito':'Falta')+'</span> · '+txt+'</div>'; }
   function itemOpc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Opcional</span> · '+txt+'</div>'; }
   function itemDoc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Sem registro</span> · '+txt+'</div>'; }
-  var h = '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
+  var h = execBoxHTML(x) + '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
     '<div class="passo-tit"><span class="passo-num">1</span> Retirada</div>' +
     '<div class="passo-check">' +
       item(temFotoRet, 'Foto da retirada') +
@@ -2910,7 +2919,6 @@ function passoGuiadoHTML(x){
       '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>' +
       (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '');
   }
-  h += execBoxHTML(x);
   return h;
 }
 function renderServicoAtivo(){
