@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06231f">
-<title>Acompanhe seu pedido · Silverius Entregas &amp; Diligências Empresariais</title>
+<title>Acompanhe seu pedido · Silverius R1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
@@ -33,8 +33,13 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
 .barra{height:12px;background:#e6edea;border-radius:99px;margin:16px 0 12px;position:relative}
 .barra .enche{height:100%;background:#1faa59;border-radius:99px;transition:width .6s ease;width:8%}
 .etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.etapas div{color:#8a9893;font-size:13px;line-height:1.35}
-.etapas div.ativa{color:#0b6e39;font-weight:800}
+.etapas div{color:#8a9893;font-size:13px;line-height:1.35;border-radius:12px;padding:9px 2px;background:#f0f3f1;border:1px solid #e3eae7;font-weight:700}
+.etapas div.feita{color:#0b6e39;background:#dcf5e6;border-color:#1faa59;font-weight:900}
+.etapas div.atual{color:#7c4a00;background:#fef3c7;border-color:#f59e0b;font-weight:900;animation:etapaPulsa 1.8s ease-in-out infinite}
+@keyframes etapaPulsa{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.25)}50%{box-shadow:0 0 0 6px rgba(245,158,11,.45)}}
+.etapa-atual-grande{font-size:23px;font-weight:900;color:#10201c;margin:0 0 4px;line-height:1.25}
+.legenda-cores{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#5b6b66;margin-top:12px;font-weight:700}
+.legenda-cores i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .etapas .hora{display:block;font-size:12px;font-weight:600;color:#8a9893;margin-top:2px}
 .transp{display:flex;gap:14px;align-items:center}
 .transp img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #d90429;background:#e8eeeb;flex:0 0 72px}
@@ -47,6 +52,10 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
 .detalhes .item:last-child{border-bottom:none;padding-bottom:0}
 .detalhes dt{color:#5b6b66}
 .detalhes dd{margin:0;font-weight:700;text-align:right}
+.ocorrencia-alerta{background:#fef2f2;border:2px solid #dc2626;border-radius:20px;padding:18px 20px;margin-top:16px;color:#7f1d1d}
+.ocorrencia-alerta h3{margin:0 0 6px;font-size:20px;color:#b91c1c}
+.ocorrencia-alerta .item-oc{margin-top:10px;font-size:16px;line-height:1.55}
+.ocorrencia-alerta img{width:110px;height:110px;object-fit:cover;border-radius:12px;display:block;margin-top:8px}
 .btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:16px;padding:16px;margin-top:16px;min-height:56px}
 .btn-whats svg{width:24px;height:24px}
 .rodape{text-align:center;color:#5b6b66;font-size:13.5px;margin-top:18px;line-height:1.5}
@@ -61,13 +70,14 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
   .detalhes .item{flex-direction:column;gap:2px}
   .detalhes dd{text-align:left}
 }
+.marca-completa{margin:0;font-size:13px;opacity:.75}
 </style>
 </head>
 <body>
 <header class="topo">
   <div class="selo">R<em>1</em></div>
   <div>
-    <h1>Silverius Entregas &amp; Diligências Empresariais</h1>
+    <h1>Silverius R1</h1><p class="marca-completa">Silverius Entregas &amp; Diligências Empresariais</p>
     <p>Acompanhe seu pedido</p>
   </div>
 </header>
@@ -102,10 +112,18 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       </div>
     </section>
 
+    <section class="ocorrencia-alerta oculto" id="ocorrencia-alerta">
+      <h3>⚠ Ocorrência no serviço</h3>
+      <div id="ocorrencia-lista"></div>
+      <p style="margin:12px 0 0;font-size:15px">Chama a gente no WhatsApp pra resolvermos juntos. As etapas do serviço continuam valendo.</p>
+    </section>
+
     <section class="progresso">
+      <div class="etapa-atual-grande" id="etapa-atual-grande">Pedido recebido</div>
       <div class="linha"><h3>Progresso da entrega</h3><span class="pct" id="pct">8%</span></div>
       <div class="barra"><div class="enche" id="enche"></div></div>
       <div class="etapas" id="etapas"></div>
+      <div class="legenda-cores"><span><i style="background:#1faa59"></i>Verde: feito</span><span><i style="background:#f59e0b"></i>Amarelo: etapa atual</span><span><i style="background:#9aa7a2"></i>Cinza: ainda falta</span></div>
     </section>
 
     <section class="detalhes">
@@ -125,7 +143,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
 
     <a class="btn-whats" id="btn-whats" href="https://wa.me/5518998165086" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
-      Falar com a Silverius no WhatsApp
+      Falar com a Silverius R1 no WhatsApp
     </a>
     <p class="rodape">Esta página atualiza sozinha conforme o serviço anda.<br>Você não precisa instalar nada.</p>
   </div>
@@ -137,7 +155,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
   var DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/acompanhamentos_r1fretes/";
   var ETAPAS = [
     {id:"recebido", rotulo:"Recebido", titulo:"Pedido recebido", sub:"Recebemos seu pedido e já estamos cuidando dele.", pct:8},
-    {id:"coletado", rotulo:"Coletado", titulo:"Pedido coletado", sub:"Já coletamos e estamos preparando a saída para a entrega.", pct:38},
+    {id:"coletado", rotulo:"Retirado", titulo:"Pedido retirado", sub:"Já retiramos seu pedido e estamos preparando a saída para a entrega.", pct:38},
     {id:"saiu", rotulo:"Saiu p/ entrega", titulo:"Saiu para entrega", sub:"Seu pedido está a caminho do destino.", pct:72},
     {id:"entregue", rotulo:"Entregue", titulo:"Entregue com sucesso", sub:"Serviço executado com sucesso! Seu pedido chegou ao destino. Obrigado pela confiança.", pct:100}
   ];
@@ -240,11 +258,20 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
     texto($("destino"), dados.destino || "Destino");
     texto($("pct"), atual.pct + "%");
     $("enche").style.width = atual.pct + "%";
+    var concluido = dados.etapa === "entregue";
     $("etapas").innerHTML = ETAPAS.map(function(e,i){
       var hora = dados.etapas && dados.etapas[e.id] ? fmtDataHora(dados.etapas[e.id]) : "";
-      return '<div class="' + (i <= idx ? "ativa" : "") + '">' + e.rotulo +
+      var cls = concluido || i < idx || (i === idx && dados.etapa !== "saiu") ? "feita"
+        : (i === idx || (i === idx + 1 && dados.etapa !== "saiu") ? "atual" : "");
+      var marca = cls === "feita" ? "✓ " : (cls === "atual" ? "● " : "");
+      return '<div class="' + cls + '">' + marca + e.rotulo +
         (hora ? '<span class="hora">' + hora + '</span>' : "") + "</div>";
     }).join("");
+    $("etapa-atual-grande").textContent = concluido
+      ? "✓ Serviço executado com sucesso"
+      : "Etapa atual: " + atual.rotulo;
+    $("etapa-atual-grande").style.color = concluido ? "#0b6e39" : "#10201c";
+    $("enche").style.background = concluido ? "#1faa59" : "linear-gradient(90deg,#1faa59 70%,#f59e0b)";
     texto($("d-tipo"), dados.tipo || "Entrega");
     texto($("d-origem"), dados.origem);
     texto($("d-destino"), dados.destino);
@@ -266,6 +293,17 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       if(l[2]){ $(l[0]).classList.remove("oculto"); texto($(l[1]), l[2]); }
       else $(l[0]).classList.add("oculto");
     });
+    var ocs = dados.ocorrencias || [];
+    if(ocs.length){
+      $("ocorrencia-alerta").classList.remove("oculto");
+      $("ocorrencia-lista").innerHTML = ocs.map(function(o){
+        var t = String(o.texto || "").replace(/[&<>"]/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; });
+        return '<div class="item-oc">' + t +
+          (o.em ? '<br><small>' + fmtDataHora(o.em) + '</small>' : "") +
+          (o.foto && /^data:image\//.test(o.foto) ? '<img src="' + o.foto + '" alt="Foto da ocorrência">' : "") + "</div>";
+      }).join("");
+    } else $("ocorrencia-alerta").classList.add("oculto");
     if(dados.whatsapp) $("btn-whats").href = "https://wa.me/" + String(dados.whatsapp).replace(/\D/g,"");
     if(dados.origem && dados.destino) desenharMapa(dados.origem, dados.destino);
     else $("mapa-fallback").textContent = "Rota a confirmar.";
