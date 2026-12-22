@@ -202,6 +202,23 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .transp-detalhe{color:var(--muted);font-size:13.5px;line-height:1.45}
 .transp-botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .transp-botoes .btn{flex:1 1 auto}
+.foto-status{font-size:13.5px;font-weight:700;margin-top:8px;color:var(--muted)}
+.foto-status.ok{color:#22c55e}.foto-status.erro{color:#f87171}
+.passo-box{margin-top:12px;border:1px solid #2b3440;background:rgba(10,12,15,.55);border-radius:14px;padding:12px}
+.passo-box.atual{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.35)}
+.passo-box.feito{border-color:#14532d;opacity:.92}
+.passo-tit{font-weight:900;font-size:16px;display:flex;gap:8px;align-items:center}
+.passo-num{background:var(--red);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 26px}
+.passo-box.feito .passo-num{background:#22c55e}
+.passo-check{color:var(--muted);font-size:13.5px;line-height:1.7;margin:6px 0}
+.passo-check .ok{color:#22c55e;font-weight:800}.passo-check .falta{color:#fbbf24;font-weight:800}
+.passo-box .btn{width:100%;min-height:54px;font-size:16px}
+.exec-box{margin:14px 0 4px;border:1.5px solid #14532d;background:linear-gradient(160deg,rgba(20,83,45,.22),rgba(18,20,24,.92));border-radius:18px;padding:16px}
+.exec-tit{font-weight:900;font-size:18px;display:flex;gap:8px;align-items:center}
+.exec-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.exec-item{margin-top:12px;border-top:1px solid #2b3440;padding-top:12px}
+.selo-concluido{display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#fff;font-weight:900;font-size:13px;letter-spacing:.4px;border-radius:99px;padding:6px 12px;margin:6px 0}
+.selo-concluido svg{width:16px;height:16px}
 /* ---------- modal e toast ---------- */
 .modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
@@ -359,6 +376,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
 
 
     <div id="servicoAtivo"></div>
+    <div id="servicosExecutados"></div>
 
     <div class="weather-card" id="weatherCard">
       <div class="weather-top">
@@ -905,7 +923,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
         <div><div class="transp-nome">Foto do motoqueiro</div>
         <div class="transp-detalhe">Escolha uma vez: fica salva neste aparelho e entra sozinha no Serviço ativo, no link do cliente e no PDF. Foto comprimida e redonda.</div>
         <div class="transp-botoes"><button class="btn btn-dark" type="button" id="cfgTranspFotoTrocar">Escolher / trocar foto</button>
-        <button class="btn btn-dark" type="button" id="cfgTranspFotoRemover">Remover foto</button></div></div>
+        <button class="btn btn-dark" type="button" id="cfgTranspFotoRemover">Remover foto</button></div><div class="foto-status" id="cfgFotoStatus">Foto ainda não salva neste aparelho.</div></div>
       </div>
       <input type="file" id="cfgTranspFotoInput" accept="image/*" style="display:none">
       <div class="fgrid">
@@ -1033,19 +1051,19 @@ nav#tabbar button.active{color:#fff;background:#342027}
 
 <!-- ======= MODAIS ======= -->
 <div class="modal" id="modal-retirada"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Confirmar retirada</h3>
+  <h3 class="ctitle" style="margin-top:0">Passo 1 · Retirada</h3><p class="note">Tire a foto do material, escreva quem entregou na coleta e confirme. O cliente recebe a etapa Coletado no link dele.</p>
   <p id="retiradaResumo"></p>
   <div class="entrega-hora" id="retiradaHora"></div>
   <div class="field full"><label>Retirado com (nome)</label><input id="retiradaCom" placeholder="Quem entregou na coleta"></div>
   <div class="btnrow"><label class="btn btn-dark" for="retiradaFotoInput" style="margin-top:0">Fotos da retirada (até 3)</label></div>
   <input type="file" id="retiradaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
   <div class="thumbs" id="retiradaFotoThumb"></div>
-  <div class="btnrow"><button class="btn btn-green" type="button" id="retiradaConfirmar">Confirmar retirada</button>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="retiradaConfirmar">Confirmar retirado</button>
   <button class="btn btn-dark" type="button" id="retiradaCancelar">Cancelar</button></div>
   <p class="note">Até 3 fotos da retirada, comprimidas automaticamente. Ficam guardadas dentro do aplicativo, neste aparelho, e entram no comprovante do cliente. No link, o cliente vê só o horário da coleta. Pra baixar pra galeria, use o botão Baixar no Histórico.</p>
 </div></div>
 <div class="modal" id="modal-entrega"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Confirmar entrega</h3>
+  <h3 class="ctitle" style="margin-top:0">Passo 2 · Entrega</h3><p class="note">Foto da entrega, nome e documento digitado de quem recebeu (documento é opcional), assinatura com o dedo e vídeo se quiser. Depois finalize o serviço.</p>
   <p id="entregaResumo"></p>
   <div class="entrega-hora" id="entregaHora"></div>
   <div class="field full"><label>Nome de quem recebeu</label><input id="entregaRecebidoPor" placeholder="Nome de quem recebeu"></div>
@@ -1061,7 +1079,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <div class="btnrow"><label class="btn btn-dark" for="entregaVideoInput" style="margin-top:0">Gravar / anexar vídeo da entrega</label></div>
   <input type="file" id="entregaVideoInput" accept="video/mp4,video/webm,video/quicktime,video/3gpp,video/x-matroska,video/*" capture="environment" style="display:none">
   <div class="thumbs" id="entregaVideoThumb"></div>
-  <div class="btnrow"><button class="btn btn-green" type="button" id="entregaConfirmar">Confirmar entrega</button>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="entregaConfirmar">Finalizar serviço</button>
   <button class="btn btn-dark" type="button" id="entregaCancelar">Cancelar</button></div>
   <p class="note">Limites: até 3 fotos da entrega e 1 vídeo curto de até 30 segundos e 25 MB (MP4, WebM, MOV ou 3GP). Fotos são comprimidas automaticamente. Assinatura, fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp. O cliente vê no link apenas o horário e o nome de quem recebeu.</p>
 </div></div>
@@ -1160,10 +1178,15 @@ dados.servicos.push({
   obs: "", pedagio: 48.50, adicional: 25, tempo: "~ 6h30"
 });
 
-function salvar(){ atualizarTudo(); persistir(); }
+function salvar(){
+  var gravacao = persistir();
+  try{ atualizarTudo(); }catch(e){}
+  return gravacao;
+}
 
 /* ---------- salvamento no aparelho (IndexedDB) ---------- */
 var DB_NOME = "r1fretes-db";
+var ultimoErroGravacao = "";
 var dbPromessa = null;
 function abrirDB(){
   if(dbPromessa) return dbPromessa;
@@ -1198,7 +1221,10 @@ function idbSet(loja, chave, valor){
       tx.onerror = function(){ rej(tx.error); };
       tx.onabort = function(){ rej(tx.error || new Error("Gravação interrompida.")); };
     });
-  }).then(function(){ return true; }, function(){ return false; });
+  }).then(function(){ return true; }, function(e){
+    ultimoErroGravacao = (e && e.name) ? e.name : "";
+    return false;
+  });
 }
 function idbGet(loja, chave){
   return abrirDB().then(function(db){
@@ -1238,22 +1264,26 @@ var cargaPendente = false;
 var configAlterada = false;
 var filaGravacao = Promise.resolve();
 var falhaSalvarAvisada = false;
-function avisarFalhaSalvar(){
-  if(falhaSalvarAvisada) return;
+function avisarFalhaSalvar(motivo){
   falhaSalvarAvisada = true;
-  aviso("Não foi possível salvar no aparelho. Confira se o navegador não está no modo anônimo e se há espaço livre: sem salvar, os dados se perdem ao fechar o aplicativo.");
+  var extra = motivo === "QuotaExceededError"
+    ? " O armazenamento do aparelho encheu, provavelmente com fotos e vídeos guardados no aplicativo. Baixe e apague mídias antigas pra liberar espaço."
+    : " Confira se o navegador não está no modo anônimo e se há espaço livre.";
+  aviso("ATENÇÃO: NÃO foi possível salvar no aparelho." + extra + " Sem salvar, o serviço some ao fechar o aplicativo. Não feche antes de resolver.");
 }
 function gravarEstado(){
   filaGravacao = filaGravacao.then(function(){
     return idbSet("estado", "dados", dados);
   }).then(function(ok){
-    if(ok === false) avisarFalhaSalvar();
+    if(ok === false) avisarFalhaSalvar(ultimoErroGravacao);
+    else falhaSalvarAvisada = false;
+    return ok;
   });
   return filaGravacao;
 }
 function persistir(){
-  if(!cargaPronta){ cargaPendente = true; return; }
-  gravarEstado();
+  if(!cargaPronta){ cargaPendente = true; return Promise.resolve(null); }
+  return gravarEstado();
 }
 
 /* ---------- toast e confirmação ---------- */
@@ -1311,13 +1341,12 @@ $("btn-entrar").addEventListener("click", function(){
 });
 
 function atualizarTudo(){
-  atualizarInicio();
-  atualizarMenu();
-  renderServicos();
-  if(typeof renderServicoAtivo === "function") renderServicoAtivo();
-  renderDespesas();
-  renderRelatorio();
-  if(typeof renderLojas === "function") renderLojas();
+  [atualizarInicio, atualizarMenu, renderServicos,
+   (typeof renderServicoAtivo === "function" ? renderServicoAtivo : null),
+   (typeof renderServicosExecutados === "function" ? renderServicosExecutados : null),
+   renderDespesas, renderRelatorio,
+   (typeof renderLojas === "function" ? renderLojas : null)
+  ].forEach(function(fn){ if(fn){ try{ fn(); }catch(e){} } });
 }
 
 /* ---------- tela de início / visão geral ---------- */
@@ -1342,7 +1371,7 @@ function atualizarInicio(){
   $("sAndamento").textContent = s.filter(function(x){ return x.status === "Em andamento"; }).length;
   $("sKm").textContent = t.km.toLocaleString("pt-BR") + " km";
   $("sOrcamentos").textContent = s.filter(function(x){ return x.status === "Orçamento"; }).length;
-  var ult = s.slice().sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); }).slice(0,4);
+  var ult = s.slice().sort(function(a,b){ return (String(b.data||"")+String(b.hora||"")).localeCompare(String(a.data||"")+String(a.hora||"")); }).slice(0,4);
   $("ultimos").innerHTML = ult.length ? ult.map(function(x){
     return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
       '<small>'+textoSeguro(x.cliente||"Sem cliente")+' · '+textoSeguro(x.destino||"Destino não informado")+'</small><br>'+
@@ -1384,6 +1413,47 @@ function renderFotoPerfil(){
   var box = $("cfgTranspFotoBox"); if(!box) return;
   box.innerHTML = fotoTransportadorHTML((dados.config||{}).transportadorFoto || "", (dados.config||{}).transportadorNome || "");
 }
+var FOTO_PERFIL_CHAVE = "perfil-transportador-foto";
+function statusFotoPerfil(txt, classe){
+  var el = $("cfgFotoStatus"); if(!el) return;
+  el.textContent = txt; el.className = "foto-status" + (classe ? " " + classe : "");
+}
+function guardarFotoPerfil(dataUrl){
+  /* Foto salva SEPARADA do pacote inteiro de dados, em dois lugares do
+     aparelho, e só confirma depois de reler e conferir. Antes ela ia
+     só dentro do estado completo e o aviso de sucesso saía antes da
+     gravação: se a gravação falhasse ou o app fechasse, sumia calado. */
+  var lsOk = false;
+  try{ localStorage.setItem("r1_perfil_foto", dataUrl); lsOk = localStorage.getItem("r1_perfil_foto") === dataUrl; }catch(e){}
+  return idbSet("midias", FOTO_PERFIL_CHAVE, dataUrl).then(function(){
+    return idbGet("midias", FOTO_PERFIL_CHAVE);
+  }).then(function(lido){
+    var idbOk = lido === dataUrl;
+    if(!idbOk && !lsOk) return false;
+    dados.config.transportadorFoto = dataUrl; configAlterada = true;
+    return Promise.resolve(salvar()).then(function(){ return true; });
+  }).catch(function(){ return lsOk; });
+}
+function apagarFotoPerfil(){
+  try{ localStorage.removeItem("r1_perfil_foto"); }catch(e){}
+  return idbDel("midias", FOTO_PERFIL_CHAVE).then(function(){
+    dados.config.transportadorFoto = ""; configAlterada = true;
+    return Promise.resolve(salvar());
+  });
+}
+function carregarFotoPerfilSalva(){
+  return idbGet("midias", FOTO_PERFIL_CHAVE).then(function(foto){
+    if(!foto){ try{ foto = localStorage.getItem("r1_perfil_foto") || ""; }catch(e){ foto = ""; } }
+    if(foto && foto !== (dados.config||{}).transportadorFoto){
+      dados.config.transportadorFoto = foto;
+      if(!fotoTransportadorForm) fotoTransportadorForm = foto;
+    }
+    renderFotoPerfil(); renderFotoServicoForm();
+    if((dados.config||{}).transportadorFoto)
+      statusFotoPerfil("Foto salva neste aparelho. Fica fixa ao fechar e abrir o aplicativo.", "ok");
+    return foto || "";
+  }).catch(function(){ return ""; });
+}
 function renderFotoServicoForm(){
   var box = $("svTranspFotoBox"); if(!box) return;
   box.innerHTML = fotoTransportadorHTML(fotoTransportadorForm, ler("svTransportador"));
@@ -1395,10 +1465,10 @@ function comprimirFotoTransportador(arquivo){
     img.onload = function(){
       var lado = Math.min(img.width, img.height) || 1;
       var sx = (img.width - lado) / 2, sy = (img.height - lado) / 2;
-      var cv = document.createElement("canvas"); cv.width = 320; cv.height = 320;
-      cv.getContext("2d").drawImage(img, sx, sy, lado, lado, 0, 0, 320, 320);
+      var cv = document.createElement("canvas"); cv.width = 240; cv.height = 240;
+      cv.getContext("2d").drawImage(img, sx, sy, lado, lado, 0, 0, 240, 240);
       URL.revokeObjectURL(url);
-      res(cv.toDataURL("image/jpeg", 0.78));
+      res(cv.toDataURL("image/jpeg", 0.72));
     };
     img.onerror = function(){ URL.revokeObjectURL(url); res(null); };
     img.src = url;
@@ -1413,7 +1483,12 @@ function prefillTransportadorForm(){
   renderFotoServicoForm();
 }
 document.addEventListener("DOMContentLoaded", function(){
-  try{ prefillTransportadorForm(); renderFotoPerfil(); }catch(e){}
+  try{
+    var fotoLS = ""; try{ fotoLS = localStorage.getItem("r1_perfil_foto") || ""; }catch(e2){}
+    if(fotoLS && !dados.config.transportadorFoto) dados.config.transportadorFoto = fotoLS;
+    prefillTransportadorForm(); renderFotoPerfil();
+    if(dados.config.transportadorFoto) statusFotoPerfil("Foto salva neste aparelho. Fica fixa ao fechar e abrir o aplicativo.", "ok");
+  }catch(e){}
   ["svPlacaMoto","cfgPlacaMoto"].forEach(function(id){
     var el = $(id); if(!el) return;
     el.addEventListener("input", function(){ el.value = formatarPlaca(el.value); });
@@ -1422,16 +1497,32 @@ document.addEventListener("DOMContentLoaded", function(){
   if(cfgInput){
     $("cfgTranspFotoTrocar").addEventListener("click", function(){ cfgInput.click(); });
     $("cfgTranspFotoRemover").addEventListener("click", function(){
-      dados.config.transportadorFoto = ""; configAlterada = true; salvar(); renderFotoPerfil();
-      aviso("Foto do transportador removida do perfil salvo.");
+      statusFotoPerfil("Removendo foto...");
+      apagarFotoPerfil().then(function(){
+        renderFotoPerfil();
+        statusFotoPerfil("Foto removida. Escolha outra quando quiser.");
+        aviso("Foto do transportador removida do perfil salvo.");
+      });
     });
     cfgInput.addEventListener("change", function(e){
       var arq = e.target.files && e.target.files[0]; e.target.value = "";
       if(!arq) return;
+      statusFotoPerfil("Salvando foto neste aparelho...");
       comprimirFotoTransportador(arq).then(function(dataUrl){
-        if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
-        dados.config.transportadorFoto = dataUrl; configAlterada = true; salvar(); renderFotoPerfil();
-        aviso("Foto do transportador salva neste aparelho.");
+        if(!dataUrl){
+          statusFotoPerfil("Não foi possível ler essa foto. Tente outra foto da galeria.", "erro");
+          aviso("Não foi possível ler essa foto. Tente outra foto da galeria."); return;
+        }
+        guardarFotoPerfil(dataUrl).then(function(ok){
+          renderFotoPerfil();
+          if(ok){
+            statusFotoPerfil("Foto salva neste aparelho. Fica fixa ao fechar e abrir o aplicativo.", "ok");
+            aviso("Foto salva! Ela fica fixa no seu perfil.");
+          } else {
+            statusFotoPerfil("ATENÇÃO: a foto NÃO salvou. Libere espaço no aparelho e tente de novo. Não feche o aplicativo antes.", "erro");
+            aviso("ATENÇÃO: a foto NÃO salvou neste aparelho. Libere espaço e tente de novo.");
+          }
+        });
       });
     });
   }
@@ -1536,10 +1627,23 @@ $("formServico").addEventListener("submit", function(e){
     if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
     if(item.modeloMoto) dados.config.moto = item.modeloMoto;
     aplicarMidiasForm(item.id);
-    salvar();
+    var eraEdicao = !!anterior;
+    var gravacao = salvar();
     if(item.acompCodigo) sincronizarAcomp(item, true);
-    limparServico();
-    aviso("Serviço salvo com sucesso!");
+    Promise.resolve(gravacao).then(function(ok){
+      if(ok === false){
+        aviso("ATENÇÃO: o serviço NÃO ficou salvo no aparelho. O formulário continua preenchido: libere espaço (baixe e apague fotos/vídeos antigos) e toque em Salvar serviço de novo. Não feche o aplicativo.");
+        return;
+      }
+      limparServico();
+      var campoBusca = $("buscaServico"); if(campoBusca) campoBusca.value = "";
+      try{ renderServicos(); }catch(e){}
+      var cartao = document.getElementById("hist-" + item.id);
+      if(cartao) cartao.scrollIntoView({block:"center"});
+      aviso(eraEdicao
+        ? "Serviço nº " + item.numero + " atualizado e salvo. Ele está no Histórico, destacado na tela."
+        : "Serviço nº " + item.numero + " salvo com sucesso! Ele está no Histórico, destacado na tela.");
+    });
   };
   if(recebido > valor && valor > 0){
     confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
@@ -1914,7 +2018,7 @@ function abrirConfirmarEntrega(x){
       if(x.status === "Agendado" || x.status === "Em andamento") x.status = "Concluído";
       $("modal-entrega").classList.remove("show"); entregaAtual = null;
       salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
-      aviso("Entrega confirmada com assinatura e hora. Saiu do Serviço ativo e continua no Histórico.");
+      aviso("Serviço finalizado e movido para Serviços executados. O PDF e a prova ficam lá e no Histórico.");
     });
   });
 })();
@@ -1952,6 +2056,45 @@ function definirAtivoMinimizado(min){
   try{ localStorage.setItem("r1_servico_ativo_min", min ? "1" : "0"); }catch(e){}
   renderServicoAtivo();
 }
+function passoGuiadoHTML(x){
+  var atual = x.acompEtapa || "recebido";
+  var retiradaFeita = atual === "coletado" || atual === "saiu" || atual === "entregue" || !!x.retiradaEm;
+  var saiuFeito = atual === "saiu" || atual === "entregue";
+  var temFotoRet = !!((x.fotosRetirada||[]).length || x.fotoRetirada);
+  var temFotoEnt = !!((x.fotosEntrega||[]).length || x.fotoEntrega);
+  function item(ok, txt){ return '<div><span class="'+(ok?'ok':'falta')+'">'+(ok?'Feito':'Falta')+'</span> · '+txt+'</div>'; }
+  var h = '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
+    '<div class="passo-tit"><span class="passo-num">1</span> Retirada</div>' +
+    '<div class="passo-check">' +
+      item(temFotoRet, 'Foto da retirada') +
+      item(!!(x.retiradoCom||x.retirarCom), 'Nome de quem entregou na coleta' + ((x.retiradoCom||x.retirarCom) ? ': ' + textoSeguro(x.retiradoCom||x.retirarCom) : '')) +
+      item(retiradaFeita, 'Confirmar retirado (o cliente recebe a etapa Coletado)' + (x.retiradaEm ? ' · ' + new Date(x.retiradaEm).toLocaleString("pt-BR") : '')) +
+    '</div>' +
+    '<button class="btn '+(retiradaFeita?'btn-dark':'btn-green')+'" data-acao="passo-retirada" data-id="'+x.id+'">' +
+      (retiradaFeita ? 'Retirada feita · ver ou refazer foto' : 'Tirar foto e confirmar retirada') + '</button></div>';
+  h += '<div class="passo-box '+(retiradaFeita && !saiuFeito ? 'atual' : (saiuFeito?'feito':''))+'">' +
+    '<div class="passo-tit"><span class="passo-num">2</span> Entrega</div>' +
+    '<div class="passo-check">' +
+      item(saiuFeito, 'Saiu para entrega (avisa o cliente que está a caminho)') +
+      item(temFotoEnt, 'Foto da entrega') +
+      item(!!(x.recebidoPor||x.entregarPara), 'Nome de quem recebeu' + ((x.recebidoPor||x.entregarPara) ? ': ' + textoSeguro(x.recebidoPor||x.entregarPara) : '')) +
+      item(!!x.recebidoDocNumero, 'Documento digitado de quem recebeu (opcional)') +
+      item(!!x.assinaturaEntrega, 'Assinatura de quem recebeu') +
+      item(!!x.videoEntrega, 'Vídeo da entrega (opcional, até 30 segundos)') +
+    '</div>' +
+    (saiuFeito ? '' : '<button class="btn btn-dark" data-acao="passo-saiu" data-id="'+x.id+'" style="margin-bottom:8px">Saiu para entrega</button>') +
+    '<button class="btn '+(retiradaFeita?'btn-green':'btn-dark')+'" data-acao="passo-entrega" data-id="'+x.id+'">Foto, documento, assinatura e finalizar serviço</button></div>';
+  if(!x.acompCodigo){
+    h += '<div class="acomp-box"><div class="acomp-tit">Acompanhamento do cliente</div>' +
+      '<div class="acomp-sub">Crie o link pra o cliente acompanhar pelo mapa, sem instalar nada.</div>' +
+      '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-criar" data-id="'+x.id+'">Criar acompanhamento</button></div></div>';
+  } else {
+    h += '<div class="btnrow" style="margin-top:10px"><button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar acompanhamento pro cliente</button>' +
+      '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>' +
+      (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '');
+  }
+  return h;
+}
 function renderServicoAtivo(){
   var box = $("servicoAtivo"); if(!box) return;
   var ativos = servicosAtivos();
@@ -1966,7 +2109,7 @@ function renderServicoAtivo(){
   }
   box.innerHTML = '<div class="ativo-box"><div class="ativo-tit"><span class="ativo-ponto"></span>'+pin+'Serviço ativo'+(ativos.length>1?' ('+ativos.length+')':'')+
     '<button type="button" class="ativo-minimizar" data-acao="ativo-minimizar" aria-label="Minimizar Serviço ativo">Minimizar</button></div>'+
-    '<div class="ativo-sub">Toque na etapa conforme o serviço anda. Cada cliente tem seu link próprio e acompanha só o dele.</div>'+
+    '<div class="ativo-sub">Siga os passos na ordem, sem procurar botão: Passo 1 Retirada, Passo 2 Entrega. Cada cliente tem seu link próprio e acompanha só o dele, um serviço não atrapalha o outro.</div>'+
     ativos.map(function(x){
       var atual = x.acompEtapa || "recebido";
       return '<div class="ativo-item">'+
@@ -1983,7 +2126,7 @@ function renderServicoAtivo(){
           ? '<div class="entrega-resumo">'+ACOMP_ETAPAS.filter(function(e){ return x.acompEtapas[e]; })
               .map(function(e){ return ACOMP_ROTULOS[e] + " " + new Date(x.acompEtapas[e]).toLocaleString("pt-BR"); }).join(" · ")+'</div>' : '')+
         resumoEntrega(x) +
-        blocoAcomp(x)+'</div>';
+        passoGuiadoHTML(x)+'</div>';
     }).join("")+'</div>';
 }
 $("servicoAtivo").addEventListener("click", function(e){
@@ -2009,6 +2152,15 @@ $("servicoAtivo").addEventListener("click", function(e){
     salvar(); sincronizarAcomp(x, false);
     aviso(etapa === "entregue" ? "Entregue. Saiu do Serviço ativo e continua no Histórico." : "Etapa atualizada: " + ACOMP_ROTULOS[etapa]);
   }
+  if(acao === "passo-retirada"){ abrirConfirmarRetirada(x); return; }
+  if(acao === "passo-entrega"){ abrirConfirmarEntrega(x); return; }
+  if(acao === "passo-saiu"){
+    x.acompEtapa = "saiu"; x.acompEtapas = x.acompEtapas || {};
+    if(!x.acompEtapas.saiu) x.acompEtapas.saiu = new Date().toISOString();
+    salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
+    aviso("Saiu para entrega. O cliente já vê essa etapa no link dele.");
+    return;
+  }
   if(acao === "acomp-enviar") enviarAcompWhats(x);
   if(acao === "acomp-copiar"){
     var link = linkAcomp(x);
@@ -2018,13 +2170,68 @@ $("servicoAtivo").addEventListener("click", function(e){
   }
 });
 
+function servicosExecutadosLista(){
+  return (dados.servicos||[]).filter(function(x){
+    return x.status === "Concluído" || (x.acompEtapa||"") === "entregue";
+  }).sort(function(a,b){
+    return String(b.entregueEm||((b.data||"")+(b.hora||""))).localeCompare(String(a.entregueEm||((a.data||"")+(a.hora||""))));
+  });
+}
+function renderServicosExecutados(){
+  var box = $("servicosExecutados"); if(!box) return;
+  var lista = servicosExecutadosLista();
+  if(!lista.length){ box.innerHTML = ""; return; }
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+  box.innerHTML = '<div class="exec-box"><div class="exec-tit">'+check+'Serviços executados ('+lista.length+')</div>' +
+    '<div class="exec-sub">Serviços finalizados, separados dos ativos. Aqui ficam o PDF, a prova da entrega e o link do cliente. O Histórico continua com todos os serviços.</div>' +
+    lista.slice(0,10).map(function(x){
+      return '<div class="exec-item">' +
+        '<div class="ativo-cliente">'+textoSeguro(x.cliente||"Sem cliente")+'</div>' +
+        '<div class="ativo-rota">'+textoSeguro(x.origem||"Origem")+' \u2192 '+textoSeguro(x.destino||"Destino")+'</div>' +
+        '<span class="selo-concluido">'+check+'CONCLU\u00cdDO'+(x.entregueEm ? ' \u00b7 '+new Date(x.entregueEm).toLocaleString("pt-BR") : '')+'</span>' +
+        resumoEntrega(x) + provaEntrega(x) +
+        '<div class="btnrow"><button class="btn btn-red" data-acao="doc" data-id="'+x.id+'">PDF do cliente</button>' +
+        (x.acompCodigo ? '<button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar link</button><button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button>' : '') +
+        '</div></div>';
+    }).join("") +
+    (lista.length>10 ? '<div class="exec-sub">Mostrando os 10 mais recentes. Todos continuam no Histórico de Serviços.</div>' : '') +
+    '</div>';
+}
+$("servicosExecutados").addEventListener("click", function(e){
+  var b = e.target.closest("[data-acao]"); if(!b) return;
+  var id = b.getAttribute("data-id"), acao = b.getAttribute("data-acao"), x = null;
+  dados.servicos.forEach(function(sv){ if(sv.id === id) x = sv; });
+  if(!x) return;
+  if(acao === "doc"){ docAtual = docDeServico(x); docOrigem = "menu"; ir("documento"); renderDocumento(); }
+  if(acao === "acomp-enviar") enviarAcompWhats(x);
+  if(acao === "acomp-copiar"){
+    var link = linkAcomp(x);
+    if(navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(link).then(function(){ aviso("Link de acompanhamento copiado."); }, function(){ aviso(link); });
+    else aviso(link);
+  }
+  if(acao === "video-enviar") enviarVideoWhats(x);
+  if(acao === "video-ver") verVideoEntrega(x);
+  if(acao === "video-baixar") baixarVideoEntrega(x);
+  if(acao === "assinatura-baixar" && x.assinaturaEntrega) baixarArquivo(x.assinaturaEntrega, "assinatura-entrega.png");
+  if(acao === "fotos-baixar"){
+    ((x.fotosRetirada||[]).concat(x.fotoRetirada && !(x.fotosRetirada||[]).length ? [x.fotoRetirada] : []))
+      .forEach(function(src,i){ setTimeout(function(){ baixarArquivo(src, "foto-retirada-" + (i+1) + ".jpg"); }, i*400); });
+    ((x.fotosEntrega||[]).concat(x.fotoEntrega && !(x.fotosEntrega||[]).length ? [x.fotoEntrega] : []))
+      .forEach(function(src,i){ setTimeout(function(){ baixarArquivo(src, "foto-entrega-" + (i+1) + ".jpg"); }, 1200 + i*400); });
+  }
+});
 function renderServicos(){
   var busca = (ler("buscaServico")||"").toLowerCase();
-  var lista = dados.servicos.slice()
-    .sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); })
+  var lista = (dados.servicos||[]).slice()
+    .sort(function(a,b){ return (String(b.data||"")+String(b.hora||"")).localeCompare(String(a.data||"")+String(a.hora||"")); })
     .filter(function(x){ return [x.cliente,x.destino,x.tipo,x.status].join(" ").toLowerCase().indexOf(busca) >= 0; });
-  $("listaServicos").innerHTML = lista.length ? lista.map(function(x){
-    return '<div class="item">'+
+  var contador = '<div class="note" style="margin:4px 0 10px">Mostrando ' + lista.length + ' de ' +
+    (dados.servicos||[]).length + ' serviço(s) salvo(s)' +
+    (busca ? ' — busca ativa: "' + textoSeguro(busca) + '". Limpe a busca pra ver todos.' : '') + '</div>';
+  $("listaServicos").innerHTML = contador + (lista.length ? lista.map(function(x){
+   try{
+    return '<div class="item" id="hist-' + x.id + '">'+
       '<div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
       '<small>'+fmtData(x.data)+' '+textoSeguro(x.hora||"")+' · '+textoSeguro(x.cliente||"Sem cliente")+'</small>'+
       '<p>'+textoSeguro(x.origem||"Origem")+' → '+textoSeguro(x.destino||"Destino")+'</p>'+
@@ -2038,7 +2245,15 @@ function renderServicos(){
         '<button class="btn btn-dark" data-acao="editar" data-id="'+x.id+'">Editar</button>'+
         '<button class="btn btn-danger" data-acao="excluir" data-id="'+x.id+'">Excluir</button>'+
       '</div>'+ resumoEntrega(x) + provaEntrega(x) + blocoAcomp(x) +'</div>';
-  }).join("") : '<div class="empty">Nenhum serviço encontrado.</div>';
+   }catch(e){
+    return '<div class="item" id="hist-' + x.id + '"><div class="itemtop"><strong>' +
+      textoSeguro(x.tipo||"Serviço") + '</strong><strong>' + dinheiro(x.valor) + '</strong></div>' +
+      '<small>' + fmtData(x.data) + ' ' + textoSeguro(x.hora||"") + ' · ' +
+      textoSeguro(x.cliente||"Sem cliente") + '</small><br>' +
+      '<span class="tag">' + textoSeguro(x.status||"") + '</span></div>';
+   }
+  }).join("") : '<div class="empty">Nenhum serviço encontrado.' +
+    (busca ? ' Limpe o campo de busca acima pra ver todos os serviços salvos.' : '') + '</div>');
 }
 $("buscaServico").addEventListener("input", renderServicos);
 $("listaServicos").addEventListener("click", function(e){
@@ -2099,7 +2314,7 @@ function editarServico(x){
   if(!$("svModeloMoto").value) $("svModeloMoto").value = (dados.config||{}).moto || "";
   fotoTransportadorForm = x.transportadorFoto || (dados.config||{}).transportadorFoto || "";
   renderFotoServicoForm();
-  $("tituloServico").textContent = "Editar serviço";
+  $("tituloServico").textContent = "Editar serviço nº " + (x.numero||"") + " (salvar altera este mesmo serviço)";
   carregarMidiasForm(x.id);
   ir("servicos");
   window.scrollTo(0,0);
@@ -3155,8 +3370,13 @@ $("btnSalvarMoto").addEventListener("click", function(){
   dados.config.manutencao = numero("cfgManutencao");
   dados.config.documentacao = numero("cfgDocumentacao");
   dados.config.meta = numero("cfgMeta");
-  salvar();
-  aviso("Perfil do transportador e moto salvos!");
+  Promise.resolve(salvar()).then(function(ok){
+    if(ok === false){
+      aviso("ATENÇÃO: o perfil NÃO ficou salvo no aparelho. Libere espaço e toque em Salvar de novo.");
+      return;
+    }
+    aviso("Perfil do transportador e moto salvos!");
+  });
 });
 $("btnSalvarPrecos").addEventListener("click", function(){
   configAlterada = true;
@@ -3900,7 +4120,20 @@ function mesclarListas(atual, salvo){
   (atual || []).forEach(function(x){ if(x && x.id) mapa[x.id] = x; });
   return Object.keys(mapa).map(function(k){ return mapa[k]; });
 }
-idbGet("estado", "dados").then(function(salvo){
+function carregarEstado(tentativa){
+  return abrirDB().then(function(db){
+    return new Promise(function(res, rej){
+      var rq = db.transaction("estado", "readonly").objectStore("estado").get("dados");
+      rq.onsuccess = function(){ res(rq.result); };
+      rq.onerror = function(){ rej(rq.error); };
+    });
+  }).catch(function(e){
+    if((tentativa||0) < 3) return new Promise(function(r){ setTimeout(r, 600); })
+      .then(function(){ return carregarEstado((tentativa||0)+1); });
+    throw e;
+  });
+}
+carregarEstado(0).then(function(salvo){
   if(salvo && Array.isArray(salvo.servicos)){
     var base = dados.config;
     if(cargaPendente){
@@ -3928,10 +4161,15 @@ idbGet("estado", "dados").then(function(salvo){
     }
   }
   cargaPronta = true;
-  carregarConfig();
+  try{ carregarConfig(); }catch(e){}
+  carregarFotoPerfilSalva().then(function(){ try{ atualizarTudo(); }catch(e){} });
   atualizarTudo();
-  calcularOrcamento();
+  try{ calcularOrcamento(); }catch(e){}
   if(cargaPendente){ cargaPendente = false; gravarEstado(); }
+}).catch(function(){
+  /* Não conseguiu ler o banco: NÃO marca carga pronta, pra nenhuma gravação
+     sobrescrever os serviços guardados com a tela vazia. */
+  aviso("Não consegui ler os dados salvos neste aparelho agora. Feche outras abas do aplicativo e abra de novo. Nada foi apagado.");
 });
 </script>
 
