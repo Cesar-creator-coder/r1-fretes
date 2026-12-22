@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06231f">
+<title>Acompanhe seu pedido · Silverius Entregas &amp; Diligências Empresariais</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6f5;color:#10201c}
+.topo{background:#fff;border-bottom:1px solid #e3eae7;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.topo .selo{width:46px;height:46px;border-radius:12px;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:19px;flex:0 0 auto}
+.topo .selo em{color:#ff2015;font-style:italic}
+.topo h1{font-size:19px;margin:0;line-height:1.2}
+.topo p{margin:2px 0 0;color:#5b6b66;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
+.cartao{background:linear-gradient(160deg,#07332c,#06231f);color:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 18px 40px rgba(6,35,31,.25)}
+.pilula{display:inline-block;background:#1faa59;color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px}
+.cartao h2{font-size:34px;line-height:1.12;margin:14px 0 8px}
+.cartao .sub{color:#cfe3dc;font-size:16.5px;line-height:1.5;margin:0}
+.previsao{background:rgba(255,255,255,.08);border-radius:16px;padding:13px 16px;margin-top:18px;display:inline-block;max-width:100%}
+.previsao small{display:block;color:#9fc4b8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.previsao b{font-size:19px}
+#mapa{height:300px;border-radius:18px;margin-top:18px;overflow:hidden;background:#0b2e28;position:relative;z-index:0}
+.mapa-fallback{height:100%;display:flex;align-items:center;justify-content:center;color:#cfe3dc;text-align:center;padding:20px;font-size:15.5px;line-height:1.5}
+.rota-texto{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14.5px;color:#cfe3dc;flex-wrap:wrap}
+.rota-texto b{color:#fff}
+.progresso{background:#fff;border-radius:20px;padding:20px;margin-top:16px;border:1px solid #e3eae7}
+.progresso .linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.progresso h3{margin:0;font-size:18px}
+.progresso .pct{color:#1faa59;font-size:30px;font-weight:900}
+.barra{height:12px;background:#e6edea;border-radius:99px;margin:16px 0 12px;position:relative}
+.barra .enche{height:100%;background:#1faa59;border-radius:99px;transition:width .6s ease;width:8%}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.etapas div{color:#8a9893;font-size:13px;line-height:1.35}
+.etapas div.ativa{color:#0b6e39;font-weight:800}
+.etapas .hora{display:block;font-size:12px;font-weight:600;color:#8a9893;margin-top:2px}
+.detalhes{background:#fff;border-radius:20px;padding:20px;margin-top:16px;border:1px solid #e3eae7}
+.detalhes h3{margin:0 0 12px;font-size:18px}
+.detalhes dl{margin:0;display:grid;gap:10px}
+.detalhes .item{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eef2f0;padding-bottom:10px;font-size:15.5px}
+.detalhes .item:last-child{border-bottom:none;padding-bottom:0}
+.detalhes dt{color:#5b6b66}
+.detalhes dd{margin:0;font-weight:700;text-align:right}
+.btn-whats{display:flex;align-items:center;justify-content:center;gap:10px;background:#1faa59;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:16px;padding:16px;margin-top:16px;min-height:56px}
+.btn-whats svg{width:24px;height:24px}
+.rodape{text-align:center;color:#5b6b66;font-size:13.5px;margin-top:18px;line-height:1.5}
+.estado{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;border:1px solid #e3eae7}
+.estado h2{margin:0 0 8px;font-size:24px}
+.estado p{color:#5b6b66;font-size:16px;line-height:1.55;margin:0}
+.oculto{display:none!important}
+@media(max-width:560px){
+  .cartao h2{font-size:29px}
+  #mapa{height:250px}
+  .etapas div{font-size:12px}
+  .detalhes .item{flex-direction:column;gap:2px}
+  .detalhes dd{text-align:left}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="selo">R<em>1</em></div>
+  <div>
+    <h1>Silverius Entregas &amp; Diligências Empresariais</h1>
+    <p>Acompanhe seu pedido</p>
+  </div>
+</header>
+<main>
+  <section id="carregando" class="estado">
+    <h2>Carregando seu pedido</h2>
+    <p>Só um instante, estamos buscando o andamento da entrega.</p>
+  </section>
+
+  <section id="invalido" class="estado oculto">
+    <h2>Link não encontrado</h2>
+    <p>Este link de acompanhamento não é válido ou o pedido já foi encerrado. Confira se o link foi copiado inteiro ou fale com a gente no WhatsApp.</p>
+    <a class="btn-whats" href="https://wa.me/5518998165086?text=Ol%C3%A1!%20Meu%20link%20de%20acompanhamento%20n%C3%A3o%20abriu.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Falar no WhatsApp
+    </a>
+  </section>
+
+  <div id="conteudo" class="oculto">
+    <section class="cartao">
+      <span class="pilula" id="pilula">Pedido recebido</span>
+      <h2 id="titulo">Pedido recebido</h2>
+      <p class="sub" id="subtitulo">Recebemos seu pedido e já estamos cuidando dele.</p>
+      <div class="previsao" id="previsao-box">
+        <small id="previsao-rotulo">Previsão</small>
+        <b id="previsao">A confirmar</b>
+      </div>
+      <div id="mapa"><div class="mapa-fallback" id="mapa-fallback">Carregando o mapa da rota...</div></div>
+      <div class="rota-texto">
+        <span>De <b id="origem">Origem</b></span>
+        <span>Para <b id="destino">Destino</b></span>
+      </div>
+    </section>
+
+    <section class="progresso">
+      <div class="linha"><h3>Progresso da entrega</h3><span class="pct" id="pct">8%</span></div>
+      <div class="barra"><div class="enche" id="enche"></div></div>
+      <div class="etapas" id="etapas"></div>
+    </section>
+
+    <section class="detalhes">
+      <h3>Detalhes do serviço</h3>
+      <dl>
+        <div class="item"><dt>Serviço</dt><dd id="d-tipo">Entrega</dd></div>
+        <div class="item"><dt>Coleta</dt><dd id="d-origem">—</dd></div>
+        <div class="item"><dt>Entrega</dt><dd id="d-destino">—</dd></div>
+        <div class="item"><dt>Última atualização</dt><dd id="d-atualizado">—</dd></div>
+      </dl>
+    </section>
+
+    <a class="btn-whats" id="btn-whats" href="https://wa.me/5518998165086" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Falar com a Silverius no WhatsApp
+    </a>
+    <p class="rodape">Esta página atualiza sozinha conforme o serviço anda.<br>Você não precisa instalar nada.</p>
+  </div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  "use strict";
+  var DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/acompanhamentos_r1fretes/";
+  var ETAPAS = [
+    {id:"recebido", rotulo:"Recebido", titulo:"Pedido recebido", sub:"Recebemos seu pedido e já estamos cuidando dele.", pct:8},
+    {id:"coletado", rotulo:"Coletado", titulo:"Pedido coletado", sub:"Já coletamos e estamos preparando a saída para a entrega.", pct:38},
+    {id:"saiu", rotulo:"Saiu p/ entrega", titulo:"Saiu para entrega", sub:"Seu pedido está a caminho do destino.", pct:72},
+    {id:"entregue", rotulo:"Entregue", titulo:"Pedido entregue", sub:"Tudo certo! Seu pedido chegou ao destino. Obrigado pela confiança.", pct:100}
+  ];
+  function $(id){ return document.getElementById(id); }
+  function texto(el, valor){ el.textContent = valor == null || valor === "" ? "—" : String(valor); }
+  function fmtDataHora(iso){
+    if(!iso) return "";
+    var d = new Date(iso);
+    if(isNaN(d)) return "";
+    return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " às " +
+           d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  }
+  function fmtPrevisao(dados){
+    if(!dados.previsaoData) return "A confirmar";
+    var p = String(dados.previsaoData).split("-");
+    var data = p.length === 3 ? new Date(+p[0], +p[1]-1, +p[2]) : null;
+    var txt = data && !isNaN(data)
+      ? data.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"short"})
+      : dados.previsaoData;
+    if(dados.previsaoHora) txt += ", " + dados.previsaoHora;
+    return txt.charAt(0).toUpperCase() + txt.slice(1);
+  }
+
+  var codigo = new URLSearchParams(location.search).get("c") || "";
+  var mapaPronto = false, rotaChave = "";
+
+  function mostrarInvalido(){
+    $("carregando").classList.add("oculto");
+    $("conteudo").classList.add("oculto");
+    $("invalido").classList.remove("oculto");
+  }
+
+  function geocodificar(lugar){
+    return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(lugar))
+      .then(function(r){ return r.json(); })
+      .then(function(lista){
+        if(!lista || !lista.length) throw new Error("sem resultado");
+        return [parseFloat(lista[0].lat), parseFloat(lista[0].lon)];
+      });
+  }
+
+  function desenharMapa(origem, destino){
+    var chave = origem + "|" + destino;
+    if(mapaPronto && chave === rotaChave) return;
+    rotaChave = chave;
+    if(typeof L === "undefined"){
+      $("mapa-fallback").textContent = "Rota de " + origem + " até " + destino + ".";
+      return;
+    }
+    Promise.all([geocodificar(origem), geocodificar(destino)]).then(function(pontos){
+      var a = pontos[0], b = pontos[1];
+      if(!mapaPronto){
+        $("mapa").innerHTML = "";
+        window._mapaRastreio = L.map("mapa", {scrollWheelZoom:false});
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap", maxZoom: 18
+        }).addTo(window._mapaRastreio);
+        mapaPronto = true;
+      }
+      var mapa = window._mapaRastreio;
+      if(window._camadaRota) mapa.removeLayer(window._camadaRota);
+      window._camadaRota = L.layerGroup().addTo(mapa);
+      L.marker(a).addTo(window._camadaRota).bindPopup("Coleta: " + origem);
+      L.marker(b).addTo(window._camadaRota).bindPopup("Entrega: " + destino);
+      var url = "https://router.project-osrm.org/route/v1/driving/" +
+        a[1] + "," + a[0] + ";" + b[1] + "," + b[0] + "?overview=full&geometries=geojson";
+      return fetch(url).then(function(r){ return r.json(); }).then(function(res){
+        var coords = res && res.routes && res.routes[0] && res.routes[0].geometry.coordinates;
+        if(coords){
+          var linha = coords.map(function(c){ return [c[1], c[0]]; });
+          L.polyline(linha, {color:"#1faa59", weight:5, opacity:.95}).addTo(window._camadaRota);
+          mapa.fitBounds(L.latLngBounds(linha), {padding:[28,28]});
+        } else {
+          L.polyline([a,b], {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
+          mapa.fitBounds([a,b], {padding:[28,28]});
+        }
+      }).catch(function(){
+        L.polyline([a,b], {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
+        mapa.fitBounds([a,b], {padding:[28,28]});
+      });
+    }).catch(function(){
+      if(!mapaPronto) $("mapa-fallback").textContent = "Rota de " + origem + " até " + destino + ". O mapa não carregou agora, mas as etapas abaixo estão atualizadas.";
+    });
+  }
+
+  function render(dados){
+    var idx = 0;
+    ETAPAS.forEach(function(e,i){ if(e.id === dados.etapa) idx = i; });
+    var atual = ETAPAS[idx];
+    $("carregando").classList.add("oculto");
+    $("invalido").classList.add("oculto");
+    $("conteudo").classList.remove("oculto");
+    texto($("pilula"), atual.rotulo);
+    texto($("titulo"), atual.titulo);
+    texto($("subtitulo"), atual.sub);
+    $("previsao-rotulo").textContent = dados.etapa === "entregue" ? "Entregue em" : "Previsão";
+    texto($("previsao"), dados.etapa === "entregue" && dados.etapas && dados.etapas.entregue
+      ? fmtDataHora(dados.etapas.entregue) : fmtPrevisao(dados));
+    texto($("origem"), dados.origem || "Origem");
+    texto($("destino"), dados.destino || "Destino");
+    texto($("pct"), atual.pct + "%");
+    $("enche").style.width = atual.pct + "%";
+    $("etapas").innerHTML = ETAPAS.map(function(e,i){
+      var hora = dados.etapas && dados.etapas[e.id] ? fmtDataHora(dados.etapas[e.id]) : "";
+      return '<div class="' + (i <= idx ? "ativa" : "") + '">' + e.rotulo +
+        (hora ? '<span class="hora">' + hora + '</span>' : "") + "</div>";
+    }).join("");
+    texto($("d-tipo"), dados.tipo || "Entrega");
+    texto($("d-origem"), dados.origem);
+    texto($("d-destino"), dados.destino);
+    texto($("d-atualizado"), fmtDataHora(dados.atualizadoEm));
+    if(dados.whatsapp) $("btn-whats").href = "https://wa.me/" + String(dados.whatsapp).replace(/\D/g,"");
+    if(dados.origem && dados.destino) desenharMapa(dados.origem, dados.destino);
+    else $("mapa-fallback").textContent = "Rota a confirmar.";
+  }
+
+  function buscar(){
+    if(!/^[A-Za-z0-9_-]{8,64}$/.test(codigo)){ mostrarInvalido(); return; }
+    fetch(DB + encodeURIComponent(codigo) + ".json")
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(dados){
+        if(!dados || typeof dados !== "object" || !dados.etapa){ mostrarInvalido(); return; }
+        render(dados);
+      })
+      .catch(function(){
+        if($("conteudo").classList.contains("oculto")) mostrarInvalido();
+      });
+  }
+  buscar();
+  setInterval(buscar, 15000);
+})();
+</script>
+</body>
+</html>
