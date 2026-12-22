@@ -346,6 +346,25 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .ativo-faixa .ativo-faixa-txt{flex:1;font-size:15.5px;line-height:1.4}
 .ativo-faixa .ativo-faixa-txt b{font-size:16.5px}
 .ativo-faixa .ativo-expandir{color:#86efac;font-weight:800;font-size:14.5px;flex:none}
+.paginas-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.paginas-nav button{padding:11px 2px;border:1px solid #2b3440;background:rgba(18,20,24,.75);color:var(--muted);border-radius:12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.paginas-nav button.active{background:var(--red);border-color:var(--red);color:#fff}
+.pagina-sub{color:var(--muted);font-size:13.5px;line-height:1.5;margin:2px 0 12px}
+.hist-filtros{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.hist-filtros button{padding:9px 13px;border:1px solid #2b3440;background:#111519;color:var(--muted);border-radius:99px;font-size:13px;font-weight:800;cursor:pointer}
+.hist-filtros button.active{background:var(--red);border-color:var(--red);color:#fff}
+.sucesso-icone{width:74px;height:74px;margin:4px auto 12px;border-radius:50%;background:#14532d;color:#4ade80;display:flex;align-items:center;justify-content:center}
+.sucesso-icone svg{width:40px;height:40px}
+.sucesso-titulo{text-align:center;font-size:23px;font-weight:900;color:#4ade80;margin:0 0 8px}
+.sucesso-detalhe{text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6}
+.motoca-item{background:#111519;border:1px solid var(--line);padding:13px;border-radius:12px;margin-top:10px}
+.motoca-check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;min-height:32px;margin-bottom:8px}
+.motoca-check input[type="checkbox"]{width:22px;height:22px;min-height:22px;accent-color:var(--red);flex:0 0 22px}
+.exec-box{margin-top:12px;border:1px solid #7c2d12;background:rgba(124,45,18,.16);border-radius:14px;padding:12px}
+.exec-box .exec-tit{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.exec-box .exec-tit svg{width:20px;height:20px;color:#fb923c}
+.exec-box .exec-sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+.exec-box .btn{min-height:52px}
 </style>
 </head>
 <body>
@@ -384,7 +403,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
     </div>
 
 
-    <div id="servicoAtivo"></div>
+    <div id="ativosBotao"></div>
     <div id="executadosBotao"></div>
 
     <div class="weather-card" id="weatherCard">
@@ -430,13 +449,17 @@ nav#tabbar button.active{color:#fff;background:#342027}
     </button>
 
     <div class="grid">
-      <button class="menu-card" data-go="servicos">
+      <button class="menu-card" data-go="historico">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3.5 2"/></svg>
         Histórico de Serviços
       </button>
       <button class="menu-card" data-go="clientes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7h18"/></svg>
         Clientes e Pastas
+      </button>
+      <button class="menu-card" data-go="motoqueiros">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.4.2 4 1.7 4.5 4.3"/></svg>
+        Motoqueiros do Grupo
       </button>
       <button class="menu-card" data-go="financeiro">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
@@ -494,16 +517,77 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <p class="home-note">Equipe R1 · Assis-SP</p>
   </section>
 
-  <!-- ======= INÍCIO / VISÃO GERAL ======= -->
+  <!-- ======= SERVIÇO ATIVO (página separada, só ativos) ======= -->
+  <section class="view" id="view-ativos">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Serviço ativo</div><div class="spacer"></div></div>
+    <div class="paginas-nav">
+      <button type="button" data-go="inicio" data-pagina-nav="inicio">Dashboard</button>
+      <button type="button" data-go="ativos" data-pagina-nav="ativos">Serviço ativo</button>
+      <button type="button" data-go="executados" data-pagina-nav="executados">Executados</button>
+      <button type="button" data-go="historico" data-pagina-nav="historico">Histórico</button>
+    </div>
+    <p class="pagina-sub">Só serviços em andamento nesta página. Serviço executado nunca aparece aqui: ao finalizar, ele sai daqui e vai pra página Serviços executados.</p>
+    <div id="servicoAtivo"></div>
+  </section>
+
+  <!-- ======= HISTÓRICO COMPLETO (página separada, consulta) ======= -->
+  <section class="view" id="view-historico">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Histórico completo</div><div class="spacer"></div></div>
+    <div class="paginas-nav">
+      <button type="button" data-go="inicio" data-pagina-nav="inicio">Dashboard</button>
+      <button type="button" data-go="ativos" data-pagina-nav="ativos">Serviço ativo</button>
+      <button type="button" data-go="executados" data-pagina-nav="executados">Executados</button>
+      <button type="button" data-go="historico" data-pagina-nav="historico">Histórico</button>
+    </div>
+    <p class="pagina-sub">Todos os serviços juntos só nesta página, pra consulta e registro. No dia a dia use Serviço ativo pros que estão andando e Serviços executados pros finalizados, cada um na sua página.</p>
+    <div class="card">
+      <h3 class="ctitle">Histórico de serviços</h3>
+      <div class="hist-filtros" id="histFiltros">
+        <button type="button" data-hist-filtro="todos" class="active">Todos</button>
+        <button type="button" data-hist-filtro="ativos">Ativos</button>
+        <button type="button" data-hist-filtro="executados">Executados</button>
+        <button type="button" data-hist-filtro="orcamentos">Orçamentos</button>
+      </div>
+      <input class="search" id="buscaServico" placeholder="Buscar cliente, destino ou serviço...">
+      <div id="listaServicos"></div>
+    </div>
+  </section>
+
+  <!-- ======= DASHBOARD ======= -->
   <!-- ======= SERVIÇOS EXECUTADOS (página separada) ======= -->
   <section class="view" id="view-executados">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Serviços executados</div><div class="spacer"></div></div>
+    <div class="paginas-nav">
+      <button type="button" data-go="inicio" data-pagina-nav="inicio">Dashboard</button>
+      <button type="button" data-go="ativos" data-pagina-nav="ativos">Serviço ativo</button>
+      <button type="button" data-go="executados" data-pagina-nav="executados">Executados</button>
+      <button type="button" data-go="historico" data-pagina-nav="historico">Histórico</button>
+    </div>
     <div id="servicosExecutados"></div>
   </section>
 
   <section class="view" id="view-inicio">
-    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Visão Geral</div><div class="spacer"></div></div>
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Dashboard</div><div class="spacer"></div></div>
+<div class="paginas-nav">
+      <button type="button" data-go="inicio" data-pagina-nav="inicio">Dashboard</button>
+      <button type="button" data-go="ativos" data-pagina-nav="ativos">Serviço ativo</button>
+      <button type="button" data-go="executados" data-pagina-nav="executados">Executados</button>
+      <button type="button" data-go="historico" data-pagina-nav="historico">Histórico</button>
+    </div>
     <p class="pdate" id="today"></p>
+    <div class="dstats">
+      <div class="dstat"><small>Serviços ativos agora</small><strong id="dAtivos">0</strong></div>
+      <div class="dstat"><small>Serviços executados</small><strong class="green" id="dExecutados">0</strong></div>
+      <div class="dstat"><small>Recebido hoje</small><strong class="green" id="dHoje">R$ 0,00</strong></div>
+      <div class="dstat"><small>Recebido na semana</small><strong class="green" id="dSemana">R$ 0,00</strong></div>
+      <div class="dstat"><small>Recebido no mês</small><strong class="green" id="dMes">R$ 0,00</strong></div>
+      <div class="dstat"><small>Executados hoje</small><strong id="dExecHoje">0</strong></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn btn-red" data-go="ativos">Serviço ativo</button>
+      <button class="btn btn-green" data-go="executados">Serviços executados</button>
+      <button class="btn btn-dark" data-go="historico">Histórico completo</button>
+    </div>
     <div class="dstats">
       <div class="dstat"><small>Recebido</small><strong class="green" id="sRecebido">R$ 0,00</strong></div>
       <div class="dstat"><small>Despesas reais</small><strong class="redtxt" id="sDespesas">R$ 0,00</strong></div>
@@ -520,7 +604,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
       </div>
     </div>
     <div class="card">
-      <h3 class="ctitle">Últimos serviços</h3>
+      <h3 class="ctitle">Ativos agora (só em andamento)</h3>
       <div id="ultimos"></div>
     </div>
     <div class="card">
@@ -558,8 +642,15 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field"><label>Origem</label><input id="svOrigem" placeholder="Local de saída"></div>
           <div class="field"><label>Destino</label><input id="svDestino" placeholder="Local de chegada"></div>
           <div class="field full"><label>O que está sendo transportado</label><input id="svTransportando" placeholder="Ex.: Caixa com documentos, remédio, peça..."></div>
-          <div class="field"><label>Retirar com (nome)</label><input id="svRetirarCom" placeholder="Quem entrega na coleta"></div>
-          <div class="field"><label>Entregar para (nome)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
+          <div class="field"><label>Retirar com (nome, opcional)</label><input id="svRetirarCom" placeholder="Quem entrega na coleta"></div>
+          <div class="field"><label>Entregar para (nome, necessário)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
+          <div class="field full"><label>Quem vai transportar</label>
+            <select id="svMotoqueiro"><option value="">Eu mesmo (meu perfil salvo)</option></select>
+            <div class="transp-detalhe" id="svMotoqueiroNota" style="margin-top:6px">Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no PDF e no link do cliente.</div>
+          </div>
+          <div class="field full"><label>Valor a pagar ao motoqueiro (R$, opcional)</label><input type="number" min="0" step="0.01" id="svValorMotoqueiro" value="0">
+            <div class="transp-detalhe" style="margin-top:6px">Só quando outro motoqueiro executar. Ao finalizar pelo link, ele vê que o pagamento desse valor foi solicitado/encaminhado pra chave Pix cadastrada dele. O cliente nunca vê esse valor nem a chave.</div>
+          </div>
           <div class="field"><label>Nome do motoqueiro / transportador</label><input id="svTransportador" placeholder="Quem está transportando"></div>
           <div class="field"><label>Placa da moto</label><input id="svPlacaMoto" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
           <div class="field full"><label>Modelo da moto</label><input id="svModeloMoto" placeholder="Ex.: Yamaha FZ25 2021"></div>
@@ -614,10 +705,47 @@ nav#tabbar button.active{color:#fff;background:#342027}
       </form>
       <div class="note">O valor combinado é a previsão da receita. Somente o campo "valor recebido" entra no dinheiro efetivamente recebido.</div>
     </div>
+    <button class="exec-btn" data-go="historico">Ver Histórico completo<span class="exec-qtd">›</span></button>
+  </section>
+
+  <!-- ======= MOTOQUEIROS DO GRUPO ======= -->
+  <section class="view" id="view-motoqueiros">
+    <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Motoqueiros do grupo</div><div class="spacer"></div></div>
+    <p class="pagina-sub">Cadastre os motoqueiros do grupo aqui. Ficam salvos neste aparelho, mesmo fechando o aplicativo ou desligando o celular. Quando você não puder fazer um serviço, escolha um deles no cadastro do serviço e envie o link de execução: ele abre no celular dele, sem instalar nada, faz a retirada e a entrega, e ao finalizar o link dele morre. O cliente recebe outro link, o de acompanhamento, separado.</p>
     <div class="card">
-      <h3 class="ctitle">Histórico de serviços</h3>
-      <input class="search" id="buscaServico" placeholder="Buscar cliente, destino ou serviço...">
-      <div id="listaServicos"></div>
+      <h3 class="ctitle" id="tituloMotoqueiro">Cadastrar motoqueiro</h3>
+      <form id="formMotoqueiro">
+        <input type="hidden" id="mtId">
+        <div class="fgrid">
+          <div class="field full"><label>Nome do motoqueiro</label><input id="mtNome" placeholder="Ex.: Carlos (teste)"></div>
+          <div class="field"><label>WhatsApp (opcional)</label><input id="mtWhats" placeholder="(18) 99999-9999" inputmode="tel"></div>
+          <div class="field"><label>Placa da moto</label><input id="mtPlaca" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
+          <div class="field full"><label>Modelo da moto</label><input id="mtModelo" placeholder="Ex.: Honda CG 160 2022"></div>
+          <div class="field full"><label>Nome de quem é o Pix (opcional)</label><input id="mtPixNome" placeholder="Nome que aparece no Pix dele" autocomplete="off"></div>
+          <div class="field"><label>Chave Pix (opcional)</label><input id="mtPix" placeholder="CPF, telefone, e-mail ou aleatória" autocomplete="off"></div>
+          <div class="field"><label>Banco / instituição (opcional)</label><input id="mtPixBanco" placeholder="Ex.: Nubank, Itaú, Caixa..." autocomplete="off"></div>
+          <div class="field full"><div class="transp-detalhe">Nome, chave e banco do Pix ficam salvos só no seu aparelho, pra você conferir e copiar na hora de pagar o motoqueiro. Nunca aparecem no link do cliente.</div></div>
+          <div class="field full"><label>Foto do motoqueiro (pequena, opcional)</label>
+            <div class="transp-linha"><span id="mtFotoBox"></span>
+              <div><div class="transp-detalhe">Foto pequena e redonda, comprimida automaticamente. Aparece no link do cliente e no PDF quando ele fizer o serviço.</div>
+              <div class="transp-botoes"><button class="btn btn-dark" type="button" id="mtFotoTrocar">Escolher / trocar foto</button>
+              <button class="btn btn-dark" type="button" id="mtFotoRemover">Remover foto</button></div></div>
+            </div>
+            <input type="file" id="mtFotoInput" accept="image/*" style="display:none">
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn btn-red" type="submit">Salvar motoqueiro</button>
+          <button class="btn btn-dark" type="button" id="btnLimparMotoqueiro">Limpar</button>
+        </div>
+      </form>
+      <div class="note">Pra testar, cadastre um motoqueiro fake com um WhatsApp que você consiga abrir (pode ser outro celular). Depois crie um serviço de mentira, escolha ele como transportador e envie a execução.</div>
+    </div>
+    <div class="card">
+      <h3 class="ctitle">Motoqueiros salvos</h3>
+      <div class="exec-toolbar"><span class="exec-cont" id="mtContador">0 selecionado(s)</span>
+      <button class="btn btn-danger" type="button" id="mtApagarSelecionados">Apagar selecionados</button></div>
+      <div id="listaMotoqueiros"></div>
     </div>
   </section>
 
@@ -1066,10 +1194,10 @@ nav#tabbar button.active{color:#fff;background:#342027}
 
 <!-- ======= MODAIS ======= -->
 <div class="modal" id="modal-retirada"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Passo 1 · Retirada</h3><p class="note">Tire a foto do material, escreva quem entregou na coleta e confirme. O cliente recebe a etapa Coletado no link dele.</p>
+  <h3 class="ctitle" style="margin-top:0">Passo 1 · Retirada</h3><p class="note">Tire a foto do material e confirme. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado no link dele.</p>
   <p id="retiradaResumo"></p>
   <div class="entrega-hora" id="retiradaHora"></div>
-  <div class="field full"><label>Retirado com (nome)</label><input id="retiradaCom" placeholder="Quem entregou na coleta"></div>
+  <div class="field full"><label>Retirado com (nome, opcional)</label><input id="retiradaCom" placeholder="Quem entregou na coleta"></div>
   <div class="btnrow"><label class="btn btn-dark" for="retiradaFotoInput" style="margin-top:0">Fotos da retirada (até 3)</label></div>
   <input type="file" id="retiradaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
   <div class="thumbs" id="retiradaFotoThumb"></div>
@@ -1078,13 +1206,13 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <p class="note">Até 3 fotos da retirada, comprimidas automaticamente. Ficam guardadas dentro do aplicativo, neste aparelho, e entram no comprovante do cliente. No link, o cliente vê só o horário da coleta. Pra baixar pra galeria, use o botão Baixar no Histórico.</p>
 </div></div>
 <div class="modal" id="modal-entrega"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Passo 2 · Entrega</h3><p class="note">Foto da entrega, nome e documento digitado de quem recebeu (documento é opcional), assinatura com o dedo e vídeo se quiser. Depois finalize o serviço.</p>
+  <h3 class="ctitle" style="margin-top:0">Passo 2 · Entrega</h3><p class="note">Foto da entrega, nome de quem recebeu, documento de quem recebeu (CPF ou RG), assinatura com o dedo e vídeo se quiser. Depois finalize o serviço.</p>
   <p id="entregaResumo"></p>
   <div class="entrega-hora" id="entregaHora"></div>
-  <div class="field full"><label>Nome de quem recebeu</label><input id="entregaRecebidoPor" placeholder="Nome de quem recebeu"></div>
-  <div class="field"><label>Documento (opcional)</label><select id="entregaDocTipo"><option value="">Sem documento</option><option value="CPF">CPF</option><option value="RG">RG</option></select></div>
-  <div class="field"><label>Número do documento (opcional)</label><input id="entregaDocNumero" inputmode="numeric" autocomplete="off" placeholder="Só se a pessoa quiser informar"></div>
-  <p class="note">Documento é opcional, não é obrigatório. Ele fica guardado só neste aparelho e no seu PDF interno. No PDF do cliente aparece mascarado e no link de acompanhamento nunca aparece.</p>
+  <div class="field full"><label>Nome de quem recebeu (necessário)</label><input id="entregaRecebidoPor" placeholder="Nome de quem recebeu"></div>
+  <div class="field"><label>Documento</label><select id="entregaDocTipo"><option value="">Escolha CPF ou RG</option><option value="CPF">CPF</option><option value="RG">RG</option></select></div>
+  <div class="field"><label>Número do documento</label><input id="entregaDocNumero" inputmode="numeric" autocomplete="off" placeholder="Número do CPF ou RG"></div>
+  <p class="note">Registre o documento de quem recebeu, CPF ou RG. O número completo vai no PDF enviado ao cliente que pediu o serviço, junto do relatório da entrega. No link de acompanhamento ele nunca aparece.</p>
   <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin:12px 0 6px">Assinatura de quem recebeu (desenhe com o dedo)</label>
   <canvas id="assinaturaCanvas" width="760" height="360"></canvas>
   <div class="btnrow"><button class="btn btn-dark" type="button" id="assinaturaLimpar">Limpar assinatura</button>
@@ -1121,6 +1249,14 @@ nav#tabbar button.active{color:#fff;background:#342027}
     <button class="btn btn-red" id="copy-fechar">Fechar</button>
   </div>
 </div>
+<div class="modal" id="modal-sucesso"><div class="box">
+  <div class="sucesso-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
+  <div class="sucesso-titulo">Serviço executado com sucesso</div>
+  <p class="sucesso-detalhe" id="sucessoDetalhe"></p>
+  <div class="btnrow"><button class="btn btn-red" type="button" id="sucessoCopiarPix" style="display:none">Copiar chave Pix do motoqueiro</button></div>
+  <div class="btnrow"><button class="btn btn-green" type="button" id="sucessoExecutados">Ver Serviços executados</button>
+  <button class="btn btn-dark" type="button" id="sucessoFechar">Fechar</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1155,6 +1291,7 @@ function idNovo(){ return Date.now().toString(36)+Math.random().toString(36).sli
 /* ---------- dados (memória da sessão) ---------- */
 var dados = {
   servicos: [],
+  motoqueiros: [],
   despesas: [],
   lojas: [],
   lojaLancamentos: [],
@@ -1341,6 +1478,14 @@ function ir(pagina){
   if(pagina === "limpeza") renderLimpeza();
   if(pagina === "lojas") renderLojas();
   if(pagina === "executados" && typeof renderServicosExecutados === "function") renderServicosExecutados();
+  if(pagina === "ativos" && typeof renderServicoAtivo === "function") renderServicoAtivo();
+  if(pagina === "historico") renderServicos();
+  if(pagina === "inicio") atualizarInicio();
+  if(pagina === "motoqueiros" && typeof renderMotoqueiros === "function") renderMotoqueiros();
+  if((pagina === "ativos" || pagina === "executados" || pagina === "inicio") &&
+     typeof buscarExecucoesPendentes === "function") buscarExecucoesPendentes(false);
+  var navs = document.querySelectorAll("[data-pagina-nav]");
+  for(var k=0;k<navs.length;k++) navs[k].classList.toggle("active", navs[k].getAttribute("data-pagina-nav") === pagina);
   window.scrollTo(0,0);
 }
 document.addEventListener("click", function(e){
@@ -1361,6 +1506,8 @@ function atualizarTudo(){
    (typeof renderServicoAtivo === "function" ? renderServicoAtivo : null),
    (typeof renderServicosExecutados === "function" ? renderServicosExecutados : null),
    renderDespesas, renderRelatorio,
+   (typeof renderMotoqueiros === "function" ? renderMotoqueiros : null),
+   (typeof renderSelectMotoqueiros === "function" ? renderSelectMotoqueiros : null),
    (typeof renderLojas === "function" ? renderLojas : null)
   ].forEach(function(fn){ if(fn){ try{ fn(); }catch(e){} } });
 }
@@ -1387,12 +1534,23 @@ function atualizarInicio(){
   $("sAndamento").textContent = s.filter(function(x){ return x.status === "Em andamento"; }).length;
   $("sKm").textContent = t.km.toLocaleString("pt-BR") + " km";
   $("sOrcamentos").textContent = s.filter(function(x){ return x.status === "Orçamento"; }).length;
-  var ult = s.slice().sort(function(a,b){ return (String(b.data||"")+String(b.hora||"")).localeCompare(String(a.data||"")+String(a.hora||"")); }).slice(0,4);
+  var hoje = hojeISO(), semanaAtras = new Date(Date.now() - 6*86400000).toISOString().slice(0,10), mes = hoje.slice(0,7);
+  function recebidoEntre(ini, fim){ return s.filter(function(x){ return x.data >= ini && x.data <= fim; })
+    .reduce(function(a,x){ return a + Number(x.recebido||0); }, 0); }
+  $("dAtivos").textContent = servicosAtivos().length;
+  $("dExecutados").textContent = servicosExecutadosLista().length;
+  $("dHoje").textContent = dinheiro(recebidoEntre(hoje, hoje));
+  $("dSemana").textContent = dinheiro(recebidoEntre(semanaAtras, hoje));
+  $("dMes").textContent = dinheiro(s.filter(function(x){ return String(x.data||"").slice(0,7) === mes; })
+    .reduce(function(a,x){ return a + Number(x.recebido||0); }, 0));
+  $("dExecHoje").textContent = servicosExecutadosLista().filter(function(x){
+    return String(x.entregueEm||"").slice(0,10) === hoje; }).length;
+  var ult = servicosAtivos().slice(0,4);
   $("ultimos").innerHTML = ult.length ? ult.map(function(x){
     return '<div class="item"><div class="itemtop"><strong>'+textoSeguro(x.tipo)+'</strong><strong>'+dinheiro(x.valor)+'</strong></div>'+
       '<small>'+textoSeguro(x.cliente||"Sem cliente")+' · '+textoSeguro(x.destino||"Destino não informado")+'</small><br>'+
       '<span class="tag'+(x.status==="Concluído"?' ok':'')+'">'+textoSeguro(x.status)+'</span></div>';
-  }).join("") : '<div class="empty">Nenhum serviço cadastrado ainda.</div>';
+  }).join("") : '<div class="empty">Nenhum serviço ativo agora. Os executados ficam na página Serviços executados, separados.</div>';
 }
 function atualizarMenu(){
   var concluidos = dados.servicos.filter(function(x){ return x.status === "Concluído"; });
@@ -1492,6 +1650,10 @@ function comprimirFotoTransportador(arquivo){
 }
 function prefillTransportadorForm(){
   var c = dados.config || {};
+  if(typeof renderSelectMotoqueiros === "function") renderSelectMotoqueiros();
+  var sel = $("svMotoqueiro"); if(sel) sel.value = "";
+  var nota = $("svMotoqueiroNota");
+  if(nota) nota.textContent = "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no PDF e no link do cliente.";
   $("svTransportador").value = c.transportadorNome || "";
   $("svPlacaMoto").value = c.transportadorPlaca || "";
   $("svModeloMoto").value = c.moto || "";
@@ -1569,6 +1731,7 @@ function limparServico(){
   $("servicoId").value = "";
   $("svData").value = hojeISO();
   $("svHora").value = horaAtual();
+  $("svValorMotoqueiro").value = 0;
   $("svKmPrev").value = 0;
   $("svKmReal").value = 0;
   $("svValor").value = 0;
@@ -1605,6 +1768,35 @@ $("formServico").addEventListener("submit", function(e){
       placaMoto: formatarPlaca(ler("svPlacaMoto")),
       modeloMoto: ler("svModeloMoto").trim(),
       transportadorFoto: fotoTransportadorForm || "",
+      motoqueiroId: ler("svMotoqueiro") || "",
+      motoqueiroWhats: (function(){
+        var mid = ler("svMotoqueiro") || "", achado = anterior ? (anterior.motoqueiroWhats||"") : "";
+        (dados.motoqueiros||[]).forEach(function(m){ if(m.id === mid) achado = m.whatsapp || ""; });
+        return mid ? achado : "";
+      })(),
+      valorPagarMotoqueiro: numero("svValorMotoqueiro"),
+      motoqueiroPix: (function(){
+        var mid2 = ler("svMotoqueiro") || "", achado2 = anterior ? (anterior.motoqueiroPix||"") : "";
+        (dados.motoqueiros||[]).forEach(function(m){ if(m.id === mid2) achado2 = m.pix || ""; });
+        return mid2 ? achado2 : "";
+      })(),
+      motoqueiroPixNome: (function(){
+        var mid3 = ler("svMotoqueiro") || "", achado3 = anterior ? (anterior.motoqueiroPixNome||"") : "";
+        (dados.motoqueiros||[]).forEach(function(m){ if(m.id === mid3) achado3 = m.pixNome || ""; });
+        return mid3 ? achado3 : "";
+      })(),
+      motoqueiroPixBanco: (function(){
+        var mid4 = ler("svMotoqueiro") || "", achado4 = anterior ? (anterior.motoqueiroPixBanco||"") : "";
+        (dados.motoqueiros||[]).forEach(function(m){ if(m.id === mid4) achado4 = m.pixBanco || ""; });
+        return mid4 ? achado4 : "";
+      })(),
+      pagamentoSolicitadoMotoqueiro: anterior ? !!anterior.pagamentoSolicitadoMotoqueiro : false,
+      pagamentoSolicitadoEm: anterior ? (anterior.pagamentoSolicitadoEm||"") : "",
+      execCodigo: anterior ? (anterior.execCodigo||"") : "",
+      execFinalizado: anterior ? !!anterior.execFinalizado : false,
+      execProvaImportada: anterior ? !!anterior.execProvaImportada : false,
+      execProvaRecebidaEm: anterior ? (anterior.execProvaRecebidaEm||"") : "",
+      executadoPorOutro: anterior ? !!anterior.executadoPorOutro : false,
       recebidoPor: anterior ? (anterior.recebidoPor||"") : "",
       recebidoDocTipo: anterior ? (anterior.recebidoDocTipo||"") : "",
       recebidoDocNumero: anterior ? (anterior.recebidoDocNumero||"") : "",
@@ -1639,9 +1831,13 @@ $("formServico").addEventListener("submit", function(e){
     if(!anterior && pendenteDoc) dados.seq = Math.max(dados.seq, pendenteDoc.numero + 1);
     var index = dados.servicos.findIndex(function(x){ return x.id === id; });
     if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
-    if(item.transportador) dados.config.transportadorNome = item.transportador;
-    if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
-    if(item.modeloMoto) dados.config.moto = item.modeloMoto;
+    /* Só atualiza o MEU perfil quando sou eu mesmo transportando.
+       Serviço passado pra outro motoqueiro nunca sobrescreve meu perfil. */
+    if(!item.motoqueiroId){
+      if(item.transportador) dados.config.transportadorNome = item.transportador;
+      if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
+      if(item.modeloMoto) dados.config.moto = item.modeloMoto;
+    }
     aplicarMidiasForm(item.id);
     var eraEdicao = !!anterior;
     var gravacao = salvar();
@@ -1660,7 +1856,10 @@ $("formServico").addEventListener("submit", function(e){
         return;
       }
       var campoBusca = $("buscaServico"); if(campoBusca) campoBusca.value = "";
-      try{ renderServicos(); }catch(e){}
+      histFiltro = "todos";
+      var fbtns = document.querySelectorAll("[data-hist-filtro]");
+      for(var fi=0;fi<fbtns.length;fi++) fbtns[fi].classList.toggle("active", fbtns[fi].getAttribute("data-hist-filtro") === "todos");
+      ir("historico");
       var cartao = document.getElementById("hist-" + item.id);
       if(cartao) cartao.scrollIntoView({block:"center"});
       aviso(eraEdicao
@@ -1670,6 +1869,27 @@ $("formServico").addEventListener("submit", function(e){
   };
   var anteriorSubmit = null;
   dados.servicos.forEach(function(x){ if(x.id === id) anteriorSubmit = x; });
+  var statusSubmit = ler("svStatus");
+  if(!ler("svEntregarPara").trim() && statusSubmit !== "Orçamento" && statusSubmit !== "Cancelado"){
+    if(!anteriorSubmit){
+      aviso("Falta o nome em Entregar para: escreva pra quem é a entrega antes de salvar.");
+      var campoEntregar = $("svEntregarPara"); if(campoEntregar) campoEntregar.focus();
+      return;
+    }
+    /* servico antigo ja salvo sem entregar para: avisa, mas nao trava */
+    confirmar("Este serviço antigo está sem o nome em Entregar para. O certo é preencher pra quem é a entrega. Quer salvar mesmo assim, sem preencher agora?", function(){
+      var eraExec2 = anteriorSubmit && (anteriorSubmit.status === "Concluído" || (anteriorSubmit.acompEtapa||"") === "entregue");
+      if(eraExec2 && ler("svStatus") !== "Concluído"){
+        confirmar("Este serviço já foi executado e entregue. Mudando o status pra " + ler("svStatus") + " ele volta pra lista de serviços em aberto/ativo. A prova da entrega continua guardada. Quer mesmo mudar o status?", function(){
+          if(recebido > valor && valor > 0) confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
+          else gravar();
+        });
+      } else if(recebido > valor && valor > 0){
+        confirmar("O valor recebido é maior que o valor combinado. Deseja continuar?", gravar);
+      } else gravar();
+    });
+    return;
+  }
   var eraExecutado = anteriorSubmit && (anteriorSubmit.status === "Concluído" || (anteriorSubmit.acompEtapa||"") === "entregue");
   var continuar = function(){
     if(recebido > valor && valor > 0){
@@ -1772,6 +1992,12 @@ function resumoEntrega(x){
   if(x.obs) partes.push("Obs.: " + textoSeguro(x.obs));
   return partes.length ? '<div class="entrega-resumo">' + partes.join("<br>") + '</div>' : "";
 }
+function documentoCompleto(tipo, numero){
+  var num = String(numero||"").trim();
+  if(!tipo || !num) return "";
+  if(tipo === "CPF") return "CPF " + mascaraCpf(num);
+  return tipo + " " + num;
+}
 function documentoMascarado(tipo, numero){
   var dig = String(numero||"").replace(/\D/g,"");
   if(!tipo || !dig) return "";
@@ -1803,7 +2029,7 @@ function provaEntrega(x){
   var quando = x.entregueEm ? new Date(x.entregueEm).toLocaleString("pt-BR") : "";
   var h = '<div class="entrega-resumo"><b>Entregue' + (quando ? " em " + quando : "") +
     (x.recebidoPor ? " · Recebido por " + textoSeguro(x.recebidoPor) : "") +
-    (documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero) ? " · " + documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero) : "") + '</b></div><div class="entrega-prova">';
+    (documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero) ? " · " + textoSeguro(documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero)) : "") + '</b></div><div class="entrega-prova">';
   if(x.assinaturaEntrega) h += '<figure><img src="' + x.assinaturaEntrega + '" alt="Assinatura de quem recebeu"><figcaption>Assinatura de quem recebeu</figcaption></figure>';
   var fr = (x.fotosRetirada && x.fotosRetirada.length) ? x.fotosRetirada : (x.fotoRetirada ? [x.fotoRetirada] : []);
   var fe = (x.fotosEntrega && x.fotosEntrega.length) ? x.fotosEntrega : (x.fotoEntrega ? [x.fotoEntrega] : []);
@@ -2024,12 +2250,12 @@ function abrirConfirmarEntrega(x){
     $("entregaConfirmar").addEventListener("click", function(){
       var x = entregaAtual; if(!x) return;
       var nome = $("entregaRecebidoPor").value.trim();
-      if(!nome){ aviso("Escreva o nome de quem recebeu."); return; }
+      if(!nome){ aviso("Falta o nome de quem recebeu: ele é necessário pra finalizar a entrega."); return; }
       var docTipo = $("entregaDocTipo").value;
       var docNumero = $("entregaDocNumero").value.trim();
       if(docNumero && !docTipo){ aviso("Escolha se o documento é RG ou CPF, ou apague o número."); return; }
       if(docTipo === "CPF" && docNumero && !cpfValido(docNumero)){
-        aviso("Esse CPF parece incompleto ou inválido. Confira ou deixe o documento em branco, ele é opcional."); return;
+        aviso("Esse CPF parece incompleto ou inválido. Confira o número e tente de novo."); return;
       }
       x.recebidoPor = nome;
       x.recebidoDocTipo = docNumero ? docTipo : "";
@@ -2046,13 +2272,28 @@ function abrirConfirmarEntrega(x){
       x.acompEtapa = "entregue";
       x.acompEtapas = x.acompEtapas || {};
       x.acompEtapas.entregue = x.entregueEm;
-      if(x.status === "Agendado" || x.status === "Em andamento") x.status = "Concluído";
+      x.status = "Concluído";
       $("modal-entrega").classList.remove("show"); entregaAtual = null;
       salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
-      aviso("Serviço finalizado e movido para Serviços executados. O PDF e a prova ficam lá e no Histórico.");
+      mostrarSucessoExecutado(x);
     });
   });
 })();
+function mostrarSucessoExecutado(x){
+  var doc = documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero);
+  $("sucessoDetalhe").innerHTML =
+    textoSeguro(x.cliente || "Cliente") + " · " + textoSeguro(x.origem||"") + " → " + textoSeguro(x.destino||"") + "<br>" +
+    "Entregue em " + new Date(x.entregueEm || Date.now()).toLocaleString("pt-BR") +
+    (x.recebidoPor ? "<br>Recebido por <b>" + textoSeguro(x.recebidoPor) + "</b>" : "") +
+    (doc ? "<br>Documento: <b>" + textoSeguro(doc) + "</b>" : "") +
+    "<br><br>O serviço saiu do Serviço ativo e foi guardado em <b>Serviços executados</b>, com PDF, fotos, assinatura e todo o registro. O cliente já vê no link dele: entregue com sucesso.";
+  var btnPix = $("sucessoCopiarPix"); if(btnPix) btnPix.style.display = "none";
+  $("modal-sucesso").classList.add("show");
+}
+$("sucessoFechar").addEventListener("click", function(){ $("modal-sucesso").classList.remove("show"); });
+$("sucessoExecutados").addEventListener("click", function(){
+  $("modal-sucesso").classList.remove("show"); ir("executados");
+});
 function blocoAcomp(x){
   var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   if(!x.acompCodigo){
@@ -2070,9 +2311,552 @@ function blocoAcomp(x){
     '<div class="btnrow"><button class="btn btn-green" data-acao="acomp-enviar" data-id="'+x.id+'">Enviar acompanhamento</button>'+
     '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>'+
     (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '')+
-    '</div>';
+    '</div>' + execBoxHTML(x);
 }
 
+
+
+/* ---------- motoqueiros do grupo + link de execução (sem instalar) ----------
+   Cadastro salvo no aparelho. Quando outro motoqueiro executa, ele recebe
+   um link executor.html?c=CODIGO com código difícil de adivinhar, vê só
+   aquele serviço (sem custos, lucro nem outros clientes), faz Passo 1
+   Retirada e Passo 2 Entrega, e ao finalizar o link expira: abrir de novo
+   mostra serviço finalizado e não deixa mexer. Os dados voltam pelo banco
+   online já existente, em caminho separado execucoes_r1fretes/<codigo>,
+   e as etapas atualizam também o acompanhamento do cliente, que é outro
+   link, separado. A regra do banco precisa somar esse caminho (LEIA-ME). */
+var EXEC_DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/execucoes_r1fretes/";
+var fotoMotoqueiroForm = "", mtSelecionados = {}, selectMtAssinatura = "";
+function motoqueiroPorId(id){
+  var achado = null;
+  (dados.motoqueiros||[]).forEach(function(m){ if(m.id === id) achado = m; });
+  return achado;
+}
+function renderSelectMotoqueiros(){
+  var sel = $("svMotoqueiro"); if(!sel) return;
+  var lista = (dados.motoqueiros||[]).slice().sort(function(a,b){
+    return String(a.nome||"").localeCompare(String(b.nome||"")); });
+  var assinatura = lista.map(function(m){ return m.id + ":" + (m.nome||"") + ":" + (m.placa||""); }).join("|");
+  if(assinatura === selectMtAssinatura) return;
+  selectMtAssinatura = assinatura;
+  var atual = sel.value || "";
+  sel.innerHTML = '<option value="">Eu mesmo (meu perfil salvo)</option>' + lista.map(function(m){
+    return '<option value="' + textoSeguro(m.id) + '">' + textoSeguro(m.nome || "Motoqueiro") +
+      (m.placa ? " · placa " + textoSeguro(m.placa) : "") + '</option>';
+  }).join("");
+  sel.value = atual;
+}
+function aplicarMotoqueiroNoForm(id){
+  var nota = $("svMotoqueiroNota");
+  if(!id){
+    prefillTransportadorForm();
+    return;
+  }
+  var m = motoqueiroPorId(id); if(!m) return;
+  $("svTransportador").value = m.nome || "";
+  $("svPlacaMoto").value = m.placa || "";
+  $("svModeloMoto").value = m.modelo || "";
+  fotoTransportadorForm = m.foto || "";
+  renderFotoServicoForm();
+  if(nota) nota.textContent = "Serviço com " + (m.nome || "outro motoqueiro") +
+    ": nome, foto, placa e modelo dele entram no PDF e no link do cliente. Depois de salvar, no Serviço ativo aparece o botão Enviar execução pro motoqueiro.";
+}
+function limparMotoqueiro(){
+  var f = $("formMotoqueiro"); if(f) f.reset();
+  $("mtId").value = "";
+  fotoMotoqueiroForm = "";
+  renderFotoMotoqueiroForm();
+  $("tituloMotoqueiro").textContent = "Cadastrar motoqueiro";
+}
+function renderFotoMotoqueiroForm(){
+  var box = $("mtFotoBox"); if(!box) return;
+  box.innerHTML = fotoTransportadorHTML(fotoMotoqueiroForm, ler("mtNome"));
+}
+function renderMotoqueiros(){
+  renderSelectMotoqueiros();
+  var box = $("listaMotoqueiros"); if(!box) return;
+  var lista = (dados.motoqueiros||[]).slice().sort(function(a,b){
+    return String(a.nome||"").localeCompare(String(b.nome||"")); });
+  var idsValidos = {};
+  lista.forEach(function(m){ idsValidos[m.id] = true; });
+  Object.keys(mtSelecionados).forEach(function(id){ if(!idsValidos[id]) delete mtSelecionados[id]; });
+  var qtdSel = Object.keys(mtSelecionados).length;
+  var cont = $("mtContador");
+  if(cont) cont.textContent = qtdSel + " selecionado(s) de " + lista.length;
+  var btnApagar = $("mtApagarSelecionados");
+  if(btnApagar){ btnApagar.disabled = !qtdSel; btnApagar.style.opacity = qtdSel ? "" : ".45"; }
+  if(!lista.length){
+    box.innerHTML = '<div class="empty">Nenhum motoqueiro cadastrado ainda. Cadastre o primeiro aqui em cima, pode ser um fake pra teste: nome, placa, modelo e WhatsApp. Fica salvo neste aparelho.</div>';
+    return;
+  }
+  box.innerHTML = lista.map(function(m){
+    return '<div class="motoca-item">' +
+      '<label class="motoca-check"><input type="checkbox" data-mt-check="' + m.id + '"' +
+        (mtSelecionados[m.id] ? ' checked' : '') + '>Selecionar pra apagar</label>' +
+      '<div class="transp-linha">' + fotoTransportadorHTML(m.foto || "", m.nome || "") +
+      '<div><div class="transp-nome">' + textoSeguro(m.nome || "Motoqueiro") + '</div>' +
+      '<div class="transp-detalhe">' + textoSeguro([m.modelo, m.placa ? "Placa " + m.placa : "",
+        m.whatsapp ? "WhatsApp " + m.whatsapp : "",
+        (m.pixNome || m.pix || m.pixBanco)
+          ? "Pix: " + [m.pixNome, m.pix, m.pixBanco].filter(Boolean).join(" · ") : ""].filter(Boolean).join(" · ")) + '</div></div></div>' +
+      '<div class="btnrow"><button class="btn btn-dark" data-mt-acao="editar" data-id="' + m.id + '">Editar</button>' +
+      '<button class="btn btn-danger" data-mt-acao="apagar" data-id="' + m.id + '">Apagar este motoqueiro</button></div></div>';
+  }).join("");
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var sel = $("svMotoqueiro");
+  if(sel) sel.addEventListener("change", function(){ aplicarMotoqueiroNoForm(sel.value || ""); });
+  var mtPlaca = $("mtPlaca");
+  if(mtPlaca) mtPlaca.addEventListener("input", function(){ mtPlaca.value = formatarPlaca(mtPlaca.value); });
+  var mtInput = $("mtFotoInput");
+  if(mtInput){
+    $("mtFotoTrocar").addEventListener("click", function(){ mtInput.click(); });
+    $("mtFotoRemover").addEventListener("click", function(){
+      fotoMotoqueiroForm = ""; renderFotoMotoqueiroForm();
+      aviso("Foto removida deste cadastro. Salve o motoqueiro pra valer.");
+    });
+    mtInput.addEventListener("change", function(e){
+      var arq = e.target.files && e.target.files[0]; e.target.value = "";
+      if(!arq) return;
+      comprimirFotoTransportador(arq).then(function(dataUrl){
+        if(!dataUrl){ aviso("Não foi possível ler essa foto. Tente outra foto da galeria."); return; }
+        fotoMotoqueiroForm = dataUrl; renderFotoMotoqueiroForm();
+        aviso("Foto pequena pronta. Salve o motoqueiro pra ela ficar guardada.");
+      });
+    });
+  }
+  var form = $("formMotoqueiro");
+  if(form) form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var nome = ler("mtNome").trim();
+    if(!nome){ aviso("Escreva o nome do motoqueiro."); return; }
+    var id = ler("mtId");
+    var anterior = id ? motoqueiroPorId(id) : null;
+    var item = {
+      id: id || idNovo(),
+      nome: nome,
+      whatsapp: ler("mtWhats").trim(),
+      pix: ler("mtPix").trim(),
+      pixNome: ler("mtPixNome").trim(),
+      pixBanco: ler("mtPixBanco").trim(),
+      placa: formatarPlaca(ler("mtPlaca")),
+      modelo: ler("mtModelo").trim(),
+      foto: fotoMotoqueiroForm || "",
+      criadoEm: anterior ? (anterior.criadoEm || "") : new Date().toISOString()
+    };
+    dados.motoqueiros = dados.motoqueiros || [];
+    var index = dados.motoqueiros.findIndex(function(m){ return m.id === id; });
+    if(index >= 0) dados.motoqueiros[index] = item; else dados.motoqueiros.push(item);
+    selectMtAssinatura = "";
+    var gravacao = salvar();
+    Promise.resolve(gravacao).then(function(ok){
+      if(ok === false){
+        aviso("ATENÇÃO: o motoqueiro NÃO ficou salvo no aparelho. Libere espaço e toque em Salvar motoqueiro de novo. Não feche o aplicativo.");
+        return;
+      }
+      limparMotoqueiro();
+      renderMotoqueiros();
+      aviso("Motoqueiro " + item.nome + " salvo neste aparelho. Agora, no cadastro do serviço, escolha ele em Quem vai transportar.");
+    });
+  });
+  var btnLimpar = $("btnLimparMotoqueiro");
+  if(btnLimpar) btnLimpar.addEventListener("click", limparMotoqueiro);
+  var btnApagarSel = $("mtApagarSelecionados");
+  if(btnApagarSel) btnApagarSel.addEventListener("click", function(){
+    var ids = Object.keys(mtSelecionados);
+    if(!ids.length){ aviso("Marque a caixinha de pelo menos um motoqueiro pra apagar."); return; }
+    confirmar("Apagar " + ids.length + " motoqueiro(s) selecionado(s) do cadastro? Serviços já feitos com eles continuam guardados com os dados da época. Não tem volta.", function(){
+      dados.motoqueiros = (dados.motoqueiros||[]).filter(function(m){ return ids.indexOf(m.id) < 0; });
+      mtSelecionados = {}; selectMtAssinatura = "";
+      salvar(); renderMotoqueiros();
+      aviso(ids.length + " motoqueiro(s) apagado(s) do cadastro.");
+    });
+  });
+  var listaBox = $("listaMotoqueiros");
+  if(listaBox){
+    listaBox.addEventListener("click", function(e){
+      var b = e.target.closest("[data-mt-acao]"); if(!b) return;
+      var m = motoqueiroPorId(b.getAttribute("data-id")); if(!m) return;
+      if(b.getAttribute("data-mt-acao") === "editar"){
+        $("mtId").value = m.id; $("mtNome").value = m.nome || "";
+        $("mtWhats").value = m.whatsapp || ""; $("mtPix").value = m.pix || "";
+        $("mtPixNome").value = m.pixNome || ""; $("mtPixBanco").value = m.pixBanco || "";
+        $("mtPlaca").value = m.placa || "";
+        $("mtModelo").value = m.modelo || "";
+        fotoMotoqueiroForm = m.foto || ""; renderFotoMotoqueiroForm();
+        $("tituloMotoqueiro").textContent = "Editar motoqueiro (salvar altera este mesmo cadastro)";
+        window.scrollTo(0,0);
+        aviso("Editando " + (m.nome || "motoqueiro") + ". Salve pra valer a alteração.");
+      }
+      if(b.getAttribute("data-mt-acao") === "apagar"){
+        confirmar("Apagar " + (m.nome || "este motoqueiro") + " do cadastro? Serviços já feitos com ele continuam guardados. Não tem volta.", function(){
+          dados.motoqueiros = (dados.motoqueiros||[]).filter(function(x){ return x.id !== m.id; });
+          delete mtSelecionados[m.id]; selectMtAssinatura = "";
+          salvar(); renderMotoqueiros();
+          aviso("Motoqueiro apagado do cadastro.");
+        });
+      }
+    });
+    listaBox.addEventListener("change", function(e){
+      var c = e.target.closest("[data-mt-check]"); if(!c) return;
+      var id = c.getAttribute("data-mt-check");
+      if(c.checked) mtSelecionados[id] = true; else delete mtSelecionados[id];
+      renderMotoqueiros();
+    });
+  }
+  renderFotoMotoqueiroForm();
+});
+
+/* ----- link de execução ----- */
+function linkExecucao(x){
+  var base = location.href.split("#")[0].split("?")[0].replace(/index\.html$/,"");
+  if(base.slice(-1) !== "/") base += "/";
+  return base + "executor.html?c=" + encodeURIComponent(x.execCodigo || "");
+}
+function fotosParaLink(lista){
+  return (lista || []).filter(function(src){
+    return typeof src === "string" && src.indexOf("data:image/") === 0 && src.length < 350000;
+  }).slice(0, 2);
+}
+function payloadExec(x){
+  /* Só o que o motoqueiro precisa pra executar. Nunca valor, custos,
+     lucro nem outros clientes. */
+  return {
+    versao: 1,
+    etapa: x.acompEtapa || "recebido",
+    finalizado: !!x.execFinalizado,
+    servicoNumero: x.numero || 0,
+    tipo: x.tipo || "Entrega",
+    clienteNome: x.cliente || "",
+    clienteTelefone: x.telefone || "",
+    origem: x.origem || "",
+    destino: x.destino || "",
+    transportando: x.transportando || "",
+    retirarCom: x.retirarCom || "",
+    entregarPara: x.entregarPara || "",
+    obs: x.obs || "",
+    data: x.data || "",
+    hora: x.hora || "",
+    motoqueiroNome: x.transportador || "",
+    motoqueiroPlaca: x.placaMoto || "",
+    motoqueiroModelo: x.modeloMoto || "",
+    motoqueiroFoto: (x.transportadorFoto && x.transportadorFoto.length < 140000) ? x.transportadorFoto : "",
+    acompCodigo: x.acompCodigo || "",
+    valorPagarMotoqueiro: Number(x.valorPagarMotoqueiro || 0),
+    pagamentoSolicitado: !!x.pagamentoSolicitadoMotoqueiro,
+    etapas: x.acompEtapas || {},
+    retirada: {
+      em: x.retiradaEm || "",
+      com: x.retiradoCom || "",
+      fotos: fotosParaLink((x.fotosRetirada && x.fotosRetirada.length) ? x.fotosRetirada
+        : (x.fotoRetirada ? [x.fotoRetirada] : []))
+    },
+    entrega: {
+      em: x.entregueEm || "",
+      recebidoPor: x.recebidoPor || "",
+      docTipo: x.recebidoDocTipo || "",
+      docNumero: x.recebidoDocNumero || "",
+      assinatura: (x.assinaturaEntrega && x.assinaturaEntrega.length < 260000) ? x.assinaturaEntrega : "",
+      fotos: fotosParaLink((x.fotosEntrega && x.fotosEntrega.length) ? x.fotosEntrega
+        : (x.fotoEntrega ? [x.fotoEntrega] : []))
+    },
+    empresa: "Silverius Entregas & Diligências Empresariais",
+    whatsapp: "5518998165086",
+    criadoEm: new Date().toISOString(),
+    atualizadoEm: new Date().toISOString()
+  };
+}
+function execBoxHTML(x){
+  var icone = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h4l2.5 8M13 9l2-4h2.5M9 9 8 6H5.8"/></svg>';
+  if(!x.motoqueiroId && !x.execCodigo){
+    return '<div class="exec-box"><div class="exec-tit">' + icone + 'Outro motoqueiro vai executar?</div>' +
+      '<div class="exec-sub">Escolha um motoqueiro do grupo no cadastro deste serviço e envie o link de execução pra ele. Ele faz retirada e entrega pelo celular, sem instalar nada, e o link morre ao finalizar. O cliente acompanha por outro link, separado.</div>' +
+      '<div class="btnrow"><button class="btn btn-dark" data-acao="exec-escolher" data-id="' + x.id + '">Escolher motoqueiro neste serviço</button></div></div>';
+  }
+  var nome = x.transportador || "motoqueiro do grupo";
+  var estado = x.execFinalizado
+    ? "Link de execução já finalizado e expirado. A prova fica guardada em Serviços executados."
+    : (x.execCodigo
+      ? "Link de execução criado pra " + textoSeguro(nome) + ". Ele vê só este serviço, sem custos nem outros clientes. Ao finalizar, o link morre e a prova volta pra cá."
+      : "Envie a execução pra " + textoSeguro(nome) + ": ele abre o link, sem instalar nada, faz Passo 1 Retirada e Passo 2 Entrega com foto, documento e assinatura. Ao finalizar, o link morre.");
+  var pag = "";
+  if(x.motoqueiroId || x.execCodigo){
+    var mPag = x.motoqueiroId ? motoqueiroPorId(x.motoqueiroId) : null;
+    var chavePix = (mPag && mPag.pix) || x.motoqueiroPix || "";
+    var pixNome = (mPag && mPag.pixNome) || x.motoqueiroPixNome || "";
+    var pixBanco = (mPag && mPag.pixBanco) || x.motoqueiroPixBanco || "";
+    var valorPag = Number(x.valorPagarMotoqueiro || 0);
+    pag = '<div class="exec-sub" style="margin-top:10px"><b>Pagamento ao motoqueiro:</b> ' +
+      (valorPag > 0 ? dinheiro(valorPag) : "valor não informado neste serviço") +
+      ((pixNome || chavePix || pixBanco)
+        ? "<br>Pix dele:" +
+          (pixNome ? "<br>Nome de quem é o Pix: <b>" + textoSeguro(pixNome) + "</b>" : "") +
+          (chavePix ? "<br>Chave Pix: <b>" + textoSeguro(chavePix) + "</b>" : "") +
+          (pixBanco ? "<br>Banco / instituição: <b>" + textoSeguro(pixBanco) + "</b>" : "")
+        : "<br>Pix não cadastrado pra ele (nome, chave e banco).") +
+      (x.pagamentoSolicitadoMotoqueiro
+        ? "<br>Pagamento solicitado/encaminhado ao finalizar pelo link. Confira e pague pela chave acima."
+        : "") +
+      "<br>A chave Pix nunca aparece no link do cliente.</div>" +
+      '<div class="btnrow">' +
+      (chavePix ? '<button class="btn btn-dark" data-acao="exec-copiar-pix" data-id="' + x.id + '">Copiar chave Pix</button>' : '') +
+      (pixNome ? '<button class="btn btn-dark" data-acao="exec-copiar-pix-nome" data-id="' + x.id + '">Copiar nome do Pix</button>' : '') +
+      (pixBanco ? '<button class="btn btn-dark" data-acao="exec-copiar-pix-banco" data-id="' + x.id + '">Copiar banco</button>' : '') +
+      (valorPag > 0 ? '<button class="btn btn-dark" data-acao="exec-copiar-valor" data-id="' + x.id + '">Copiar valor a pagar</button>' : '') +
+      '</div>';
+  }
+  return '<div class="exec-box"><div class="exec-tit">' + icone + 'Execução por outro motoqueiro</div>' +
+    '<div class="exec-sub">' + estado + '</div>' + pag +
+    '<div class="btnrow"><button class="btn btn-green" data-acao="exec-enviar" data-id="' + x.id + '">Enviar execução pro motoqueiro</button>' +
+    (x.execCodigo && !x.execFinalizado
+      ? '<button class="btn btn-dark" data-acao="exec-copiar" data-id="' + x.id + '">Copiar link de execução</button>' : '') +
+    '</div>' +
+    (x.execCodigo && !x.execFinalizado
+      ? '<div class="btnrow"><button class="btn btn-dark" data-acao="exec-buscar" data-id="' + x.id + '">Buscar prova do motoqueiro agora</button></div>' : '') +
+    '</div>';
+}
+function prepararExecucao(x){
+  var criouAcomp = false;
+  if(!x.acompCodigo){
+    criouAcomp = true;
+    x.acompCodigo = gerarCodigoAcomp();
+    x.acompEtapa = x.acompEtapa || "recebido";
+    x.acompEtapas = x.acompEtapas || {};
+    if(!x.acompEtapas[x.acompEtapa]) x.acompEtapas[x.acompEtapa] = new Date().toISOString();
+  }
+  if(!x.execCodigo || (x.execFinalizado && (x.acompEtapa || "recebido") !== "entregue")){
+    x.execCodigo = gerarCodigoAcomp();
+    x.execFinalizado = false;
+    x.execProvaImportada = false;
+  }
+  salvar();
+  /* Só cria o acompanhamento se ele não existia: reenviar o link de
+     execução nunca regride a etapa que o cliente já está vendo. */
+  if(criouAcomp) sincronizarAcomp(x, true);
+}
+function enviarExecucaoWhats(x){
+  prepararExecucao(x);
+  var url = EXEC_DB + encodeURIComponent(x.execCodigo) + ".json";
+  aviso("Preparando o link de execução...");
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(function(existente){
+    if(existente && existente.finalizado && (x.acompEtapa || "recebido") !== "entregue"){
+      /* Link antigo morreu e o serviço voltou a andar: código novo. */
+      x.execCodigo = gerarCodigoAcomp(); x.execFinalizado = false; x.execProvaImportada = false;
+      salvar();
+      url = EXEC_DB + encodeURIComponent(x.execCodigo) + ".json";
+      existente = null;
+    }
+    if(existente && !existente.finalizado) return true; /* já existe: não sobrescreve o andamento dele */
+    return fetch(url, {
+      method: "PUT",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payloadExec(x))
+    }).then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return true; });
+  }).then(function(){
+    var link = linkExecucao(x);
+    var nome = (x.transportador || "").split(" ")[0];
+    var msg = "Olá" + (nome ? ", " + nome : "") + "! Serviço pra você executar pela Silverius Entregas & Diligências Empresariais.\n\n" +
+      "Retirar em: " + (x.origem || "a confirmar") + (x.retirarCom ? " (com " + x.retirarCom + ")" : "") + "\n" +
+      "Entregar em: " + (x.destino || "a confirmar") + (x.entregarPara ? " (para " + x.entregarPara + ")" : "") + "\n" +
+      (x.transportando ? "Transportando: " + x.transportando + "\n" : "") +
+      "\nAbra este link no celular, sem instalar nada, e siga os passos:\n" + link + "\n\n" +
+      "Passo 1: foto da retirada e confirmar retirado.\n" +
+      "Passo 2: foto da entrega, nome, documento se a pessoa informar, assinatura e finalizar.\n" +
+      "Ao finalizar, o link expira sozinho. Qualquer dúvida, chama aqui.";
+    var m = x.motoqueiroId ? motoqueiroPorId(x.motoqueiroId) : null;
+    var fone = String((m && m.whatsapp) || x.motoqueiroWhats || "").replace(/\D/g,"");
+    if(fone.length === 10 || fone.length === 11) fone = "55" + fone;
+    var whats = fone.length >= 12
+      ? "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg)
+      : "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(whats, "_blank");
+    aviso("Link de execução pronto e enviado pro motoqueiro. O cliente acompanha pelo link dele, separado.");
+  }).catch(function(){
+    aviso("Não consegui criar o link de execução agora. Confira a internet e se a regra execucoes_r1fretes já foi somada no Firebase (passo a passo no LEIA-ME do pacote). Nada foi enviado quebrado.");
+  });
+}
+var EXEC_ORDEM = {recebido:0, coletado:1, saiu:2, entregue:3};
+function importarExecucao(x, rem){
+  /* Pura: só mistura os dados remotos no serviço e diz o que mudou.
+     Quem chama salva e avisa. */
+  var resultado = { mudou:false, finalizou:false, etapaNova:"" };
+  if(!x || !rem || typeof rem !== "object") return resultado;
+  var etapaRem = rem.finalizado ? "entregue" : (rem.etapa || "");
+  if(etapaRem && EXEC_ORDEM[etapaRem] != null &&
+     EXEC_ORDEM[etapaRem] > EXEC_ORDEM[x.acompEtapa || "recebido"]){
+    x.acompEtapa = etapaRem;
+    resultado.mudou = true; resultado.etapaNova = etapaRem;
+  }
+  x.acompEtapas = x.acompEtapas || {};
+  if(rem.etapas) Object.keys(rem.etapas).forEach(function(e){
+    if(rem.etapas[e] && x.acompEtapas[e] !== rem.etapas[e]){
+      x.acompEtapas[e] = rem.etapas[e]; resultado.mudou = true;
+    }
+  });
+  var ret = rem.retirada || {};
+  if(ret.em && x.retiradaEm !== ret.em){ x.retiradaEm = ret.em; resultado.mudou = true; }
+  if(ret.com && x.retiradoCom !== ret.com){ x.retiradoCom = ret.com; resultado.mudou = true; }
+  if(ret.fotos && ret.fotos.length){
+    var fotosRet = fotosParaLink(ret.fotos);
+    if(fotosRet.length && JSON.stringify(x.fotosRetirada || []) !== JSON.stringify(fotosRet)){
+      x.fotosRetirada = fotosRet; x.fotoRetirada = fotosRet[0]; resultado.mudou = true;
+    }
+  }
+  var ent = rem.entrega || {};
+  if(ent.em && x.entregueEm !== ent.em){ x.entregueEm = ent.em; resultado.mudou = true; }
+  if(ent.recebidoPor && x.recebidoPor !== ent.recebidoPor){ x.recebidoPor = ent.recebidoPor; resultado.mudou = true; }
+  if(ent.docNumero && x.recebidoDocNumero !== ent.docNumero){
+    x.recebidoDocTipo = ent.docTipo || ""; x.recebidoDocNumero = ent.docNumero; resultado.mudou = true;
+  }
+  if(ent.assinatura && x.assinaturaEntrega !== ent.assinatura){
+    x.assinaturaEntrega = ent.assinatura; resultado.mudou = true;
+  }
+  if(ent.fotos && ent.fotos.length){
+    var fotosEnt = fotosParaLink(ent.fotos);
+    if(fotosEnt.length && JSON.stringify(x.fotosEntrega || []) !== JSON.stringify(fotosEnt)){
+      x.fotosEntrega = fotosEnt; x.fotoEntrega = fotosEnt[0]; resultado.mudou = true;
+    }
+  }
+  if(rem.pagamentoSolicitado && !x.pagamentoSolicitadoMotoqueiro){
+    x.pagamentoSolicitadoMotoqueiro = true;
+    x.pagamentoSolicitadoEm = rem.pagamentoSolicitadoEm || rem.atualizadoEm || "";
+    resultado.mudou = true;
+  }
+  if(rem.finalizado && !x.execFinalizado){
+    x.execFinalizado = true;
+    x.executadoPorOutro = !!x.motoqueiroId;
+    x.acompEtapa = "entregue";
+    x.status = "Concluído";
+    if(!x.entregueEm) x.entregueEm = (rem.etapas && rem.etapas.entregue) || rem.atualizadoEm || new Date().toISOString();
+    resultado.mudou = true; resultado.finalizou = true;
+  }
+  if(resultado.mudou) x.execProvaRecebidaEm = new Date().toISOString();
+  if(rem.finalizado) x.execProvaImportada = true;
+  return resultado;
+}
+var sucessoPixAtual = "";
+function mostrarSucessoOutroMotoqueiro(x){
+  var m = x.motoqueiroId ? motoqueiroPorId(x.motoqueiroId) : null;
+  var pixNome = (m && m.pixNome) || x.motoqueiroPixNome || "";
+  var chavePix = (m && m.pix) || x.motoqueiroPix || "";
+  var pixBanco = (m && m.pixBanco) || x.motoqueiroPixBanco || "";
+  sucessoPixAtual = chavePix;
+  var doc = documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero);
+  $("sucessoDetalhe").innerHTML =
+    "Quem fez o serviço: <b>" + textoSeguro(x.transportador || "Motoqueiro do grupo") + "</b><br>" +
+    textoSeguro(x.cliente || "Cliente") + " · " + textoSeguro(x.origem||"") + " → " + textoSeguro(x.destino||"") + "<br>" +
+    "Entregue em " + new Date(x.entregueEm || Date.now()).toLocaleString("pt-BR") +
+    (x.recebidoPor ? "<br>Recebido por <b>" + textoSeguro(x.recebidoPor) + "</b>" : "") +
+    (doc ? "<br>Documento: <b>" + textoSeguro(doc) + "</b>" : "") +
+    "<br><br><b>Pagamento ao motoqueiro</b>" +
+    "<br>Valor a pagar: <b>" + (Number(x.valorPagarMotoqueiro || 0) > 0
+      ? dinheiro(x.valorPagarMotoqueiro) : "não informado neste serviço (dá pra editar no serviço)") + "</b>" +
+    (pixNome ? "<br>Nome de quem é o Pix: <b>" + textoSeguro(pixNome) + "</b>" : "") +
+    (chavePix ? "<br>Chave Pix: <b>" + textoSeguro(chavePix) + "</b>" : "<br>Chave Pix não cadastrada pra ele.") +
+    (pixBanco ? "<br>Banco / instituição: <b>" + textoSeguro(pixBanco) + "</b>" : "") +
+    "<br><br>Pagamento solicitado/encaminhado ao finalizar pelo link. Confira os dados, copie a chave e pague. " +
+    "O serviço foi guardado em <b>Serviços executados</b>, com PDF, fotos, assinatura e todo o registro. " +
+    "Valor e Pix do motoqueiro nunca aparecem no link do cliente.";
+  var btn = $("sucessoCopiarPix");
+  if(btn) btn.style.display = chavePix ? "" : "none";
+  $("modal-sucesso").classList.add("show");
+}
+document.addEventListener("DOMContentLoaded", function(){
+  var btn = $("sucessoCopiarPix");
+  if(btn) btn.addEventListener("click", function(){
+    if(!sucessoPixAtual){ aviso("Chave Pix não cadastrada pra este motoqueiro."); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(sucessoPixAtual).then(function(){
+        aviso("Chave Pix do motoqueiro copiada.");
+      }, function(){ aviso(sucessoPixAtual); });
+    } else aviso(sucessoPixAtual);
+  });
+});
+var buscandoExecucoes = false;
+function buscarExecucoesPendentes(avisarSeNada){
+  if(buscandoExecucoes || !cargaPronta) return Promise.resolve(false);
+  var pendentes = (dados.servicos || []).filter(function(x){
+    return x.execCodigo && !x.execProvaImportada;
+  });
+  if(!pendentes.length){
+    if(avisarSeNada) aviso("Nenhuma execução de motoqueiro aguardando prova agora.");
+    return Promise.resolve(false);
+  }
+  buscandoExecucoes = true;
+  var algumMudou = false, algumFinalizou = null;
+  return Promise.all(pendentes.map(function(x){
+    return fetch(EXEC_DB + encodeURIComponent(x.execCodigo) + ".json")
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(rem){
+        if(!rem) return;
+        var res = importarExecucao(x, rem);
+        if(res.mudou){
+          algumMudou = true;
+          if(res.finalizou) algumFinalizou = x;
+          if(x.acompCodigo) sincronizarAcomp(x, false);
+        }
+      }).catch(function(){});
+  })).then(function(){
+    buscandoExecucoes = false;
+    if(algumMudou){
+      salvar();
+      if(algumFinalizou){
+        mostrarSucessoOutroMotoqueiro(algumFinalizou);
+      } else {
+        aviso("Andamento do motoqueiro sincronizado. Etapa atualizada no Serviço ativo e no link do cliente.");
+      }
+    } else if(avisarSeNada){
+      aviso("Nada novo do motoqueiro ainda. Quando ele mexer no link, a prova aparece aqui ao abrir ou sincronizar.");
+    }
+    return algumMudou;
+  });
+}
+window.addEventListener("online", function(){ buscarExecucoesPendentes(false); });
+setInterval(function(){ buscarExecucoesPendentes(false); }, 60000);
+function handleExecAcao(acao, x){
+  if(!x) return false;
+  if(acao === "exec-escolher"){ editarServico(x); return true; }
+  if(acao === "exec-enviar"){ enviarExecucaoWhats(x); return true; }
+  if(acao === "exec-copiar"){
+    var link = linkExecucao(x);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){
+        aviso("Link de execução copiado. Envie só pro motoqueiro que vai executar: ao finalizar, ele expira.");
+      }, function(){ aviso(link); });
+    } else aviso(link);
+    return true;
+  }
+  if(acao === "exec-copiar-pix" || acao === "exec-copiar-pix-nome" ||
+     acao === "exec-copiar-pix-banco" || acao === "exec-copiar-valor"){
+    var mCop = x.motoqueiroId ? motoqueiroPorId(x.motoqueiroId) : null;
+    var rotulosCop = {
+      "exec-copiar-pix": ["Chave Pix do motoqueiro copiada.", "Chave Pix não cadastrada pra este motoqueiro. Cadastre em Motoqueiros do grupo."],
+      "exec-copiar-pix-nome": ["Nome de quem é o Pix copiado.", "Nome do Pix não cadastrado pra este motoqueiro."],
+      "exec-copiar-pix-banco": ["Banco / instituição do Pix copiado.", "Banco do Pix não cadastrado pra este motoqueiro."],
+      "exec-copiar-valor": ["Valor a pagar copiado: " + dinheiro(x.valorPagarMotoqueiro), "Valor a pagar ao motoqueiro não informado neste serviço."]
+    };
+    var textoCop = acao === "exec-copiar-pix" ? ((mCop && mCop.pix) || x.motoqueiroPix || "")
+      : acao === "exec-copiar-pix-nome" ? ((mCop && mCop.pixNome) || x.motoqueiroPixNome || "")
+      : acao === "exec-copiar-pix-banco" ? ((mCop && mCop.pixBanco) || x.motoqueiroPixBanco || "")
+      : Number(x.valorPagarMotoqueiro || 0).toFixed(2).replace(".", ",");
+    if(!textoCop){ aviso(rotulosCop[acao][1]); return true; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(textoCop).then(function(){
+        aviso(rotulosCop[acao][0]);
+      }, function(){ aviso(textoCop); });
+    } else aviso(textoCop);
+    return true;
+  }
+  if(acao === "exec-buscar"){
+    x.execProvaImportada = false;
+    buscarExecucoesPendentes(true);
+    return true;
+  }
+  return false;
+}
 
 /* ---------- serviço ativo (tela principal) ---------- */
 function servicosAtivos(){
@@ -2094,11 +2878,13 @@ function passoGuiadoHTML(x){
   var temFotoRet = !!((x.fotosRetirada||[]).length || x.fotoRetirada);
   var temFotoEnt = !!((x.fotosEntrega||[]).length || x.fotoEntrega);
   function item(ok, txt){ return '<div><span class="'+(ok?'ok':'falta')+'">'+(ok?'Feito':'Falta')+'</span> · '+txt+'</div>'; }
+  function itemOpc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Opcional</span> · '+txt+'</div>'; }
+  function itemDoc(ok, txt){ return ok ? item(true, txt) : '<div><span class="ok">Sem registro</span> · '+txt+'</div>'; }
   var h = '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
     '<div class="passo-tit"><span class="passo-num">1</span> Retirada</div>' +
     '<div class="passo-check">' +
       item(temFotoRet, 'Foto da retirada') +
-      item(!!(x.retiradoCom||x.retirarCom), 'Nome de quem entregou na coleta' + ((x.retiradoCom||x.retirarCom) ? ': ' + textoSeguro(x.retiradoCom||x.retirarCom) : '')) +
+      itemOpc(!!(x.retiradoCom||x.retirarCom), 'Nome de quem entregou na coleta (opcional)' + ((x.retiradoCom||x.retirarCom) ? ': ' + textoSeguro(x.retiradoCom||x.retirarCom) : '')) +
       item(retiradaFeita, 'Confirmar retirado (o cliente recebe a etapa Coletado)' + (x.retiradaEm ? ' · ' + new Date(x.retiradaEm).toLocaleString("pt-BR") : '')) +
     '</div>' +
     '<button class="btn '+(retiradaFeita?'btn-dark':'btn-green')+'" data-acao="passo-retirada" data-id="'+x.id+'">' +
@@ -2109,7 +2895,7 @@ function passoGuiadoHTML(x){
       item(saiuFeito, 'Saiu para entrega (avisa o cliente que está a caminho)') +
       item(temFotoEnt, 'Foto da entrega') +
       item(!!(x.recebidoPor||x.entregarPara), 'Nome de quem recebeu' + ((x.recebidoPor||x.entregarPara) ? ': ' + textoSeguro(x.recebidoPor||x.entregarPara) : '')) +
-      item(!!x.recebidoDocNumero, 'Documento digitado de quem recebeu (opcional)') +
+      itemDoc(!!x.recebidoDocNumero, 'Documento de quem recebeu (CPF ou RG)') +
       item(!!x.assinaturaEntrega, 'Assinatura de quem recebeu') +
       item(!!x.videoEntrega, 'Vídeo da entrega (opcional, até 30 segundos)') +
     '</div>' +
@@ -2124,12 +2910,15 @@ function passoGuiadoHTML(x){
       '<button class="btn btn-dark" data-acao="acomp-copiar" data-id="'+x.id+'">Copiar link</button></div>' +
       (x.acompPendente ? '<div class="acomp-codigo">Aguardando sincronizar com a internet.</div>' : '');
   }
+  h += execBoxHTML(x);
   return h;
 }
 function renderServicoAtivo(){
-  var box = $("servicoAtivo"); if(!box) return;
   var ativos = servicosAtivos();
-  if(!ativos.length){ box.innerHTML = ""; return; }
+  var btnAtivos = $("ativosBotao");
+  if(btnAtivos) btnAtivos.innerHTML = '<button class="exec-btn" data-go="ativos"><span class="ativo-ponto"></span>Serviço ativo<span class="exec-qtd">(' + ativos.length + ') ›</span></button>';
+  var box = $("servicoAtivo"); if(!box) return;
+  if(!ativos.length){ box.innerHTML = '<div class="empty">Nenhum serviço ativo agora. Quando fechar um serviço, ele aparece aqui pra seguir os passos da retirada e da entrega. Os finalizados ficam em Serviços executados.</div>'; return; }
   var pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   if(ativoMinimizado()){
     var resumo = ativos.map(function(x){ return textoSeguro((x.cliente||"Cliente").split(" ")[0]) + ": " + ACOMP_ROTULOS[x.acompEtapa||"recebido"]; }).join(" · ");
@@ -2183,6 +2972,7 @@ $("servicoAtivo").addEventListener("click", function(e){
     salvar(); sincronizarAcomp(x, false);
     aviso(etapa === "entregue" ? "Entregue. Saiu do Serviço ativo e continua no Histórico." : "Etapa atualizada: " + ACOMP_ROTULOS[etapa]);
   }
+  if(typeof handleExecAcao === "function" && handleExecAcao(acao, x)) return;
   if(acao === "passo-retirada"){ abrirConfirmarRetirada(x); return; }
   if(acao === "passo-entrega"){ abrirConfirmarEntrega(x); return; }
   if(acao === "passo-saiu"){
@@ -2223,6 +3013,14 @@ function detalheExecutado(x){
   linha("Retirar com", x.retirarCom || "");
   linha("Entregar para", x.entregarPara || "");
   linha("Transportador", [x.transportador, x.modeloMoto, x.placaMoto ? "placa " + x.placaMoto : ""].filter(Boolean).join(" · "));
+  if(Number(x.valorPagarMotoqueiro || 0) > 0) linha("Valor a pagar ao motoqueiro",
+    dinheiro(x.valorPagarMotoqueiro) + (x.pagamentoSolicitadoMotoqueiro ? " · pagamento solicitado/encaminhado" : ""));
+  linha("Quem fez o serviço", x.executadoPorOutro ? (x.transportador || "Motoqueiro do grupo") : "");
+  linha("Nome de quem é o Pix", x.motoqueiroPixNome || "");
+  linha("Chave Pix do motoqueiro", x.motoqueiroPix || "");
+  linha("Banco / instituição do Pix", x.motoqueiroPixBanco || "");
+  if(x.executadoPorOutro) linha("Executado por", "Motoqueiro do grupo, pelo link de execução" +
+    (x.execProvaRecebidaEm ? " · prova recebida em " + new Date(x.execProvaRecebidaEm).toLocaleString("pt-BR") : ""));
   linha("Km", x.kmReal ? String(x.kmReal) : "");
   linhas.push("<b>Valor:</b> " + dinheiro(x.valor) + " · <b>Recebido:</b> " + dinheiro(x.recebido) + (x.pagamento ? " · " + textoSeguro(x.pagamento) : ""));
   linha("Observação", x.obs || "");
@@ -2235,7 +3033,7 @@ function detalheExecutado(x){
   linha("Quem entregou na retirada", x.retiradoCom || "");
   if(x.entregueEm && !etapas.entregue) linhas.push("<b>Entrega:</b> " + new Date(x.entregueEm).toLocaleString("pt-BR"));
   linha("Quem recebeu", x.recebidoPor || "");
-  linha("Documento de quem recebeu", documentoMascarado(x.recebidoDocTipo, x.recebidoDocNumero));
+  linha("Documento de quem recebeu", documentoCompleto(x.recebidoDocTipo, x.recebidoDocNumero));
   return '<div class="exec-detalhe">' + linhas.join("<br>") + resumoEntrega(x) + provaEntrega(x) + '</div>';
 }
 function renderServicosExecutados(){
@@ -2299,6 +3097,7 @@ $("servicosExecutados").addEventListener("click", function(e){
     });
     return;
   }
+  if(typeof handleExecAcao === "function" && handleExecAcao(acao, x)) return;
   if(acao === "doc"){ docAtual = docDeServico(x); docOrigem = "executados"; ir("documento"); renderDocumento(); }
   if(acao === "acomp-enviar") enviarAcompWhats(x);
   if(acao === "acomp-copiar"){
@@ -2324,11 +3123,18 @@ $("servicosExecutados").addEventListener("change", function(e){
   if(c.checked) execSelecionados[id] = true; else delete execSelecionados[id];
   renderServicosExecutados();
 });
+var histFiltro = "todos";
 function renderServicos(){
   var busca = (ler("buscaServico")||"").toLowerCase();
   var lista = (dados.servicos||[]).slice()
     .sort(function(a,b){ return (String(b.data||"")+String(b.hora||"")).localeCompare(String(a.data||"")+String(a.hora||"")); })
-    .filter(function(x){ return [x.cliente,x.destino,x.tipo,x.status].join(" ").toLowerCase().indexOf(busca) >= 0; });
+    .filter(function(x){ return [x.cliente,x.destino,x.tipo,x.status].join(" ").toLowerCase().indexOf(busca) >= 0; })
+    .filter(function(x){
+      if(histFiltro === "ativos") return (x.status === "Agendado" || x.status === "Em andamento") && (x.acompEtapa||"recebido") !== "entregue";
+      if(histFiltro === "executados") return x.status === "Concluído" || (x.acompEtapa||"") === "entregue";
+      if(histFiltro === "orcamentos") return x.status === "Orçamento";
+      return true;
+    });
   var contador = '<div class="note" style="margin:4px 0 10px">Mostrando ' + lista.length + ' de ' +
     (dados.servicos||[]).length + ' serviço(s) salvo(s)' +
     (busca ? ' — busca ativa: "' + textoSeguro(busca) + '". Limpe a busca pra ver todos.' : '') + '</div>';
@@ -2359,11 +3165,19 @@ function renderServicos(){
     (busca ? ' Limpe o campo de busca acima pra ver todos os serviços salvos.' : '') + '</div>');
 }
 $("buscaServico").addEventListener("input", renderServicos);
+$("histFiltros").addEventListener("click", function(e){
+  var b = e.target.closest("[data-hist-filtro]"); if(!b) return;
+  histFiltro = b.getAttribute("data-hist-filtro");
+  var btns = document.querySelectorAll("[data-hist-filtro]");
+  for(var i=0;i<btns.length;i++) btns[i].classList.toggle("active", btns[i] === b);
+  renderServicos();
+});
 $("listaServicos").addEventListener("click", function(e){
   var b = e.target.closest("[data-acao]"); if(!b) return;
   var id = b.getAttribute("data-id"), acao = b.getAttribute("data-acao");
   var x = null;
   dados.servicos.forEach(function(s){ if(s.id === id) x = s; });
+  if(x && typeof handleExecAcao === "function" && handleExecAcao(acao, x)) return;
   if(acao === "editar" && x) editarServico(x);
   if(acao === "excluir") confirmar("Deseja excluir este serviço?", function(){
     removerMidiasDoServico(id);
@@ -2402,13 +3216,14 @@ $("listaServicos").addEventListener("click", function(e){
   }
   if(acao === "assinatura-baixar" && x && x.assinaturaEntrega) baixarArquivo(x.assinaturaEntrega, "assinatura-entrega.png");
   if(acao === "video-ver" && x) verVideoEntrega(x);
-  if(acao === "doc" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("documento"); renderDocumento(); }
-  if(acao === "interno" && x){ docAtual = docDeServico(x); docOrigem = "servicos"; ir("interno"); renderInterno(); }
+  if(acao === "doc" && x){ docAtual = docDeServico(x); docOrigem = "historico"; ir("documento"); renderDocumento(); }
+  if(acao === "interno" && x){ docAtual = docDeServico(x); docOrigem = "historico"; ir("interno"); renderInterno(); }
 });
 function editarServico(x){
   var mapa = { servicoId:"id", svData:"data", svHora:"hora", svTipo:"tipo", svCliente:"cliente",
     svTelefone:"telefone", svOrigem:"origem", svDestino:"destino", svKmPrev:"kmPrev", svKmReal:"kmReal",
     svValor:"valor", svRecebido:"recebido", svStatus:"status", svPagamento:"pagamento", svObs:"obs",
+    svValorMotoqueiro:"valorPagarMotoqueiro",
     svTransportando:"transportando", svRetirarCom:"retirarCom", svEntregarPara:"entregarPara",
     svTransportador:"transportador", svPlacaMoto:"placaMoto", svModeloMoto:"modeloMoto" };
   Object.keys(mapa).forEach(function(campo){ $(campo).value = x[mapa[campo]] != null ? x[mapa[campo]] : ""; });
@@ -2416,6 +3231,21 @@ function editarServico(x){
   if(!$("svPlacaMoto").value) $("svPlacaMoto").value = (dados.config||{}).transportadorPlaca || "";
   if(!$("svModeloMoto").value) $("svModeloMoto").value = (dados.config||{}).moto || "";
   fotoTransportadorForm = x.transportadorFoto || (dados.config||{}).transportadorFoto || "";
+  if(typeof renderSelectMotoqueiros === "function") renderSelectMotoqueiros();
+  var selMt = $("svMotoqueiro");
+  if(selMt){
+    selMt.value = x.motoqueiroId || "";
+    if(x.motoqueiroId && selMt.value !== x.motoqueiroId){
+      var opt = document.createElement("option");
+      opt.value = x.motoqueiroId;
+      opt.textContent = (x.transportador || "Motoqueiro") + " (cadastro apagado, dados guardados no serviço)";
+      selMt.appendChild(opt); selMt.value = x.motoqueiroId;
+    }
+    var notaMt = $("svMotoqueiroNota");
+    if(notaMt) notaMt.textContent = x.motoqueiroId
+      ? "Este serviço está com " + (x.transportador || "outro motoqueiro") + ". No Serviço ativo dá pra enviar o link de execução pra ele: ele faz retirada e entrega sem instalar nada, e o link morre ao finalizar."
+      : "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui.";
+  }
   renderFotoServicoForm();
   $("tituloServico").textContent = "Editar serviço nº " + (x.numero||"") + " (salvar altera este mesmo serviço)";
   carregarMidiasForm(x.id);
@@ -2740,7 +3570,7 @@ function baixar(nome, conteudo, tipo){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
 }
-$("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","exportar","clientes","executados"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
+$("btn-doc-voltar").addEventListener("click", function(){ ir(["servicos","historico","exportar","clientes","executados"].indexOf(docOrigem) >= 0 ? docOrigem : "orcamento"); });
 $("btn-doc-share").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
 $("btn-doc-whats").addEventListener("click", function(){ if(docAtual) enviarWhats(docAtual); });
 $("btn-doc-baixar").addEventListener("click", function(){
@@ -2998,8 +3828,8 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     y += pdfFaixa(ctx, y, "Comprovante de Retirada e Entrega", desenhar);
     if(d.retiradaEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Retirada", new Date(d.retiradaEm).toLocaleString("pt-BR") + (d.retiradoCom ? " · com " + d.retiradoCom : ""), "#6b7280", "#111", desenhar);
     if(d.entregueEm) y += pdfCampo(ctx, x + 8, y, w - 16, "Entrega", new Date(d.entregueEm).toLocaleString("pt-BR") + (d.recebidoPor ? " · recebido por " + d.recebidoPor : ""), "#6b7280", "#111", desenhar);
-    if(documentoMascarado(d.recebidoDocTipo, d.recebidoDocNumero))
-      y += pdfCampo(ctx, x + 8, y, w - 16, "Documento de quem recebeu", documentoMascarado(d.recebidoDocTipo, d.recebidoDocNumero), "#6b7280", "#111", desenhar);
+    if(documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero))
+      y += pdfCampo(ctx, x + 8, y, w - 16, "Documento de quem recebeu", documentoCompleto(d.recebidoDocTipo, d.recebidoDocNumero), "#6b7280", "#111", desenhar);
     var etapasPdf = [];
     if(d.acompEtapas && d.acompEtapas.recebido) etapasPdf.push("Recebido " + new Date(d.acompEtapas.recebido).toLocaleString("pt-BR"));
     if(d.acompEtapas && d.acompEtapas.coletado) etapasPdf.push("Coletado " + new Date(d.acompEtapas.coletado).toLocaleString("pt-BR"));
@@ -3538,6 +4368,7 @@ $("arquivoBackup").addEventListener("change", function(event){
         var base = dados.config;
         dados = {
           servicos: novo.servicos || [],
+          motoqueiros: novo.motoqueiros || [],
           despesas: novo.despesas || [],
           lojas: novo.lojas || [],
           lojaLancamentos: novo.lojaLancamentos || [],
@@ -3952,7 +4783,7 @@ $("btnLimparMidias").addEventListener("click", function(){
 $("btnApagarTudo").addEventListener("click", function(){
   confirmar("Apagar TODOS os dados do aplicativo (serviços, despesas, fotos, vídeos e configurações)? Não dá pra desfazer.", function(){
     dados = {
-      servicos: [], despesas: [], lojas: [], lojaLancamentos: [], midias: [], seq: 124,
+      servicos: [], motoqueiros: [], despesas: [], lojas: [], lojaLancamentos: [], midias: [], seq: 124,
       config: { moto: "Yamaha FZ25 2021", gasolina: 6.62, consumo: 25, manutencao: 0.35, documentacao: 0.028, meta: 250, precoIda: 1.80, precoVolta: 0.80, validade: 7, pix: "" }
     };
     fotoCache = {}; videoCache = {};
@@ -4244,6 +5075,7 @@ carregarEstado(0).then(function(salvo){
          guardado com o estado atual, sem perder nenhum dos dois lados. */
       dados = {
         servicos: mesclarListas(dados.servicos, salvo.servicos),
+        motoqueiros: mesclarListas(dados.motoqueiros, salvo.motoqueiros),
         despesas: mesclarListas(dados.despesas, salvo.despesas),
         lojas: mesclarListas(dados.lojas, salvo.lojas),
         lojaLancamentos: mesclarListas(dados.lojaLancamentos, salvo.lojaLancamentos),
@@ -4254,6 +5086,7 @@ carregarEstado(0).then(function(salvo){
     } else {
       dados = {
         servicos: salvo.servicos || [],
+        motoqueiros: salvo.motoqueiros || [],
         despesas: salvo.despesas || [],
         lojas: salvo.lojas || [],
         lojaLancamentos: salvo.lojaLancamentos || [],
@@ -4267,6 +5100,7 @@ carregarEstado(0).then(function(salvo){
   try{ carregarConfig(); }catch(e){}
   carregarFotoPerfilSalva().then(function(){ try{ atualizarTudo(); }catch(e){} });
   atualizarTudo();
+  if(typeof buscarExecucoesPendentes === "function") buscarExecucoesPendentes(true);
   try{ calcularOrcamento(); }catch(e){}
   if(cargaPendente){ cargaPendente = false; gravarEstado(); }
 }).catch(function(){
