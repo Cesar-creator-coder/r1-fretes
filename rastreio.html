@@ -63,6 +63,8 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
 .estado h2{margin:0 0 8px;font-size:24px}
 .estado p{color:#5b6b66;font-size:16px;line-height:1.55;margin:0}
 .oculto{display:none!important}
+.mapas{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mapas a{flex:1 1 30%;min-width:140px;text-decoration:none;background:#07332c;border-radius:14px;padding:15px 10px;font-weight:800;font-size:15.5px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px}
 @media(max-width:560px){
   .cartao h2{font-size:29px}
   #mapa{height:250px}
@@ -139,6 +141,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
         <div class="item oculto" id="linha-recebido"><dt>Recebido por</dt><dd id="d-recebido">—</dd></div>
         <div class="item"><dt>Última atualização</dt><dd id="d-atualizado">—</dd></div>
       </dl>
+      <div class="mapas" id="mapas-links"></div>
     </section>
 
     <a class="btn-whats" id="btn-whats" href="https://wa.me/5518998165086" target="_blank" rel="noopener">
@@ -275,6 +278,14 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
     texto($("d-tipo"), dados.tipo || "Entrega");
     texto($("d-origem"), dados.origem);
     texto($("d-destino"), dados.destino);
+    (function(){
+      var o = String(dados.origem || "").trim(), d = String(dados.destino || "").trim();
+      var eo = encodeURIComponent(o), ed = encodeURIComponent(d), b = [];
+      if(o) b.push('<a href="https://www.google.com/maps/search/?api=1&query=' + eo + '" target="_blank" rel="noopener">Retirada no mapa</a>');
+      if(d) b.push('<a href="https://www.google.com/maps/search/?api=1&query=' + ed + '" target="_blank" rel="noopener">Entrega no mapa</a>');
+      if(o && d) b.push('<a href="https://www.google.com/maps/dir/?api=1&origin=' + eo + '&destination=' + ed + '" target="_blank" rel="noopener">Rota completa</a>');
+      var box = $("mapas-links"); if(box) box.innerHTML = b.join("");
+    })();
     texto($("d-atualizado"), fmtDataHora(dados.atualizadoEm));
     if(dados.transportador || dados.placaMoto || dados.modeloMoto || dados.transportadorFoto){
       $("linha-transportador").classList.remove("oculto");
