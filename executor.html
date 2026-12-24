@@ -189,20 +189,21 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
 
     <section class="card" id="cardRetirada">
       <h2><span class="passo-num">1</span>Retirada<span class="etapa-tag atual" id="tagRetirada">Você está aqui</span></h2>
-      <p class="sub">Tire a foto do material e confirme. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado.</p>
+      <p class="sub">Foto do material é <b>opcional</b>: tire se der, ou toque em Continuar sem foto. O nome de quem entregou na coleta também é opcional. O cliente recebe a etapa Coletado.</p>
       <div class="check" id="checkRetirada"></div>
       <label class="rot" for="retiradaCom">Retirado com (nome, opcional)</label>
       <input id="retiradaCom" placeholder="Quem entregou na coleta" autocomplete="off">
-      <label class="btn btn-dark" for="retiradaFotoInput">Tirar foto da retirada (até 2)</label>
+      <label class="btn btn-dark" for="retiradaFotoInput">Foto da retirada (opcional, até 2)</label>
       <input type="file" id="retiradaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
       <div class="thumbs" id="retiradaThumbs"></div>
       <button class="btn btn-green" type="button" id="btnRetirada">Confirmar retirado</button>
+      <button class="btn btn-dark" type="button" id="btnRetiradaSemFoto">Continuar sem foto</button>
       <p class="note">Até 2 fotos da retirada, comprimidas automaticamente pra enviar rápido. Se a foto ficar grande demais, a página avisa e pede outra.</p>
     </section>
 
     <section class="card" id="cardEntrega">
       <h2><span class="passo-num">2</span>Entrega<span class="etapa-tag aguardando" id="tagEntrega">Aguardando</span></h2>
-      <p class="sub">Quando sair, toque em Saiu para entrega. Na entrega: foto, nome de quem recebeu, documento de quem recebeu (CPF ou RG), assinatura com o dedo e finalizar. Ao finalizar, este link expira.</p>
+      <p class="sub">Quando sair, toque em Saiu para entrega. Na entrega: nome de quem recebeu (foto é opcional), documento de quem recebeu (CPF ou RG), assinatura com o dedo e finalizar. Ao finalizar, este link expira.</p>
       <div class="check" id="checkEntrega"></div>
       <button class="btn btn-dark" type="button" id="btnSaiu">Saiu para entrega</button>
       <label class="rot" for="recebidoPor">Nome de quem recebeu (necessário)</label>
@@ -218,12 +219,13 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
       <canvas id="assinatura" width="760" height="360"></canvas>
       <div class="btnrow">
         <button class="btn btn-dark" type="button" id="btnLimparAssinatura">Limpar assinatura</button>
-        <label class="btn btn-dark" for="entregaFotoInput">Foto da entrega (até 2)</label>
+        <label class="btn btn-dark" for="entregaFotoInput">Foto da entrega (opcional, até 2)</label>
       </div>
       <input type="file" id="entregaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
       <div class="thumbs" id="entregaThumbs"></div>
       <button class="btn btn-green" type="button" id="btnFinalizar">Finalizar serviço</button>
-      <p class="note" id="notaPagamento">Até 2 fotos da entrega, comprimidas automaticamente. Depois de finalizar, este link não abre mais pra mexer: fica só o registro com a Silverius R1.</p>
+      <button class="btn btn-dark" type="button" id="btnFinalizarSemFoto">Continuar sem foto</button>
+      <p class="note" id="notaPagamento">Até 2 fotos da entrega, opcionais e comprimidas bem fortes. Se a foto não carregar ou faltar memória, nada é apagado: toque em Continuar sem foto. Depois de finalizar, este link não abre mais pra mexer: fica só o registro com a Silverius R1.</p>
     </section>
 
     <section class="card" id="cardOcorrencia">
@@ -252,7 +254,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
   var EXEC_DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/execucoes_r1fretes/";
   var ACOMP_DB = "https://r1oservico-hub-default-rtdb.firebaseio.com/acompanhamentos_r1fretes/";
   var FOTOS_POR_ETAPA = 2;
-  var FOTO_MAX_CHARS = 300000;      /* ~225 KB por foto já comprimida */
+  var FOTO_MAX_CHARS = 180000;      /* v48: ~135 KB por foto, compressao forte */
   var ASSIN_MAX_CHARS = 260000;     /* ~195 KB de assinatura */
   var TOTAL_MAX_CHARS = 1400000;    /* teto do pacote inteiro enviado */
   var ROTULOS = {recebido:"Serviço recebido", coletado:"Coletado", saiu:"Saiu para entrega", entregue:"Entregue"};
@@ -547,6 +549,7 @@ function medalhaParada(tipo, numero, estado){
     tagE.textContent = entregueFeito ? "✓ Entregue" : (retiradaFeita ? "● Próxima: entrega" : "Aguardando a retirada");
     /* Passo 1 feito fica verde e travado: não mexe mais */
     $("btnRetirada").disabled = retiradaFeita;
+    var bsf = $("btnRetiradaSemFoto"); if(bsf) bsf.disabled = retiradaFeita;
     $("btnRetirada").textContent = retiradaFeita ? "✓ Retirada feita" : "Confirmar retirado";
     $("retiradaCom").disabled = retiradaFeita;
     var ordemExec = ["recebido","coletado","saiu","entregue"];
@@ -566,13 +569,13 @@ function medalhaParada(tipo, numero, estado){
       : ["#f59e0b", "Você está aqui: Passo 1, retirada"];
     $("etapaAtualGrande").innerHTML = '<span class="dot" style="background:' + grande[0] + '"></span>' + grande[1];
     $("checkRetirada").innerHTML =
-      itemCheck(fotosRetirada.length > 0, "Foto da retirada") +
+      itemCheckOpc(fotosRetirada.length > 0, "Foto da retirada (opcional)") +
       itemCheckOpc(!!($("retiradaCom").value || dados.retirarCom), "Nome de quem entregou na coleta (opcional)") +
       itemCheck(retiradaFeita, "Confirmar retirado" +
         (dados.retirada && dados.retirada.em ? " · " + fmtDataHora(dados.retirada.em) : ""));
     $("checkEntrega").innerHTML =
       itemCheck(saiuFeito, "Saiu para entrega" + (dados.etapas && dados.etapas.saiu ? " · " + fmtDataHora(dados.etapas.saiu) : "")) +
-      itemCheck(fotosEntrega.length > 0, "Foto da entrega") +
+      itemCheckOpc(fotosEntrega.length > 0, "Foto da entrega (opcional)") +
       itemCheck(!!$("recebidoPor").value, "Nome de quem recebeu") +
       itemCheckDoc(!!$("docNumero").value.trim(), "Documento de quem recebeu (CPF ou RG)") +
       itemCheck(assinou, "Assinatura de quem recebeu");
@@ -596,50 +599,68 @@ function medalhaParada(tipo, numero, estado){
   }
 
   function comprimirFoto(arq, depois){
-    var img = new Image(), url = URL.createObjectURL(arq);
-    img.onload = function(){
-      var escala = Math.min(1, 800 / Math.max(img.width, img.height));
-      var tentativas = [[escala, 0.7], [escala * 0.8, 0.62], [escala * 0.62, 0.55]];
-      var resultado = "";
-      for(var i = 0; i < tentativas.length; i++){
-        var cv = document.createElement("canvas");
-        cv.width = Math.max(1, Math.round(img.width * tentativas[i][0]));
-        cv.height = Math.max(1, Math.round(img.height * tentativas[i][0]));
-        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-        resultado = cv.toDataURL("image/jpeg", tentativas[i][1]);
-        if(resultado.length <= FOTO_MAX_CHARS) break;
-      }
-      URL.revokeObjectURL(url);
-      if(resultado.length > FOTO_MAX_CHARS){
-        aviso("Essa foto ficou grande demais mesmo comprimida. Tire outra foto, mais de perto do material.");
-        depois("");
+    var terminou = false;
+    function fim(v){ if(!terminou){ terminou = true; depois(v || ""); } }
+    function desenhar(fonte, largura, altura){
+      try{
+        var degraus = [[720,0.62],[600,0.55],[480,0.48],[360,0.42],[300,0.38]];
+        var resultado = "";
+        for(var i=0;i<degraus.length;i++){
+          var escala = Math.min(1, degraus[i][0] / Math.max(largura, altura));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(largura*escala));
+          cv.height = Math.max(1, Math.round(altura*escala));
+          cv.getContext("2d").drawImage(fonte, 0, 0, cv.width, cv.height);
+          resultado = cv.toDataURL("image/jpeg", degraus[i][1]);
+          cv.width = 0; cv.height = 0;
+          if(resultado.length <= FOTO_MAX_CHARS) break;
+        }
+        fim(resultado && resultado.length <= FOTO_MAX_CHARS*1.6 ? resultado : "");
+      }catch(e){ fim(""); }
+    }
+    function viaImg(){
+      var img = new Image(), url = "";
+      try{ url = URL.createObjectURL(arq); }catch(e){ fim(""); return; }
+      img.onload = function(){
+        desenhar(img, img.naturalWidth || img.width, img.naturalHeight || img.height);
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        img.src = "";
+      };
+      img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} fim(""); };
+      img.src = url;
+    }
+    try{
+      if(window.createImageBitmap){
+        createImageBitmap(arq, {resizeWidth:720, resizeQuality:"medium"}).then(function(bmp){
+          desenhar(bmp, bmp.width, bmp.height);
+          try{ bmp.close(); }catch(e){}
+        }).catch(viaImg);
         return;
       }
-      depois(resultado);
-    };
-    img.onerror = function(){
-      URL.revokeObjectURL(url);
-      aviso("Não foi possível ler essa foto. Tente tirar outra.");
-      depois("");
-    };
-    img.src = url;
+    }catch(e){}
+    viaImg();
   }
   function anexarFotos(input, lista, thumbsId){
-    var arquivos = Array.prototype.slice.call(input.files || []);
+    var fila = Array.prototype.slice.call(input.files || []);
     input.value = "";
-    arquivos.forEach(function(arq){
+    (function proxima(){
+      if(!fila.length) return;
+      var arq = fila.shift();
       if(lista.length >= FOTOS_POR_ETAPA){
         aviso("Limite de " + FOTOS_POR_ETAPA + " fotos nesta etapa.");
         return;
       }
       comprimirFoto(arq, function(dataUrl){
-        if(!dataUrl) return;
-        if(lista.length >= FOTOS_POR_ETAPA) return;
-        lista.push(dataUrl);
-        renderThumbs(thumbsId, lista);
-        render();
+        if(!dataUrl){
+          aviso("Não consegui carregar essa foto (pode ser falta de memória). Nada foi apagado: você pode continuar sem foto.");
+        } else if(lista.length < FOTOS_POR_ETAPA){
+          lista.push(dataUrl);
+          renderThumbs(thumbsId, lista);
+          render();
+        }
+        proxima();
       });
-    });
+    })();
   }
   $("retiradaFotoInput").addEventListener("change", function(){
     anexarFotos(this, fotosRetirada, "retiradaThumbs");
@@ -703,7 +724,7 @@ function medalhaParada(tipo, numero, estado){
     if(enviando) return;
     var pacote = JSON.stringify(mudancas);
     if(pacote.length > TOTAL_MAX_CHARS){
-      aviso("As fotos ficaram grandes demais pra enviar juntas. Apague uma foto e tente de novo.");
+      aviso("As fotos ficaram grandes demais pra enviar juntas. Nada foi apagado nesta tela: apague uma foto ou continue sem foto e tente de novo.");
       return;
     }
     enviando = true;
@@ -756,7 +777,6 @@ function medalhaParada(tipo, numero, estado){
   $("btnRetirada").addEventListener("click", function(){
     if(!dados) return;
     var com = $("retiradaCom").value.trim();
-    if(!fotosRetirada.length){ aviso("Tire a foto da retirada antes de confirmar."); return; }
     var agora = new Date().toISOString();
     var etapas = Object.assign({}, dados.etapas || {}, {coletado: agora});
     gravar({
@@ -767,6 +787,14 @@ function medalhaParada(tipo, numero, estado){
       aviso("Retirada confirmada. O cliente já vê Coletado no link dele. Agora Passo 2, entrega.");
       buscar();
     });
+  });
+  $("btnRetiradaSemFoto").addEventListener("click", function(){
+    fotosRetirada = []; renderThumbs("retiradaThumbs", fotosRetirada); render();
+    $("btnRetirada").click();
+  });
+  $("btnFinalizarSemFoto").addEventListener("click", function(){
+    fotosEntrega = []; renderThumbs("entregaThumbs", fotosEntrega); render();
+    $("btnFinalizar").click();
   });
   $("btnSaiu").addEventListener("click", function(){
     if(!dados) return;
@@ -781,7 +809,6 @@ function medalhaParada(tipo, numero, estado){
     if(!dados) return;
     var nome = $("recebidoPor").value.trim();
     if(!nome){ aviso("Falta o nome de quem recebeu: ele é necessário pra finalizar a entrega."); return; }
-    if(!fotosEntrega.length){ aviso("Tire a foto da entrega antes de finalizar."); return; }
     if(!assinou){ aviso("Pegue a assinatura de quem recebeu, desenhando com o dedo no quadro branco."); return; }
     var docTipo = $("docTipo").value;
     var docNumero = $("docNumero").value.trim();
