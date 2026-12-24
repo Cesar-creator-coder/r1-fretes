@@ -562,6 +562,38 @@ details.grupo-motoca[open]{padding-bottom:4px}
 .btn .ic-parada{width:28px;height:28px;vertical-align:-7px;margin-right:8px}
 #itOtimizarResultado{margin-top:10px}
 @media(max-width:430px){.medal-parada{width:50px;height:50px}.medal-parada .ic-parada{width:31px;height:31px}.parada-item{gap:9px;padding:11px}}
+/* ===== v49 paradas: botoes lado a lado compactos =====
+   Coleta/Parada/Entrega sempre na mesma linha (3 colunas),
+   subir/descer/apagar lado a lado embaixo, sem quadrado
+   grande ocupando a tela. Responsivo celular e computador. */
+.parada-item{display:grid;grid-template-columns:36px 50px minmax(0,1fr);gap:8px 9px;align-items:start;padding:11px;margin:8px 0}
+.parada-arrastar{width:36px;min-height:54px;font-size:20px;border-radius:10px}
+.parada-item .medal-parada{width:50px;height:50px}
+.parada-item .medal-parada .ic-parada{width:31px;height:31px}
+.parada-meio{min-width:0}
+.parada-end{font-size:16.5px;line-height:1.28}
+.parada-tipos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex-wrap:nowrap;margin-top:8px}
+.parada-tipo{min-height:42px;padding:7px 4px;font-size:14.5px;white-space:nowrap;border-radius:999px}
+.parada-acoes{grid-column:3;display:flex;flex-direction:row;gap:6px;justify-content:flex-end;margin-top:-2px}
+.parada-acoes button{width:44px;height:40px;font-size:18px;border-radius:10px;padding:0}
+.parada-valor-end{margin-top:8px}
+.parada-valor-end input{min-height:44px}
+.mapas-pedido{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mapas-pedido a{min-width:0;min-height:46px;padding:9px 5px;font-size:13.5px;line-height:1.2;border-radius:11px}
+@media(max-width:430px){
+  .parada-item{grid-template-columns:32px 44px minmax(0,1fr);gap:7px;padding:10px}
+  .parada-arrastar{width:32px;min-height:50px}
+  .parada-item .medal-parada{width:44px;height:44px}
+  .parada-item .medal-parada .ic-parada{width:27px;height:27px}
+  .parada-end{font-size:15.5px}
+  .parada-tipo{min-height:40px;font-size:13.5px;padding:6px 2px}
+  .parada-acoes button{width:42px;height:38px}
+}
+@media(min-width:700px){
+  .parada-item{grid-template-columns:40px 56px minmax(0,1fr);padding:13px}
+  .parada-item .medal-parada{width:56px;height:56px}
+  .parada-tipo{font-size:15.5px;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -5257,25 +5289,30 @@ $("btnCalcular").addEventListener("click", function(){
   aviso("Orçamento calculado: " + dinheiro(ultimoOrcamento.total));
 });
 
-function mapsLinks(origem, destino){
+function mapsLinks(origem, destino, paradas){
   var o = encodeURIComponent(origem||""), d = encodeURIComponent(destino||"");
+  /* v49: com paradas, a rota completa leva TODOS os enderecos
+     (coleta, paradas do meio como waypoints e entrega), nao
+     so origem e destino. */
+  var rotaParadas = (paradas && paradas.length >= 2 && typeof linkMapsParadas === "function")
+    ? linkMapsParadas(paradas) : "";
   return {
     origem: "https://www.google.com/maps/search/?api=1&query=" + o,
     destino: "https://www.google.com/maps/search/?api=1&query=" + d,
-    rota: "https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d
+    rota: rotaParadas || ("https://www.google.com/maps/dir/?api=1&origin=" + o + "&destination=" + d + "&travelmode=driving")
   };
 }
 /* Links gratuitos do Google Maps gerados dos enderecos preenchidos:
    retirada, entrega e rota completa. Sem endereco, sem link quebrado. */
-function textoMaps(origem, destino){
-  var m = mapsLinks(origem, destino), linhas = [];
+function textoMaps(origem, destino, paradas){
+  var m = mapsLinks(origem, destino, paradas), linhas = [];
   if(String(origem || "").trim()) linhas.push("Retirada no mapa: " + m.origem);
   if(String(destino || "").trim()) linhas.push("Entrega no mapa: " + m.destino);
   if(String(origem || "").trim() && String(destino || "").trim()) linhas.push("Rota completa: " + m.rota);
   return linhas.join("\n");
 }
-function botoesMapsHTML(origem, destino){
-  var m = mapsLinks(origem, destino), b = [];
+function botoesMapsHTML(origem, destino, paradas){
+  var m = mapsLinks(origem, destino, paradas), b = [];
   if(String(origem || "").trim())
     b.push('<a href="' + m.origem + '" target="_blank" rel="noopener">Retirada no mapa</a>');
   if(String(destino || "").trim())
@@ -5371,7 +5408,7 @@ function docDoOrcamento(){
   };
 }
 function textoOrcamento(d){
-  var mapas = textoMaps(d.origem, d.destino);
+  var mapas = textoMaps(d.origem, d.destino, d.paradas);
   return "SILVERIUS R1\nSilverius Entregas & Diligências Empresariais\nORÇAMENTO Nº " + String(d.numero||0).padStart(6,"0") + "\n" +
     "Data: " + fmtData(d.data) + "\n\n" +
     "Cliente: " + (d.cliente||"Não informado") + "\n\n" +
@@ -5748,7 +5785,7 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
         return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco +
           (p.valor != null && Number(p.valor) > 0 ? " — " + dinheiro(p.valor) : "") +
           (p.feitoEm ? " (feito em " + new Date(p.feitoEm).toLocaleString("pt-BR") + ")" : "");
-      }).join("\n"), "#6b7280", "#111", desenhar);
+      }).join("\n") + "\nRota completa no mapa (com paradas): " + linkMapsParadas(d.paradas), "#6b7280", "#111", desenhar);
     y += pdfMapaParadas(ctx, x + 8, y, w - 16, d, desenhar, false);
   }
   var metade = (w - 16 - 36) / 2;
@@ -5950,7 +5987,8 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
         d.paradas.map(function(p, i){ return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco +
           (p.valor != null && Number(p.valor) > 0 ? " — " + dinheiro(p.valor) : "") +
           (p.feitoEm ? " (feito em " + new Date(p.feitoEm).toLocaleString("pt-BR") + ")" : ""); }).join("\n") +
-        "\nDistância: " + (d.distancia || c.km || 0) + " km · Valor cobrado: " + dinheiro(d.total),
+        "\nDistância: " + (d.distancia || c.km || 0) + " km · Valor cobrado: " + dinheiro(d.total) +
+        "\nRota completa no mapa (com paradas): " + linkMapsParadas(d.paradas),
         "#a8a29e", "#fff", des);
       yy += pdfMapaParadas(ctx2, cx, yy, cw, d, des, true);
     if(d.transportando) yy += pdfCampo(ctx2, cx, yy, cw, "Transportando", d.transportando, "#a8a29e", "#fff", des);
