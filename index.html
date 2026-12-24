@@ -416,6 +416,56 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .atalho-cont.zero{background:#334155}
 @media(max-width:560px){#listaPedidosNovos .fgrid{grid-template-columns:1fr}}
 .cli-hist{font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
+
+/* ===== v35 motoqueiro organizado ===== */
+#view-motoqueiros .pagina-sub,#view-servicos .quem-faz .transp-detalhe{font-size:15.5px;line-height:1.5}
+.passos-motoca{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.passos-motoca div{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 8px;text-align:center;font-size:14px;font-weight:700;line-height:1.3}
+.passos-motoca b{display:block;color:var(--red2);font-size:19px}
+.grupo-motoca{grid-column:1/-1;border:1px solid #2b3440;border-radius:14px;padding:14px 14px 4px;margin-bottom:12px;background:rgba(10,12,15,.45)}
+.grupo-motoca>h4{margin:0 0 12px;font-size:17px;font-weight:900;color:#fff;border-left:5px solid var(--red);padding-left:10px}
+#view-motoqueiros .field label,.quem-faz .field label{font-size:15px;color:#e5e7eb;margin-bottom:7px}
+#view-motoqueiros .field input,.quem-faz select,.quem-faz input{font-size:17px;min-height:52px;padding:13px}
+#view-motoqueiros .ctitle{font-size:19px}
+#view-motoqueiros .btn,.quem-faz .btn{font-size:16px;min-height:52px}
+#view-motoqueiros .note{font-size:14.5px}
+.quem-faz{grid-column:1/-1;border:1.5px solid #7a1111;border-radius:16px;padding:15px 15px 5px;margin-bottom:12px;background:linear-gradient(160deg,rgba(122,17,17,.22),rgba(10,12,15,.55))}
+.quem-faz>h4{margin:0 0 4px;font-size:18px;font-weight:900;color:#fff}
+.quem-faz .sub{color:var(--muted);font-size:14.5px;margin:0 0 12px;line-height:1.45}
+.quem-faz .transp-resumo{margin:0 0 11px;padding:12px}
+.quem-faz .transp-resumo .txt{font-size:16px}
+.motoca-item{padding:15px;border-radius:15px}
+.motoca-topo{display:flex;gap:13px;align-items:center}
+.motoca-topo .transp-foto,.motoca-topo .transp-foto-vazia{width:60px;height:60px;flex-basis:60px}
+.motoca-nome{font-size:19px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+.motoca-moto{color:var(--silver);font-size:15.5px;margin-top:3px;overflow-wrap:anywhere}
+.motoca-linhas{margin:12px 0 2px;border-top:1px solid var(--line)}
+.motoca-linha{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.motoca-linha span{color:var(--muted);flex:0 0 auto}.motoca-linha b{text-align:right;overflow-wrap:anywhere;min-width:0}
+.motoca-check{margin:10px 0 0;font-size:14.5px}
+@media(max-width:430px){.passos-motoca{grid-template-columns:1fr}.passos-motoca div{text-align:left;display:flex;gap:10px;align-items:center}.motoca-linha{flex-direction:column;gap:2px}.motoca-linha b{text-align:left}}
+
+/* ===== v36 nomes do motoqueiro primeiro, sem abrir tudo ===== */
+.mt-resumo-topo{font-size:16.5px;color:var(--silver);margin:0 0 12px;line-height:1.45}
+.mt-nomes{font-size:18px;font-weight:900;color:#fff;line-height:1.45;margin:0 0 12px;overflow-wrap:anywhere}
+#btnNovoMotoqueiro{width:100%;min-height:56px;font-size:17px;margin-top:12px}
+details.grupo-motoca{padding:0 14px}
+details.grupo-motoca>summary{cursor:pointer;list-style:none;font-size:17px;font-weight:900;color:#fff;padding:16px 0 16px 10px;border-left:5px solid var(--red);display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.grupo-motoca>summary::-webkit-details-marker{display:none}
+details.grupo-motoca>summary:after{content:"Abrir";font-size:13.5px;font-weight:800;color:var(--silver);border:1px solid var(--line);border-radius:99px;padding:5px 10px;flex:0 0 auto}
+details.grupo-motoca[open]>summary:after{content:"Fechar"}
+details.grupo-motoca[open]{padding-bottom:4px}
+.motoca-detalhes{margin-top:10px;border-top:1px solid var(--line)}
+.motoca-detalhes>summary{cursor:pointer;list-style:none;font-size:15.5px;font-weight:800;color:var(--silver);padding:12px 0 2px}
+.motoca-detalhes>summary::-webkit-details-marker{display:none}
+.escolhas-motoca{display:grid;gap:9px;margin-top:4px}
+.escolha-motoca{width:100%;text-align:left;border:1.5px solid var(--line);background:rgba(10,12,15,.55);color:var(--text);border-radius:14px;padding:13px 14px;cursor:pointer;min-height:58px}
+.escolha-motoca b{display:block;font-size:17.5px;line-height:1.3;overflow-wrap:anywhere}
+.escolha-motoca small{display:block;font-size:14px;color:var(--muted);margin-top:3px;line-height:1.35;overflow-wrap:anywhere}
+.escolha-motoca.selecionado{border-color:#22c55e;background:rgba(34,197,94,.13)}
+.escolha-motoca.selecionado b:after{content:"  ✓ escolhido";color:#22c55e;font-size:14px}
+.escolha-vazia{border:1px dashed #4b5563;border-radius:14px;padding:14px;font-size:15.5px;line-height:1.5;color:var(--silver)}
+.escolha-vazia .btn{width:100%;margin-top:10px;min-height:52px;font-size:16px}
 </style>
 </head>
 <body>
@@ -717,27 +767,32 @@ nav#tabbar button.active{color:#fff;background:#342027}
           <div class="field full"><label>O que está sendo transportado</label><input id="svTransportando" placeholder="Ex.: Caixa com documentos, remédio, peça..."></div>
           <div class="field"><label>Retirar com (nome, opcional)</label><input id="svRetirarCom" placeholder="Quem entrega na coleta"></div>
           <div class="field"><label>Entregar para (nome, necessário)</label><input id="svEntregarPara" placeholder="Quem recebe na entrega"></div>
-          <div class="field full"><label>Quem vai transportar</label>
-            <select id="svMotoqueiro"><option value="">Eu mesmo (meu perfil salvo)</option></select>
-            <div class="transp-detalhe" id="svMotoqueiroNota" style="margin-top:6px">Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui, deixe o Status em Agendado ou Em andamento e salve: o aplicativo abre o Serviço ativo com o botão verde Enviar execução pro motoqueiro logo no topo do cartão.</div>
-          </div>
-          <div class="field full"><label>Valor a pagar ao motoqueiro (R$, opcional)</label><input type="number" min="0" step="0.01" id="svValorMotoqueiro" value="0">
-            <div class="transp-detalhe" style="margin-top:6px">Só quando outro motoqueiro executar. Ao finalizar pelo link, ele vê que o pagamento desse valor foi solicitado/encaminhado pra chave Pix cadastrada dele. O cliente nunca vê esse valor nem a chave.</div>
-          </div>
-          <div class="field full"><div class="transp-resumo" id="svTranspResumo"><span id="svTranspResumoFoto"></span><div class="txt" id="svTranspResumoTxt">Quem transporta: você mesmo</div><button class="btn btn-dark" type="button" id="svTranspCorrigir" style="min-height:46px">Corrigir dados</button></div></div>
-          <div class="field full oculto" id="svTranspDetalhes"><div class="fgrid">
-          <div class="field"><label>Nome do motoqueiro / transportador</label><input id="svTransportador" placeholder="Quem está transportando"></div>
-          <div class="field"><label>Placa da moto</label><input id="svPlacaMoto" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
-          <div class="field full"><label>Modelo da moto</label><input id="svModeloMoto" placeholder="Ex.: Yamaha FZ25 2021"></div>
-          <div class="field full"><label>Foto do motoqueiro neste serviço</label>
-            <div class="transp-linha"><span id="svTranspFotoBox"></span>
-              <div><div class="transp-detalhe">Vem da foto salva no seu perfil. Se outro motoqueiro fizer este serviço, troque só aqui, sem apagar a foto salva.</div>
-              <div class="transp-botoes"><button class="btn btn-dark" type="button" id="svTranspFotoTrocar">Trocar foto deste serviço</button>
-              <button class="btn btn-dark" type="button" id="svTranspFotoSalva">Usar foto salva</button></div></div>
+          <div class="quem-faz">
+            <h4>Quem vai fazer o serviço</h4>
+            <p class="sub">Escolha você mesmo ou um motoqueiro do grupo. Nome, foto, placa e modelo entram sozinhos.</p>
+            <div class="field full"><label>Quem vai transportar</label>
+              <div class="escolhas-motoca" id="svMotoqueiroEscolhas"></div>
+              <select id="svMotoqueiro" class="oculto" aria-label="Quem vai transportar"><option value="">Eu mesmo (meu perfil salvo)</option></select>
+              <div class="transp-detalhe" id="svMotoqueiroNota" style="margin-top:8px">Você mesmo, com os dados do seu perfil salvo.</div>
             </div>
-            <input type="file" id="svTranspFotoInput" accept="image/*" style="display:none">
+            <div class="field full"><div class="transp-resumo" id="svTranspResumo"><span id="svTranspResumoFoto"></span><div class="txt" id="svTranspResumoTxt">Quem transporta: você mesmo</div><button class="btn btn-dark" type="button" id="svTranspCorrigir" style="min-height:50px;width:auto">Corrigir dados</button></div></div>
+            <div class="field full oculto" id="svTranspDetalhes"><div class="fgrid">
+              <div class="field"><label>Nome do motoqueiro / transportador</label><input id="svTransportador" placeholder="Quem está transportando"></div>
+              <div class="field"><label>Placa da moto</label><input id="svPlacaMoto" placeholder="Placa da moto" maxlength="8" style="text-transform:uppercase"></div>
+              <div class="field full"><label>Modelo da moto</label><input id="svModeloMoto" placeholder="Modelo da moto"></div>
+              <div class="field full"><label>Foto do motoqueiro neste serviço</label>
+                <div class="transp-linha"><span id="svTranspFotoBox"></span>
+                  <div><div class="transp-detalhe">Vem da foto salva. Trocar aqui não apaga a foto do cadastro.</div>
+                  <div class="transp-botoes"><button class="btn btn-dark" type="button" id="svTranspFotoTrocar">Trocar foto deste serviço</button>
+                  <button class="btn btn-dark" type="button" id="svTranspFotoSalva">Usar foto salva</button></div></div>
+                </div>
+                <input type="file" id="svTranspFotoInput" accept="image/*" style="display:none">
+              </div>
+            </div></div>
+            <div class="field full"><label>Valor a pagar ao motoqueiro (R$, opcional)</label><input type="number" min="0" step="0.01" id="svValorMotoqueiro" value="0">
+              <div class="transp-detalhe" style="margin-top:8px">Só quando outro motoqueiro executar. O cliente nunca vê esse valor nem a chave Pix dele.</div>
+            </div>
           </div>
-          </div></div>
           <div class="field sv-orc"><label>Km previstos</label><input type="number" min="0" step="0.1" id="svKmPrev" value="0"></div>
           <div class="field sv-orc"><label>Valor combinado (R$)</label><input type="number" min="0" step="0.01" id="svValor" value="0"></div>
           <div class="field"><label>Status</label>
@@ -792,42 +847,45 @@ nav#tabbar button.active{color:#fff;background:#342027}
   <!-- ======= MOTOQUEIROS DO GRUPO ======= -->
   <section class="view" id="view-motoqueiros">
     <div class="topbar"><button class="icon-btn" data-go="menu" aria-label="Voltar ao menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="title">Motoqueiros do grupo</div><div class="spacer"></div></div>
-    <p class="pagina-sub">Cadastre os motoqueiros do grupo aqui. Ficam salvos neste aparelho, mesmo fechando o aplicativo ou desligando o celular. Quando você não puder fazer um serviço, escolha um deles no cadastro do serviço e envie o link de execução: ele abre no celular dele, sem instalar nada, faz a retirada e a entrega, e ao finalizar o link dele morre. O cliente recebe outro link, o de acompanhamento, separado.</p>
     <div class="card">
+      <h3 class="ctitle">Motoqueiros salvos</h3>
+      <p class="mt-resumo-topo" id="mtResumoTopo">Confira aqui quem já está cadastrado neste aparelho.</p>
+      <p class="mt-nomes" id="mtNomesResumo"></p>
+      <div id="listaMotoqueiros"></div>
+      <div class="exec-toolbar" style="margin-top:12px"><span class="exec-cont" id="mtContador">0 selecionado(s)</span>
+      <button class="btn btn-danger" type="button" id="mtApagarSelecionados">Apagar selecionados</button></div>
+      <button class="btn btn-red" type="button" id="btnNovoMotoqueiro">Cadastrar novo motoqueiro</button>
+    </div>
+    <div class="card oculto" id="cardFormMotoqueiro">
       <h3 class="ctitle" id="tituloMotoqueiro">Cadastrar motoqueiro</h3>
+      <p class="note" style="margin-top:0">Preencha só o que tiver. Toque em cada bloco pra abrir: nome primeiro, o resto é opcional.</p>
       <form id="formMotoqueiro">
         <input type="hidden" id="mtId">
         <div class="fgrid">
-          <div class="field full"><label>Nome do motoqueiro</label><input id="mtNome" placeholder="Ex.: Carlos (teste)"></div>
-          <div class="field"><label>WhatsApp (opcional)</label><input id="mtWhats" placeholder="(18) 99999-9999" inputmode="tel"></div>
-          <div class="field"><label>Placa da moto</label><input id="mtPlaca" placeholder="Ex.: ABC1D23" maxlength="8" style="text-transform:uppercase"></div>
-          <div class="field full"><label>Modelo da moto</label><input id="mtModelo" placeholder="Ex.: Honda CG 160 2022"></div>
-          <div class="field full"><label>Nome de quem é o Pix (opcional)</label><input id="mtPixNome" placeholder="Nome que aparece no Pix dele" autocomplete="off"></div>
-          <div class="field"><label>Chave Pix (opcional)</label><input id="mtPix" placeholder="CPF, telefone, e-mail ou aleatória" autocomplete="off"></div>
+          <details class="grupo-motoca" open><summary>1. Quem é o motoqueiro</summary><div class="fgrid"><div class="field full"><label>Nome do motoqueiro</label><input id="mtNome" placeholder="Digite o nome dele" autocomplete="off"></div>
+          <div class="field"><label>WhatsApp (opcional)</label><input id="mtWhats" placeholder="WhatsApp com DDD" inputmode="tel" autocomplete="off"></div>
+          </div></details><details class="grupo-motoca"><summary>2. Moto dele (opcional)</summary><div class="fgrid"><div class="field"><label>Placa da moto</label><input id="mtPlaca" placeholder="Placa da moto" maxlength="8" style="text-transform:uppercase" autocomplete="off"></div>
+          <div class="field full"><label>Modelo da moto</label><input id="mtModelo" placeholder="Modelo da moto" autocomplete="off"></div>
+          </div></details><details class="grupo-motoca"><summary>3. Pix pra pagar ele (opcional)</summary><div class="fgrid"><div class="field full"><label>Nome de quem é o Pix (opcional)</label><input id="mtPixNome" placeholder="Nome que aparece no Pix dele" autocomplete="off"></div>
+          <div class="field"><label>Chave Pix (opcional)</label><input id="mtPix" placeholder="Chave Pix dele" autocomplete="off"></div>
           <div class="field full"><button class="btn btn-dark" type="button" id="mtPixMaisDetalhes" style="min-height:46px">Mais detalhes do Pix</button></div>
-          <div class="field full oculto" id="mtPixBancoBox"><label>Banco / instituição (opcional)</label><input id="mtPixBanco" placeholder="Ex.: Nubank, Itaú, Caixa..." autocomplete="off"></div>
-          <div class="field full"><div class="transp-detalhe">Nome, chave e banco do Pix ficam salvos só no seu aparelho, pra você conferir e copiar na hora de pagar o motoqueiro. Nunca aparecem no link do cliente.</div></div>
-          <div class="field full"><label>Foto do motoqueiro (pequena, opcional)</label>
+          <div class="field full oculto" id="mtPixBancoBox"><label>Banco / instituição (opcional)</label><input id="mtPixBanco" placeholder="Banco ou instituição" autocomplete="off"></div>
+          <div class="field full"><div class="transp-detalhe">Fica salvo só no seu aparelho, pra copiar na hora de pagar. Nunca aparece pro cliente.</div></div></div></details>
+          <details class="grupo-motoca"><summary>4. Foto dele (opcional)</summary><div class="fgrid"><div class="field full"><label>Foto do motoqueiro</label>
             <div class="transp-linha"><span id="mtFotoBox"></span>
-              <div><div class="transp-detalhe">Foto pequena e redonda, comprimida automaticamente. Aparece no link do cliente e no comprovante quando o serviço estiver fechado. No orçamento não aparece.</div>
+              <div><div class="transp-detalhe">Pequena e redonda. Aparece pro cliente só depois do serviço fechado, nunca no orçamento.</div>
               <div class="transp-botoes"><button class="btn btn-dark" type="button" id="mtFotoTrocar">Escolher / trocar foto</button>
               <button class="btn btn-dark" type="button" id="mtFotoRemover">Remover foto</button></div></div>
             </div>
             <input type="file" id="mtFotoInput" accept="image/*" style="display:none">
-          </div>
+          </div></div></details>
         </div>
         <div class="btnrow">
           <button class="btn btn-red" type="submit">Salvar motoqueiro</button>
           <button class="btn btn-dark" type="button" id="btnLimparMotoqueiro">Limpar</button>
+          <button class="btn btn-dark" type="button" id="btnFecharFormMotoqueiro">Fechar cadastro</button>
         </div>
       </form>
-      <div class="note">Pra testar, cadastre um motoqueiro fake com um WhatsApp que você consiga abrir (pode ser outro celular). Depois crie um serviço de mentira, escolha ele como transportador e envie a execução.</div>
-    </div>
-    <div class="card">
-      <h3 class="ctitle">Motoqueiros salvos</h3>
-      <div class="exec-toolbar"><span class="exec-cont" id="mtContador">0 selecionado(s)</span>
-      <button class="btn btn-danger" type="button" id="mtApagarSelecionados">Apagar selecionados</button></div>
-      <div id="listaMotoqueiros"></div>
     </div>
   </section>
 
@@ -1884,8 +1942,9 @@ function prefillTransportadorForm(){
   var c = dados.config || {};
   if(typeof renderSelectMotoqueiros === "function") renderSelectMotoqueiros();
   var sel = $("svMotoqueiro"); if(sel) sel.value = "";
+  if(typeof atualizarEscolhasMotoqueiro === "function") atualizarEscolhasMotoqueiro();
   var nota = $("svMotoqueiroNota");
-  if(nota) nota.textContent = "Você mesmo, com seu nome, foto, placa e modelo do perfil salvo. Pra passar o serviço pra outro motoqueiro do grupo, escolha ele aqui: os dados dele entram sozinhos e aparecem no comprovante e no link do cliente só depois que o serviço for fechado, nunca no orçamento.";
+  if(nota) nota.textContent = "Você mesmo, com os dados do seu perfil salvo.";
   $("svTransportador").value = c.transportadorNome || "";
   $("svPlacaMoto").value = c.transportadorPlaca || "";
   $("svModeloMoto").value = c.moto || "";
@@ -1964,7 +2023,7 @@ function atualizarResumoTransportador(){
   if(foto) foto.innerHTML = fotoTransportadorHTML(fotoTransportadorForm, nome);
   txt.innerHTML = "<b>Quem transporta:</b> " + textoSeguro(nome || "você mesmo") +
     (modelo ? " · " + textoSeguro(modelo) : "") + (placa ? " · placa " + textoSeguro(placa) : "") +
-    '<div class="transp-detalhe">Nome, placa, modelo e foto entram automático do cadastro/perfil. Troque quem transporta no campo acima; os campos só abrem pra corrigir.</div>';
+    '';
 }
 function atualizarFechamentoForm(){
   var box = $("svFechamento"); if(!box) return;
@@ -2838,24 +2897,56 @@ function motoqueiroPorId(id){
   (dados.motoqueiros||[]).forEach(function(m){ if(m.id === id) achado = m; });
   return achado;
 }
+function atualizarEscolhasMotoqueiro(){
+  var box = $("svMotoqueiroEscolhas"); if(!box) return;
+  var sel = $("svMotoqueiro");
+  var atual = sel ? (sel.value || "") : "";
+  var lista = (dados.motoqueiros||[]).slice().sort(function(a,b){
+    return String(a.nome||"").localeCompare(String(b.nome||"")); });
+  var html = '<button type="button" class="escolha-motoca' + (!atual ? " selecionado" : "") +
+    '" data-escolha-motoca=""><b>Eu mesmo</b><small>Meu perfil salvo</small></button>';
+  lista.forEach(function(m){
+    var detalhe = [m.modelo, m.placa ? "Placa " + m.placa : ""].filter(Boolean).join(" · ") || "Motoqueiro do grupo cadastrado";
+    html += '<button type="button" class="escolha-motoca' + (atual === m.id ? " selecionado" : "") +
+      '" data-escolha-motoca="' + textoSeguro(m.id) + '"><b>' + textoSeguro(m.nome || "Motoqueiro") +
+      '</b><small>' + textoSeguro(detalhe) + '</small></button>';
+  });
+  if(atual && !motoqueiroPorId(atual)){
+    var rotulo = "Motoqueiro deste serviço";
+    if(sel) for(var i=0;i<sel.options.length;i++) if(sel.options[i].value === atual) rotulo = sel.options[i].textContent;
+    html += '<button type="button" class="escolha-motoca selecionado" data-escolha-motoca="' +
+      textoSeguro(atual) + '"><b>' + textoSeguro(rotulo) + '</b><small>Dados guardados neste serviço</small></button>';
+  }
+  if(!lista.length){
+    html += '<div class="escolha-vazia">Nenhum motoqueiro do grupo cadastrado ainda. ' +
+      'Cadastre em Motoqueiros do grupo e o nome dele aparece aqui pra escolher.' +
+      '<button type="button" class="btn btn-dark" data-go="motoqueiros">Cadastrar motoqueiro do grupo</button></div>';
+  }
+  box.innerHTML = html;
+}
 function renderSelectMotoqueiros(){
   var sel = $("svMotoqueiro"); if(!sel) return;
   var lista = (dados.motoqueiros||[]).slice().sort(function(a,b){
     return String(a.nome||"").localeCompare(String(b.nome||"")); });
-  var assinatura = lista.map(function(m){ return m.id + ":" + (m.nome||"") + ":" + (m.placa||""); }).join("|");
-  if(assinatura === selectMtAssinatura) return;
-  selectMtAssinatura = assinatura;
   var atual = sel.value || "";
+  var opcaoGuardada = "";
+  if(atual && !motoqueiroPorId(atual)){
+    for(var i=0;i<sel.options.length;i++)
+      if(sel.options[i].value === atual) opcaoGuardada = sel.options[i].textContent;
+  }
   sel.innerHTML = '<option value="">Eu mesmo (meu perfil salvo)</option>' + lista.map(function(m){
     return '<option value="' + textoSeguro(m.id) + '">' + textoSeguro(m.nome || "Motoqueiro") +
       (m.placa ? " · placa " + textoSeguro(m.placa) : "") + '</option>';
-  }).join("");
+  }).join("") + (opcaoGuardada ? '<option value="' + textoSeguro(atual) + '">' + textoSeguro(opcaoGuardada) + '</option>' : "");
   sel.value = atual;
+  if(sel.value !== atual) sel.value = "";
+  atualizarEscolhasMotoqueiro();
 }
 function aplicarMotoqueiroNoForm(id){
   var nota = $("svMotoqueiroNota");
   if(!id){
     prefillTransportadorForm();
+    atualizarEscolhasMotoqueiro();
     return;
   }
   var m = motoqueiroPorId(id); if(!m) return;
@@ -2865,13 +2956,26 @@ function aplicarMotoqueiroNoForm(id){
   fotoTransportadorForm = m.foto || "";
   renderFotoServicoForm(); atualizarResumoTransportador();
   if(nota) nota.textContent = "Serviço com " + (m.nome || "outro motoqueiro") +
-    ": nome, foto, placa e modelo dele aparecem no comprovante e no link do cliente só depois que o serviço for fechado, nunca no orçamento. Depois de salvar, no Serviço ativo aparece o botão Enviar execução pro motoqueiro.";
+    ". Salve com Status Agendado ou Em andamento: no Serviço ativo aparece o botão verde pra enviar o link de execução pra ele.";
+  atualizarEscolhasMotoqueiro();
+}
+function recolherBlocosMotoqueiro(){
+  var blocos = document.querySelectorAll("#formMotoqueiro details.grupo-motoca");
+  blocos.forEach(function(b, i){ if(i === 0) b.setAttribute("open",""); else b.removeAttribute("open"); });
+}
+function abrirFormMotoqueiro(){
+  var card = $("cardFormMotoqueiro"); if(card) card.classList.remove("oculto");
+  if(card) card.scrollIntoView({block:"start"});
+}
+function fecharFormMotoqueiro(){
+  var card = $("cardFormMotoqueiro"); if(card) card.classList.add("oculto");
 }
 function limparMotoqueiro(){
   var f = $("formMotoqueiro"); if(f) f.reset();
   $("mtId").value = "";
   fotoMotoqueiroForm = "";
   renderFotoMotoqueiroForm();
+  recolherBlocosMotoqueiro();
   $("tituloMotoqueiro").textContent = "Cadastrar motoqueiro";
 }
 function renderFotoMotoqueiroForm(){
@@ -2891,27 +2995,50 @@ function renderMotoqueiros(){
   if(cont) cont.textContent = qtdSel + " selecionado(s) de " + lista.length;
   var btnApagar = $("mtApagarSelecionados");
   if(btnApagar){ btnApagar.disabled = !qtdSel; btnApagar.style.opacity = qtdSel ? "" : ".45"; }
+  var resumoTopo = $("mtResumoTopo"), nomesResumo = $("mtNomesResumo");
   if(!lista.length){
-    box.innerHTML = '<div class="empty">Nenhum motoqueiro cadastrado ainda. Cadastre o primeiro aqui em cima, pode ser um fake pra teste: nome, placa, modelo e WhatsApp. Fica salvo neste aparelho.</div>';
+    if(resumoTopo) resumoTopo.textContent = "Nenhum motoqueiro cadastrado ainda neste aparelho.";
+    if(nomesResumo) nomesResumo.textContent = "";
+    box.innerHTML = '<div class="empty">Nenhum motoqueiro cadastrado ainda. Toque em <b>Cadastrar novo motoqueiro</b> aqui embaixo, escreva o nome dele e salve. Depois o nome aparece aqui e na escolha de quem vai transportar, no serviço.</div>';
     return;
   }
+  if(resumoTopo) resumoTopo.textContent = lista.length === 1
+    ? "1 motoqueiro cadastrado neste aparelho:"
+    : lista.length + " motoqueiros cadastrados neste aparelho:";
+  if(nomesResumo) nomesResumo.textContent = lista.map(function(m){ return m.nome || "Motoqueiro"; }).join("  ·  ");
   box.innerHTML = lista.map(function(m){
+    var linhas = "";
+    if(m.whatsapp) linhas += '<div class="motoca-linha"><span>WhatsApp</span><b>' + textoSeguro(m.whatsapp) + '</b></div>';
+    if(m.pixNome || m.pix) linhas += '<div class="motoca-linha"><span>Pix</span><b>' + textoSeguro([m.pixNome, m.pix].filter(Boolean).join(" · ")) + '</b></div>';
+    if(m.pixBanco) linhas += '<div class="motoca-linha"><span>Banco</span><b>' + textoSeguro(m.pixBanco) + '</b></div>';
     return '<div class="motoca-item">' +
-      '<label class="motoca-check"><input type="checkbox" data-mt-check="' + m.id + '"' +
-        (mtSelecionados[m.id] ? ' checked' : '') + '>Selecionar pra apagar</label>' +
-      '<div class="transp-linha">' + fotoTransportadorHTML(m.foto || "", m.nome || "") +
-      '<div><div class="transp-nome">' + textoSeguro(m.nome || "Motoqueiro") + '</div>' +
-      '<div class="transp-detalhe">' + textoSeguro([m.modelo, m.placa ? "Placa " + m.placa : "",
-        m.whatsapp ? "WhatsApp " + m.whatsapp : "",
-        (m.pixNome || m.pix || m.pixBanco)
-          ? "Pix: " + [m.pixNome, m.pix, m.pixBanco].filter(Boolean).join(" · ") : ""].filter(Boolean).join(" · ")) + '</div></div></div>' +
+      '<div class="motoca-topo">' + fotoTransportadorHTML(m.foto || "", m.nome || "") +
+      '<div><div class="motoca-nome">' + textoSeguro(m.nome || "Motoqueiro") + '</div>' +
+      '<div class="motoca-moto">' + textoSeguro([m.modelo, m.placa ? "Placa " + m.placa : ""].filter(Boolean).join(" · ") || "Moto não cadastrada") + '</div></div></div>' +
+      (linhas ? '<details class="motoca-detalhes"><summary>Ver WhatsApp e Pix</summary><div class="motoca-linhas">' + linhas + '</div></details>' : '') +
       '<div class="btnrow"><button class="btn btn-dark" data-mt-acao="editar" data-id="' + m.id + '">Editar</button>' +
-      '<button class="btn btn-danger" data-mt-acao="apagar" data-id="' + m.id + '">Apagar este motoqueiro</button></div></div>';
+      '<button class="btn btn-danger" data-mt-acao="apagar" data-id="' + m.id + '">Apagar</button></div>' +
+      '<label class="motoca-check"><input type="checkbox" data-mt-check="' + m.id + '"' +
+        (mtSelecionados[m.id] ? ' checked' : '') + '>Selecionar pra apagar</label></div>';
   }).join("");
 }
 document.addEventListener("DOMContentLoaded", function(){
   var sel = $("svMotoqueiro");
   if(sel) sel.addEventListener("change", function(){ aplicarMotoqueiroNoForm(sel.value || ""); });
+  var escolhas = $("svMotoqueiroEscolhas");
+  if(escolhas) escolhas.addEventListener("click", function(e){
+    var b = e.target.closest("[data-escolha-motoca]"); if(!b) return;
+    var id = b.getAttribute("data-escolha-motoca") || "";
+    var campo = $("svMotoqueiro"); if(campo) campo.value = id;
+    aplicarMotoqueiroNoForm(id);
+  });
+  var btnNovoMt = $("btnNovoMotoqueiro");
+  if(btnNovoMt) btnNovoMt.addEventListener("click", function(){
+    limparMotoqueiro(); abrirFormMotoqueiro();
+    var nomeCampo = $("mtNome"); if(nomeCampo) nomeCampo.focus();
+  });
+  var btnFecharMt = $("btnFecharFormMotoqueiro");
+  if(btnFecharMt) btnFecharMt.addEventListener("click", function(){ limparMotoqueiro(); fecharFormMotoqueiro(); });
   var mtPlaca = $("mtPlaca");
   if(mtPlaca) mtPlaca.addEventListener("input", function(){ mtPlaca.value = formatarPlaca(mtPlaca.value); });
   var mtInput = $("mtFotoInput");
@@ -2961,8 +3088,9 @@ document.addEventListener("DOMContentLoaded", function(){
         return;
       }
       limparMotoqueiro();
+      fecharFormMotoqueiro();
       renderMotoqueiros();
-      aviso("Motoqueiro " + item.nome + " salvo neste aparelho. Agora, no cadastro do serviço, escolha ele em Quem vai transportar.");
+      aviso("Motoqueiro " + item.nome + " salvo neste aparelho. O nome dele já aparece aqui e em Quem vai transportar, no serviço.");
     });
   });
   var btnLimpar = $("btnLimparMotoqueiro");
@@ -2991,7 +3119,7 @@ document.addEventListener("DOMContentLoaded", function(){
         $("mtModelo").value = m.modelo || "";
         fotoMotoqueiroForm = m.foto || ""; renderFotoMotoqueiroForm();
         $("tituloMotoqueiro").textContent = "Editar motoqueiro (salvar altera este mesmo cadastro)";
-        window.scrollTo(0,0);
+        abrirFormMotoqueiro();
         aviso("Editando " + (m.nome || "motoqueiro") + ". Salve pra valer a alteração.");
       }
       if(b.getAttribute("data-mt-acao") === "apagar"){
@@ -3816,6 +3944,7 @@ function editarServico(x){
       opt.textContent = (x.transportador || "Motoqueiro") + " (cadastro apagado, dados guardados no serviço)";
       selMt.appendChild(opt); selMt.value = x.motoqueiroId;
     }
+    if(typeof atualizarEscolhasMotoqueiro === "function") atualizarEscolhasMotoqueiro();
     var notaMt = $("svMotoqueiroNota");
     if(notaMt) notaMt.textContent = x.motoqueiroId
       ? "Este serviço está com " + (x.transportador || "outro motoqueiro") + ". No Serviço ativo dá pra enviar o link de execução pra ele: ele faz retirada e entrega sem instalar nada, e o link morre ao finalizar."
