@@ -1559,19 +1559,20 @@ details.grupo-motoca[open]{padding-bottom:4px}
 
 <!-- ======= MODAIS ======= -->
 <div class="modal" id="modal-retirada"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Passo 1 · Retirada</h3><p class="note">Tire a foto do material e confirme. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado no link dele.</p>
+  <h3 class="ctitle" style="margin-top:0">Passo 1 · Retirada</h3><p class="note">Foto do material é <b>opcional</b>: tire se der, ou continue sem foto. Confirme a retirada do mesmo jeito. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado no link dele.</p>
   <p id="retiradaResumo"></p>
   <div class="entrega-hora" id="retiradaHora"></div>
   <div class="field full"><label>Retirado com (nome, opcional)</label><input id="retiradaCom" placeholder="Quem entregou na coleta"></div>
-  <div class="btnrow"><label class="btn btn-dark" for="retiradaFotoInput" style="margin-top:0">Fotos da retirada (até 3)</label></div>
+  <div class="btnrow"><label class="btn btn-dark" for="retiradaFotoInput" style="margin-top:0">Fotos da retirada (opcional, até 3)</label></div>
   <input type="file" id="retiradaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
   <div class="thumbs" id="retiradaFotoThumb"></div>
   <div class="btnrow"><button class="btn btn-green" type="button" id="retiradaConfirmar">Confirmar retirado</button>
+  <button class="btn btn-dark" type="button" id="retiradaSemFoto">Continuar sem foto</button>
   <button class="btn btn-dark" type="button" id="retiradaCancelar">Cancelar</button></div>
-  <p class="note">Até 3 fotos da retirada, comprimidas automaticamente. Ficam guardadas dentro do aplicativo, neste aparelho, e entram no comprovante do cliente. No link, o cliente vê só o horário da coleta. Pra baixar pra galeria, use o botão Baixar no Histórico.</p>
+  <p class="note">Até 3 fotos da retirada, comprimidas bem fortes automaticamente pra não pesar na memória. Se a foto não carregar ou faltar memória, nada é apagado: toque em <b>Continuar sem foto</b> e siga o serviço. Ficam guardadas dentro do aplicativo, neste aparelho, e entram no comprovante do cliente. No link, o cliente vê só o horário da coleta. Pra baixar pra galeria, use o botão Baixar no Histórico.</p>
 </div></div>
 <div class="modal" id="modal-entrega"><div class="box">
-  <h3 class="ctitle" style="margin-top:0">Passo 2 · Entrega</h3><p class="note">Foto da entrega, nome de quem recebeu, documento de quem recebeu (CPF ou RG), assinatura com o dedo e vídeo se quiser. Depois finalize o serviço.</p>
+  <h3 class="ctitle" style="margin-top:0">Passo 2 · Entrega</h3><p class="note">Foto da entrega é <b>opcional</b> (continue sem foto se não der). Nome de quem recebeu, documento de quem recebeu (CPF ou RG), assinatura com o dedo e vídeo se quiser. Depois finalize o serviço.</p>
   <p id="entregaResumo"></p>
   <div class="entrega-hora" id="entregaHora"></div>
   <div class="field full"><label>Nome de quem recebeu (necessário)</label><input id="entregaRecebidoPor" placeholder="Nome de quem recebeu"></div>
@@ -1581,7 +1582,7 @@ details.grupo-motoca[open]{padding-bottom:4px}
   <label style="display:block;color:var(--silver);font-size:12.5px;font-weight:600;margin:12px 0 6px">Assinatura de quem recebeu (desenhe com o dedo)</label>
   <canvas id="assinaturaCanvas" width="760" height="360"></canvas>
   <div class="btnrow"><button class="btn btn-dark" type="button" id="assinaturaLimpar">Limpar assinatura</button>
-  <label class="btn btn-dark" for="entregaFotoInput" style="margin-top:0">Fotos da entrega (até 3)</label></div>
+  <label class="btn btn-dark" for="entregaFotoInput" style="margin-top:0">Fotos da entrega (opcional, até 3)</label></div>
   <input type="file" id="entregaFotoInput" accept="image/*" capture="environment" multiple style="display:none">
   <div class="thumbs" id="entregaFotoThumb"></div>
   <div class="btnrow"><label class="btn btn-dark" for="entregaVideoInput" style="margin-top:0">Gravar / anexar vídeo da entrega</label></div>
@@ -1593,8 +1594,9 @@ details.grupo-motoca[open]{padding-bottom:4px}
   <div class="field full"><label>Pagamento</label><select id="entregaPagamento"><option>PIX</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>A receber</option><option>Outro</option></select></div>
   </div></div>
   <div class="btnrow"><button class="btn btn-green" type="button" id="entregaConfirmar">Finalizar serviço</button>
+  <button class="btn btn-dark" type="button" id="entregaSemFoto">Continuar sem foto</button>
   <button class="btn btn-dark" type="button" id="entregaCancelar">Cancelar</button></div>
-  <p class="note">Limites: até 3 fotos da entrega e 1 vídeo curto de até 30 segundos e 25 MB (MP4, WebM, MOV ou 3GP). Fotos são comprimidas automaticamente. Assinatura, fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp. O cliente vê no link apenas o horário e o nome de quem recebeu.</p>
+  <p class="note">Foto não trava a entrega: se não carregar ou faltar memória, o formulário continua preenchido e dá pra finalizar sem foto. Limites: até 3 fotos da entrega e 1 vídeo curto de até 30 segundos e 25 MB (MP4, WebM, MOV ou 3GP). Fotos são comprimidas automaticamente. Assinatura, fotos e vídeo ficam guardados dentro do aplicativo, neste aparelho — não vão pra galeria sozinhos. No Histórico dá pra ver, baixar pra galeria/Downloads e enviar no WhatsApp. O cliente vê no link apenas o horário e o nome de quem recebeu.</p>
 </div></div>
 <div class="modal" id="modal-video"><div class="box" style="max-width:520px">
   <h3 class="ctitle" style="margin-top:0">Vídeo da entrega</h3>
@@ -3655,17 +3657,79 @@ function baixarArquivo(blobOuDataUrl, nome){
   a.download = nome; document.body.appendChild(a); a.click(); a.remove();
   aviso("Baixando " + nome + " pra galeria/Downloads do aparelho.");
 }
+/* v48: foto opcional e leve. Compressao forte em degraus ate caber
+   num teto pequeno, decodificando com resize quando o aparelho permite
+   (nao carrega a foto gigante inteira na memoria). Qualquer erro de
+   leitura/memoria devolve "" e quem chamou avisa que da pra continuar
+   sem foto, sem apagar o formulario. */
+var FOTO_ETAPA_MAX_CHARS = 180000; /* ~135 KB por foto ja comprimida */
+function comprimirCanvasFoto(fonte, largura, altura, depois){
+  try{
+    var degraus = [[720,0.62],[600,0.55],[480,0.48],[360,0.42],[300,0.38]];
+    var resultado = "";
+    for(var i=0;i<degraus.length;i++){
+      var escala = Math.min(1, degraus[i][0] / Math.max(largura, altura));
+      var cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(largura*escala));
+      cv.height = Math.max(1, Math.round(altura*escala));
+      cv.getContext("2d").drawImage(fonte, 0, 0, cv.width, cv.height);
+      resultado = cv.toDataURL("image/jpeg", degraus[i][1]);
+      cv.width = 0; cv.height = 0; /* libera o canvas */
+      if(resultado.length <= FOTO_ETAPA_MAX_CHARS) break;
+    }
+    depois(resultado && resultado.length <= FOTO_ETAPA_MAX_CHARS*1.6 ? resultado : "");
+  }catch(e){ depois(""); }
+}
 function lerFotoReduzida(arq, depois){
-  var img = new Image(), url = URL.createObjectURL(arq);
-  img.onload = function(){
-    var escala = Math.min(1, 900 / Math.max(img.width, img.height));
-    var cv = document.createElement("canvas");
-    cv.width = Math.round(img.width*escala); cv.height = Math.round(img.height*escala);
-    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-    URL.revokeObjectURL(url); depois(cv.toDataURL("image/jpeg", 0.72));
-  };
-  img.onerror = function(){ URL.revokeObjectURL(url); depois(""); };
-  img.src = url;
+  var terminou = false;
+  function fim(v){ if(!terminou){ terminou = true; depois(v || ""); } }
+  try{
+    if(window.createImageBitmap){
+      createImageBitmap(arq, {resizeWidth:720, resizeQuality:"medium"}).then(function(bmp){
+        comprimirCanvasFoto(bmp, bmp.width, bmp.height, function(v){
+          try{ bmp.close(); }catch(e){}
+          fim(v);
+        });
+      }).catch(function(){ lerFotoViaImg(); });
+      return;
+    }
+  }catch(e){}
+  lerFotoViaImg();
+  function lerFotoViaImg(){
+    var img = new Image(), url = "";
+    try{ url = URL.createObjectURL(arq); }catch(e){ fim(""); return; }
+    img.onload = function(){
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      comprimirCanvasFoto(img, w, h, function(v){
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        img.src = ""; fim(v);
+      });
+    };
+    img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(e){} fim(""); };
+    img.src = url;
+  }
+}
+/* Uma foto de cada vez: decodificar varias grandes juntas estoura a
+   memoria do celular. Falha numa nao apaga as outras nem o formulario. */
+function anexarFotosEtapa(arquivos, lista, thumbId, rotulo){
+  var fila = arquivos.slice();
+  (function proxima(){
+    if(!fila.length) return;
+    var arq = fila.shift();
+    if(lista.length >= LIMITE_FOTOS_ETAPA){
+      aviso("Limite de " + LIMITE_FOTOS_ETAPA + " fotos na " + rotulo + "."); return;
+    }
+    lerFotoReduzida(arq, function(dataUrl){
+      if(!dataUrl){
+        aviso("Não consegui carregar essa foto (pode ser falta de memória). Nada foi apagado: você pode continuar sem foto.");
+      } else if(lista.length < LIMITE_FOTOS_ETAPA){
+        lista.push(dataUrl);
+        if(rotulo === "retirada") fotoRetiradaTemp = lista[0]; else fotoEntregaTemp = lista[0];
+        renderThumbsEtapa(thumbId, lista);
+      }
+      proxima();
+    });
+  })();
 }
 function enviarVideoWhats(x){
   idbGet("blobs", "video-entrega-" + x.id).then(function(blob){
@@ -3751,18 +3815,9 @@ function abrirConfirmarEntrega(x){
     $("assinaturaLimpar").addEventListener("click", function(){ var ctx = c.getContext("2d");
       ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height); assinaturaDesenhou = false; });
     $("entregaCancelar").addEventListener("click", function(){ $("modal-entrega").classList.remove("show"); entregaAtual = null; });
-    $("entregaFotoInput").addEventListener("change", function(e){
+        $("entregaFotoInput").addEventListener("change", function(e){
       var arquivos = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
-      arquivos.forEach(function(arq){
-        if(fotosEntregaTemp.length >= LIMITE_FOTOS_ETAPA){
-          aviso("Limite de " + LIMITE_FOTOS_ETAPA + " fotos na entrega."); return; }
-        lerFotoReduzida(arq, function(dataUrl){
-          if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
-          if(fotosEntregaTemp.length >= LIMITE_FOTOS_ETAPA) return;
-          fotosEntregaTemp.push(dataUrl); fotoEntregaTemp = fotosEntregaTemp[0];
-          renderThumbsEtapa("entregaFotoThumb", fotosEntregaTemp);
-        });
-      });
+      anexarFotosEtapa(arquivos, fotosEntregaTemp, "entregaFotoThumb", "entrega");
     });
     $("videoFechar").addEventListener("click", function(){
       var player = $("videoPlayer"); player.pause(); player.removeAttribute("src"); player.load();
@@ -3770,30 +3825,36 @@ function abrirConfirmarEntrega(x){
     });
     $("videoBaixar").addEventListener("click", function(){ if(videoAtualServico) baixarVideoEntrega(videoAtualServico); });
     $("retiradaCancelar").addEventListener("click", function(){ $("modal-retirada").classList.remove("show"); retiradaAtual = null; });
-    $("retiradaFotoInput").addEventListener("change", function(e){
+        $("retiradaFotoInput").addEventListener("change", function(e){
       var arquivos = Array.prototype.slice.call(e.target.files || []); e.target.value = "";
-      arquivos.forEach(function(arq){
-        if(fotosRetiradaTemp.length >= LIMITE_FOTOS_ETAPA){
-          aviso("Limite de " + LIMITE_FOTOS_ETAPA + " fotos na retirada."); return; }
-        lerFotoReduzida(arq, function(dataUrl){
-          if(!dataUrl){ aviso("Não foi possível ler essa foto."); return; }
-          if(fotosRetiradaTemp.length >= LIMITE_FOTOS_ETAPA) return;
-          fotosRetiradaTemp.push(dataUrl); fotoRetiradaTemp = fotosRetiradaTemp[0];
-          renderThumbsEtapa("retiradaFotoThumb", fotosRetiradaTemp);
-        });
-      });
+      anexarFotosEtapa(arquivos, fotosRetiradaTemp, "retiradaFotoThumb", "retirada");
     });
-    $("retiradaConfirmar").addEventListener("click", function(){
+    function confirmarRetirada(semFoto){
       var x = retiradaAtual; if(!x) return;
+      if(semFoto){ fotosRetiradaTemp = []; fotoRetiradaTemp = ""; renderThumbsEtapa("retiradaFotoThumb", fotosRetiradaTemp); }
+      var anterior = { retiradoCom:x.retiradoCom, fotosRetirada:x.fotosRetirada, fotoRetirada:x.fotoRetirada,
+        retiradaEm:x.retiradaEm, acompEtapa:x.acompEtapa, acompEtapas:x.acompEtapas };
       x.retiradoCom = $("retiradaCom").value.trim();
       x.fotosRetirada = fotosRetiradaTemp.slice(0, LIMITE_FOTOS_ETAPA); x.fotoRetirada = x.fotosRetirada[0] || "";
       x.retiradaEm = new Date().toISOString();
       x.acompEtapa = "coletado";
-      x.acompEtapas = x.acompEtapas || {}; x.acompEtapas.coletado = x.retiradaEm;
-      $("modal-retirada").classList.remove("show"); retiradaAtual = null;
-      salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
-      aviso("Retirada confirmada com foto e hora. Etapa: Coletado.");
-    });
+      x.acompEtapas = Object.assign({}, x.acompEtapas || {}, {coletado: x.retiradaEm});
+      Promise.resolve(salvar()).then(function(ok){
+        if(ok === false){
+          /* Memoria cheia: devolve o servico ao estado anterior, mantem a
+             tela aberta e o formulario preenchido, e oferece sem foto. */
+          Object.assign(x, anterior);
+          aviso("Faltou memória pra salvar com a foto. Nada foi apagado: toque em Continuar sem foto pra seguir, ou libere espaço e tente de novo.");
+          return;
+        }
+        $("modal-retirada").classList.remove("show"); retiradaAtual = null;
+        if(x.acompCodigo) sincronizarAcomp(x, false);
+        aviso(x.fotosRetirada.length ? "Retirada confirmada com foto e hora. Etapa: Coletado."
+                                     : "Retirada confirmada sem foto. Etapa: Coletado.");
+      });
+    }
+    $("retiradaConfirmar").addEventListener("click", function(){ confirmarRetirada(false); });
+    $("retiradaSemFoto").addEventListener("click", function(){ confirmarRetirada(true); });
     $("entregaVideoInput").addEventListener("change", function(e){
       var arq = e.target.files && e.target.files[0]; e.target.value = ""; if(!arq) return;
       validarVideo(arq, function(arqOk, duracao){
@@ -3818,8 +3879,11 @@ function abrirConfirmarEntrega(x){
         (duracao ? ", " + Math.round(duracao) + " segundos" : "") + ".");
       });
     });
-    $("entregaConfirmar").addEventListener("click", function(){
+    var statusAnteriorEntrega = "";
+    function finalizarEntrega(semFoto){
       var x = entregaAtual; if(!x) return;
+      statusAnteriorEntrega = x.status;
+      if(semFoto){ fotosEntregaTemp = []; fotoEntregaTemp = ""; renderThumbsEtapa("entregaFotoThumb", fotosEntregaTemp); }
       var nome = $("entregaRecebidoPor").value.trim();
       if(!nome){ aviso("Falta o nome de quem recebeu: ele é necessário pra finalizar a entrega."); return; }
       var docTipo = $("entregaDocTipo").value;
@@ -3847,10 +3911,20 @@ function abrirConfirmarEntrega(x){
       x.recebido = numero("entregaRecebido");
       x.pagamento = ler("entregaPagamento");
       x.status = "Concluído";
-      $("modal-entrega").classList.remove("show"); entregaAtual = null;
-      salvar(); if(x.acompCodigo) sincronizarAcomp(x, false);
-      mostrarSucessoExecutado(x);
-    });
+      Promise.resolve(salvar()).then(function(ok){
+        if(ok === false){
+          x.status = statusAnteriorEntrega;
+          aviso("Faltou memória pra salvar com a foto. O formulário continua preenchido: toque em Continuar sem foto pra finalizar, ou libere espaço e tente de novo.");
+          return;
+        }
+        $("modal-entrega").classList.remove("show"); entregaAtual = null;
+        if(x.acompCodigo) sincronizarAcomp(x, false);
+        mostrarSucessoExecutado(x);
+      });
+    }
+    $("entregaConfirmar").addEventListener("click", function(){ finalizarEntrega(false); });
+    var btnSemFotoEntrega = $("entregaSemFoto");
+    if(btnSemFotoEntrega) btnSemFotoEntrega.addEventListener("click", function(){ finalizarEntrega(true); });
   });
 })();
 function mostrarSucessoExecutado(x){
@@ -4312,8 +4386,8 @@ function enviarExecucaoWhats(x){
       "Entregar em: " + (x.destino || "a confirmar") + (x.entregarPara ? " (para " + x.entregarPara + ")" : "") + "\n" +
       (x.transportando ? "Transportando: " + x.transportando + "\n" : "") +
       "\nAbra este link no celular, sem instalar nada, e siga os passos:\n" + link + "\n\n" +
-      "Passo 1: foto da retirada e confirmar retirado.\n" +
-      "Passo 2: foto da entrega, nome, documento se a pessoa informar, assinatura e finalizar.\n" +
+      "Passo 1: confirmar retirado (foto da retirada é opcional).\n" +
+      "Passo 2: nome, documento se a pessoa informar, assinatura e finalizar (foto da entrega é opcional).\n" +
       "Ao finalizar, o link expira sozinho. Qualquer dúvida, chama aqui.";
     var m = x.motoqueiroId ? motoqueiroPorId(x.motoqueiroId) : null;
     var fone = String((m && m.whatsapp) || x.motoqueiroWhats || "").replace(/\D/g,"");
@@ -4573,24 +4647,24 @@ function passoGuiadoHTML(x){
   var h = execBoxHTML(x) + ocorrenciasHTML(x) + botaoOcorrenciaHTML(x) + paradasChecklistHTML(x) + '<div class="passo-box '+(retiradaFeita?'feito':'atual')+'">' +
     '<div class="passo-tit"><span class="passo-num">1</span> Retirada'+tagRet+'</div>' +
     '<div class="passo-check">' +
-      item(temFotoRet, 'Foto da retirada') +
+      itemOpc(temFotoRet, 'Foto da retirada (opcional)') +
       itemOpc(!!(x.retiradoCom||x.retirarCom), 'Nome de quem entregou na coleta (opcional)' + ((x.retiradoCom||x.retirarCom) ? ': ' + textoSeguro(x.retiradoCom||x.retirarCom) : '')) +
       item(retiradaFeita, 'Confirmar retirado (o cliente recebe a etapa Coletado)' + (x.retiradaEm ? ' · ' + new Date(x.retiradaEm).toLocaleString("pt-BR") : '')) +
     '</div>' +
     '<button class="btn '+(retiradaFeita?'btn-dark':'btn-green')+'" data-acao="passo-retirada" data-id="'+x.id+'">' +
-      (retiradaFeita ? 'Retirada feita · ver ou refazer foto' : 'Tirar foto e confirmar retirada') + '</button></div>';
+      (retiradaFeita ? 'Retirada feita · ver ou refazer foto' : 'Confirmar retirada (foto opcional)') + '</button></div>';
   h += '<div class="passo-box '+(atual === "entregue" ? 'feito' : (retiradaFeita ? 'atual' : 'aguardando'))+'">' +
     '<div class="passo-tit"><span class="passo-num">2</span> Entrega'+tagEnt+'</div>' +
     '<div class="passo-check">' +
       item(saiuFeito, 'Saiu para entrega (avisa o cliente que está a caminho)') +
-      item(temFotoEnt, 'Foto da entrega') +
+      itemOpc(temFotoEnt, 'Foto da entrega (opcional)') +
       item(!!(x.recebidoPor||x.entregarPara), 'Nome de quem recebeu' + ((x.recebidoPor||x.entregarPara) ? ': ' + textoSeguro(x.recebidoPor||x.entregarPara) : '')) +
       itemDoc(!!x.recebidoDocNumero, 'Documento de quem recebeu (CPF ou RG)') +
       item(!!x.assinaturaEntrega, 'Assinatura de quem recebeu') +
-      item(!!x.videoEntrega, 'Vídeo da entrega (opcional, até 30 segundos)') +
+      itemOpc(!!x.videoEntrega, 'Vídeo da entrega (opcional, até 30 segundos)') +
     '</div>' +
     (saiuFeito ? '' : '<button class="btn btn-dark" data-acao="passo-saiu" data-id="'+x.id+'" style="margin-bottom:8px">Saiu para entrega</button>') +
-    '<button class="btn '+(retiradaFeita?'btn-green':'btn-dark')+'" data-acao="passo-entrega" data-id="'+x.id+'">Foto, documento, assinatura e finalizar serviço</button></div>';
+    '<button class="btn '+(retiradaFeita?'btn-green':'btn-dark')+'" data-acao="passo-entrega" data-id="'+x.id+'">Entrega: documento, assinatura e finalizar (foto opcional)</button></div>';
   if(!x.acompCodigo){
     h += '<div class="acomp-box"><div class="acomp-tit">Acompanhamento do cliente</div>' +
       '<div class="acomp-sub">Crie o link pra o cliente acompanhar pelo mapa, sem instalar nada.</div>' +
