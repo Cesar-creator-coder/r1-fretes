@@ -64,6 +64,14 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
 .estado p{color:#5b6b66;font-size:16px;line-height:1.55;margin:0}
 .oculto{display:none!important}
 .mapas{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.paradas-sec{background:#fff;border-radius:20px;padding:18px 20px;margin-top:16px;box-shadow:0 8px 28px rgba(16,32,28,.08)}
+.paradas-sec h3{margin:0 0 6px;font-size:19px;color:#10201c}
+.parada-linha{display:flex;gap:11px;align-items:center;padding:11px 0;border-top:1px solid #e3eae7}
+.parada-linha .num{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#9aa7a2;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.parada-linha.feita .num{background:#1faa59}
+.parada-linha.atual .num{background:#f59e0b;color:#1a1200}
+.parada-linha .txt{flex:1;min-width:0;font-size:16.5px;color:#24352f;word-break:break-word}
+.parada-linha .txt small{display:block;color:#6b7a74;font-weight:700;margin-top:2px}
 .mapas a{flex:1 1 30%;min-width:140px;text-decoration:none;background:#07332c;border-radius:14px;padding:15px 10px;font-weight:800;font-size:15.5px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px}
 @media(max-width:560px){
   .cartao h2{font-size:29px}
@@ -126,6 +134,11 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       <div class="barra"><div class="enche" id="enche"></div></div>
       <div class="etapas" id="etapas"></div>
       <div class="legenda-cores"><span><i style="background:#1faa59"></i>Verde: feito</span><span><i style="background:#f59e0b"></i>Amarelo: etapa atual</span><span><i style="background:#9aa7a2"></i>Cinza: ainda falta</span></div>
+    </section>
+
+    <section class="paradas-sec oculto" id="paradas-sec">
+      <h3>Itinerário com paradas</h3>
+      <div id="paradas-lista"></div>
     </section>
 
     <section class="detalhes">
@@ -283,7 +296,15 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       var eo = encodeURIComponent(o), ed = encodeURIComponent(d), b = [];
       if(o) b.push('<a href="https://www.google.com/maps/search/?api=1&query=' + eo + '" target="_blank" rel="noopener">Retirada no mapa</a>');
       if(d) b.push('<a href="https://www.google.com/maps/search/?api=1&query=' + ed + '" target="_blank" rel="noopener">Entrega no mapa</a>');
-      if(o && d) b.push('<a href="https://www.google.com/maps/dir/?api=1&origin=' + eo + '&destination=' + ed + '" target="_blank" rel="noopener">Rota completa</a>');
+      var psMapa = (dados.paradas || []).filter(function(p){ return p && p.endereco; });
+      if(psMapa.length >= 2){
+        var meio = psMapa.slice(1, -1).map(function(p){ return encodeURIComponent(p.endereco); }).join("%7C");
+        b.push('<a href="https://www.google.com/maps/dir/?api=1&origin=' +
+          encodeURIComponent(psMapa[0].endereco) + '&destination=' +
+          encodeURIComponent(psMapa[psMapa.length - 1].endereco) +
+          (meio ? '&waypoints=' + meio : '') +
+          '&travelmode=driving" target="_blank" rel="noopener">Rota completa com paradas</a>');
+      } else if(o && d) b.push('<a href="https://www.google.com/maps/dir/?api=1&origin=' + eo + '&destination=' + ed + '" target="_blank" rel="noopener">Rota completa</a>');
       var box = $("mapas-links"); if(box) box.innerHTML = b.join("");
     })();
     texto($("d-atualizado"), fmtDataHora(dados.atualizadoEm));
@@ -304,6 +325,27 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       if(l[2]){ $(l[0]).classList.remove("oculto"); texto($(l[1]), l[2]); }
       else $(l[0]).classList.add("oculto");
     });
+    (function(){
+      var ps = (dados.paradas || []).filter(function(p){ return p && p.endereco; });
+      var sec = $("paradas-sec");
+      if(ps.length < 2){ sec.classList.add("oculto"); return; }
+      var rotulos = {coleta:"Coleta", parada:"Parada", entrega:"Entrega"};
+      var proxima = -1;
+      ps.forEach(function(p, i){ if(proxima < 0 && !p.feitoEm) proxima = i; });
+      sec.classList.remove("oculto");
+      $("paradas-lista").innerHTML = ps.map(function(p, i){
+        var feita = !!p.feitoEm || dados.etapa === "entregue";
+        var cls = feita ? "feita" : (i === proxima ? "atual" : "");
+        var estado = feita ? "✓ Feito" + (p.feitoEm ? " · " + fmtDataHora(p.feitoEm) : "")
+          : (i === proxima ? "● Próxima" : "Ainda falta");
+        var end = String(p.endereco).replace(/[&<>"]/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; });
+        return '<div class="parada-linha ' + cls + '"><span class="num">' +
+          (feita ? "✓" : (i + 1)) + '</span><span class="txt"><b>' +
+          (rotulos[p.tipo] || "Parada") + ':</b> ' + end +
+          "<small>" + estado + "</small></span></div>";
+      }).join("");
+    })();
     var ocs = dados.ocorrencias || [];
     if(ocs.length){
       $("ocorrencia-alerta").classList.remove("oculto");
