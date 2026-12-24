@@ -16,32 +16,32 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#050505;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:19px;line-height:1.45}
-  .wrap{max-width:520px;margin:0 auto;padding:18px 16px 48px}
+  .wrap{max-width:520px;margin:0 auto;padding:14px 16px 32px}
   @media(min-width:760px){.wrap{max-width:640px}}
-  header{text-align:center;padding:8px 0 4px}
-  .marca{font-size:38px;font-weight:900;letter-spacing:1px;line-height:1.05}
+  header{text-align:center;padding:2px 0 0}
+  .marca{font-size:32px;font-weight:900;letter-spacing:1px;line-height:1.05}
   .marca span{color:#e10600}
-  .completo{color:#c9c9c9;font-size:16px;margin-top:4px}
-  .risco{height:4px;background:linear-gradient(90deg,transparent,#e10600,#c0c0c0,transparent);border-radius:4px;margin:16px 0}
-  h1{font-size:30px;line-height:1.15;margin-bottom:8px}
-  .sub{color:#cfcfcf;font-size:18px;margin-bottom:18px}
-  .aviso{display:flex;gap:12px;align-items:flex-start;background:#171717;border:1px solid #444;border-left:6px solid #e10600;border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:18px}
+  .completo{color:#c9c9c9;font-size:15px;margin-top:2px}
+  .risco{height:4px;background:linear-gradient(90deg,transparent,#e10600,#c0c0c0,transparent);border-radius:4px;margin:10px 0 12px}
+  h1{font-size:27px;line-height:1.15;margin-bottom:4px}
+  .sub{color:#cfcfcf;font-size:17px;margin-bottom:12px}
+  .aviso{display:flex;gap:10px;align-items:center;background:#171717;border:1px solid #444;border-left:6px solid #e10600;border-radius:12px;padding:10px 14px;margin-bottom:6px;font-size:16px}
   .aviso svg{flex:0 0 auto;margin-top:2px}
-  label{display:block;font-weight:700;font-size:18px;margin:18px 0 8px}
+  label{display:block;font-weight:700;font-size:17px;margin:13px 0 6px}
   label small{color:#aaa;font-weight:400}
-  input,textarea,select{width:100%;background:#141414;border:1px solid #3a3a3a;border-radius:14px;color:#fff;font-size:19px;padding:16px;min-height:60px;font-family:inherit}
-  textarea{min-height:96px;resize:vertical}
+  input,textarea,select{width:100%;background:#141414;border:1px solid #3a3a3a;border-radius:13px;color:#fff;font-size:18px;padding:13px 14px;min-height:54px;font-family:inherit}
+  textarea{min-height:64px;resize:vertical}
   input:focus,textarea:focus,select:focus{outline:2px solid #e10600;border-color:#e10600}
   .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:420px){.dois{grid-template-columns:1fr}}
-  .enviar{width:100%;background:#c00;color:#fff;border:0;border-radius:16px;font-size:22px;font-weight:900;padding:20px;margin-top:26px;cursor:pointer;min-height:68px;letter-spacing:.5px}
+  @media(max-width:420px){.dois{gap:10px}}
+  .enviar{width:100%;background:#c00;color:#fff;border:0;border-radius:15px;font-size:21px;font-weight:900;padding:17px;margin-top:20px;cursor:pointer;min-height:62px;letter-spacing:.5px}
   .enviar:active{background:#900}
   .enviar:disabled{background:#555;cursor:wait}
-  .nota{color:#aaa;font-size:16px;text-align:center;margin-top:14px}
+  .nota{color:#aaa;font-size:15px;text-align:center;margin-top:10px}
   .erro{display:none;background:#2b0d0d;border:1px solid #b91c1c;border-radius:14px;padding:16px;margin-top:20px;font-size:17px}
   .erro a{color:#fff;font-weight:800}
   .sucesso{display:none;text-align:center;padding-top:18px}
-  .check{width:110px;height:110px;border-radius:50%;background:#0d2b12;border:4px solid #1db954;display:flex;align-items:center;justify-content:center;margin:10px auto 22px}
+  .check{width:84px;height:84px;border-radius:50%;background:#0d2b12;border:4px solid #1db954;display:flex;align-items:center;justify-content:center;margin:6px auto 14px}
   .resumo{background:#141414;border:1px solid #333;border-radius:16px;padding:16px 18px;text-align:left;margin:20px 0}
   .resumo h2{font-size:19px;margin-bottom:10px;color:#fff}
   .resumo p{color:#ddd;font-size:17px;margin:6px 0;word-break:break-word}
@@ -49,9 +49,9 @@
   .mapas{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .mapas a{flex:1 1 30%;min-width:140px;text-decoration:none;background:#1c1c1c;border:1px solid #444;border-radius:14px;padding:15px 10px;font-weight:800;font-size:16px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px}
   .mapas a:active{border-color:#e10600}
-  .salvar{background:#171717;border:1px dashed #666;border-radius:14px;padding:14px 16px;font-size:17px;color:#ddd;margin-bottom:18px}
-  .outro{width:100%;background:#1c1c1c;color:#fff;border:1px solid #444;border-radius:16px;font-size:19px;font-weight:800;padding:18px;cursor:pointer;min-height:62px}
-  footer{text-align:center;color:#888;font-size:15px;margin-top:34px}
+  .salvar{background:#171717;border:1px dashed #666;border-radius:12px;padding:10px 14px;font-size:15px;color:#ddd;margin-bottom:14px;text-align:center}
+  .outro{width:100%;background:#1c1c1c;color:#fff;border:1px solid #444;border-radius:15px;font-size:17px;font-weight:800;padding:14px;cursor:pointer;min-height:54px}
+  footer{text-align:center;color:#888;font-size:14px;margin-top:22px}
   .acomp{display:none}
   .acomp .pilula{display:inline-block;background:#b45309;color:#fff;font-weight:900;font-size:15px;padding:7px 16px;border-radius:99px}
   .acomp .pilula.verde{background:#1db954}
@@ -87,18 +87,15 @@
 
   <section id="tela-form">
     <h1>Pedir serviço</h1>
-    <p class="sub">Preencha abaixo e toque em enviar. A gente entra em contato no seu WhatsApp pra confirmar e passar o valor.</p>
+    <p class="sub">Preencha e envie.</p>
     <div class="aviso" id="aviso-cliente" style="display:none;border-left-color:#1db954"></div>
-    <div class="aviso">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e10600" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
-      <div>Transportamos <b>pequenos volumes de até 30 kg</b>: documentos, medicamentos, peças e encomendas.</div>
-    </div>
+    <div class="aviso" id="aviso-volumes"><div>Pequenos volumes até <b>30 kg</b>.</div></div>
     <form id="form-pedido" novalidate>
-      <label for="nome">Seu nome</label>
-      <input id="nome" autocomplete="name" placeholder="Ex.: Maria da Farmácia" maxlength="120" required>
-      <label for="telefone">Seu telefone (WhatsApp)</label>
+      <label for="nome" id="rotulo-nome">Nome</label>
+      <input id="nome" autocomplete="name" placeholder="Seu nome" maxlength="120" required>
+      <label for="telefone" id="rotulo-telefone">WhatsApp</label>
       <input id="telefone" autocomplete="tel" inputmode="tel" placeholder="(18) 99999-9999" maxlength="30" required>
-      <label for="tipo" id="rotulo-tipo">Tipo de cliente</label>
+      <label for="tipo" id="rotulo-tipo">Tipo</label>
       <select id="tipo">
         <option value="particular">Particular</option>
         <option value="clinica">Clínica</option>
@@ -107,27 +104,26 @@
         <option value="advocacia">Advocacia</option>
         <option value="outro">Outro</option>
       </select>
-      <label for="retirar">Retirar em <small>(endereço completo)</small></label>
-      <input id="retirar" placeholder="Rua, número, bairro, cidade" maxlength="300" required>
-      <label for="entregar">Entregar em <small>(endereço completo)</small></label>
-      <input id="entregar" placeholder="Rua, número, bairro, cidade" maxlength="300" required>
-      <label for="oque">O que vai ser entregue</label>
-      <input id="oque" placeholder="Ex.: caixa de medicamentos, documento, peça" maxlength="300" required>
-      <div class="dois">
+      <label for="retirar" id="rotulo-retirar">Retirar em</label>
+      <input id="retirar" placeholder="Rua, número, bairro" maxlength="300" required>
+      <label for="entregar" id="rotulo-entregar">Entregar em</label>
+      <input id="entregar" placeholder="Rua, número, bairro" maxlength="300" required>
+      <label for="oque" id="rotulo-oque">O que entregar</label>
+      <input id="oque" placeholder="Ex.: documento, medicamento, peça" maxlength="300" required>
+      <div class="dois" id="bloco-peso-tamanho">
         <div>
-          <label for="peso">Peso aprox.</label>
+          <label for="peso">Peso <small>(opcional)</small></label>
           <input id="peso" placeholder="Ex.: 2 kg" maxlength="60">
         </div>
         <div>
-          <label for="tamanho">Tamanho aprox.</label>
-          <input id="tamanho" placeholder="Ex.: caixa 30x20x15 cm" maxlength="120">
+          <label for="tamanho">Tamanho <small>(opcional)</small></label>
+          <input id="tamanho" placeholder="Ex.: caixa pequena" maxlength="120">
         </div>
       </div>
-      <label for="obs">Observações <small>(opcional)</small></label>
-      <textarea id="obs" placeholder="Horário, portaria, quem recebe, urgência..." maxlength="500"></textarea>
+      <label for="obs">Observação <small>(opcional)</small></label>
+      <textarea id="obs" placeholder="Horário, quem recebe..." maxlength="500"></textarea>
       <button class="enviar" type="submit" id="btn-enviar">ENVIAR PEDIDO</button>
-      <p class="nota">Salve este link no seu celular: é sempre o mesmo.<br>Quando precisar, é só abrir e pedir de novo.</p>
-      <button class="outro" type="button" id="btn-instalar" style="margin-top:14px">Adicionar Silverius R1 na tela inicial</button>
+      <button class="outro" type="button" id="btn-instalar" style="margin-top:10px">Salvar na tela inicial</button>
       <p class="nota" id="instalar-ajuda" style="display:none"></p>
       <div class="erro" id="erro"></div>
     </form>
@@ -138,16 +134,16 @@
       <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1db954" stroke-width="3"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
     </div>
     <h1>Pedido enviado!</h1>
-    <p class="sub">Vamos entrar em contato no seu WhatsApp pra confirmar e passar o valor. Obrigado por escolher a Silverius R1.</p>
+    <p class="sub">Chamamos no seu WhatsApp pra confirmar.</p>
     <div class="resumo" id="resumo"></div>
-    <div class="salvar">Guarde este link nos favoritos ou na tela inicial do celular. É sempre o mesmo: quando precisar de novo, é só abrir e pedir.</div>
+    <div class="salvar">Salve este link: é sempre o mesmo.</div>
     <button class="outro" type="button" id="btn-outro">Pedir outro serviço</button>
   </section>
 
   <section class="acomp" id="tela-acomp">
     <span class="pilula" id="acomp-pilula">Pedido recebido</span>
     <div class="atual-grande" id="acomp-titulo">Pedido recebido</div>
-    <p class="sub" id="acomp-sub">Recebemos seu pedido. A gente entra em contato no seu WhatsApp pra confirmar e passar o valor.</p>
+    <p class="sub" id="acomp-sub">Chamamos no seu WhatsApp pra confirmar.</p>
     <div class="barra"><div class="enche" id="acomp-barra"></div></div>
     <div class="etapas" id="acomp-etapas"></div>
     <div class="legenda"><span><i style="background:#1db954"></i>Verde: feito</span><span><i style="background:#f59e0b"></i>Amarelo: etapa atual</span><span><i style="background:#777"></i>Cinza: ainda falta</span></div>
@@ -156,13 +152,13 @@
     <div class="resumo" id="acomp-resumo"></div>
     <a class="btn-whats" id="acomp-whats" href="https://wa.me/5518998165086" target="_blank" rel="noopener">Falar com a Silverius R1 no WhatsApp</a>
     <p class="codigo" id="acomp-codigo"></p>
-    <div class="salvar">Guarde este link: é sempre o mesmo. Reabrindo ele neste celular, você cai direto no acompanhamento do seu pedido, até a entrega.</div>
-    <button class="outro" type="button" id="btn-instalar-acomp" style="margin-bottom:12px">Adicionar Silverius R1 na tela inicial</button>
+    <div class="salvar">Salve este link: é sempre o mesmo.</div>
+    <button class="outro" type="button" id="btn-instalar-acomp" style="margin-bottom:12px">Salvar na tela inicial</button>
     <p class="nota" id="instalar-ajuda-acomp" style="display:none;margin-bottom:14px"></p>
     <button class="outro" type="button" id="btn-novo-pedido">Fazer novo pedido</button>
   </section>
 
-  <footer>Silverius R1 · Silverius Entregas &amp; Diligências Empresariais<br>Assis-SP e região · pequenos volumes até 30 kg</footer>
+  <footer>Silverius R1 · Assis-SP e região</footer>
 </main>
 <script>
 "use strict";
@@ -263,12 +259,12 @@ function textoForma(forma, valor){
   return "";
 }
 var ETAPAS_ACOMP = [
-  {id:"pedido", rotulo:"Pedido recebido", titulo:"Pedido recebido", sub:"Recebemos seu pedido. A gente entra em contato no seu WhatsApp pra confirmar e passar o valor.", pct:12},
-  {id:"orcamento", rotulo:"Orçamento enviado", titulo:"Orçamento enviado", sub:"Orçamento enviado, aguardando sua aprovação. Confirme no WhatsApp pra gente fechar e organizar a retirada.", pct:30},
-  {id:"recebido", rotulo:"Aprovado e fechado", titulo:"Serviço aprovado e fechado", sub:"Tudo fechado! Já estamos cuidando da retirada do seu pedido.", pct:48},
-  {id:"coletado", rotulo:"Retirado", titulo:"Pedido retirado", sub:"Já retiramos seu pedido e estamos preparando a saída para a entrega.", pct:66},
-  {id:"saiu", rotulo:"Saiu para entrega", titulo:"Saiu para entrega", sub:"Seu pedido está a caminho do destino.", pct:84},
-  {id:"entregue", rotulo:"Entregue", titulo:"Entregue com sucesso", sub:"Serviço executado com sucesso! Obrigado pela confiança na Silverius R1.", pct:100}
+  {id:"pedido", rotulo:"Pedido recebido", titulo:"Pedido recebido", sub:"Chamamos no seu WhatsApp pra confirmar.", pct:12},
+  {id:"orcamento", rotulo:"Orçamento enviado", titulo:"Orçamento enviado", sub:"Aguardando sua aprovação no WhatsApp.", pct:30},
+  {id:"recebido", rotulo:"Aprovado e fechado", titulo:"Serviço aprovado e fechado", sub:"Fechado! Vamos retirar.", pct:48},
+  {id:"coletado", rotulo:"Retirado", titulo:"Pedido retirado", sub:"Retirado. Preparando a entrega.", pct:66},
+  {id:"saiu", rotulo:"Saiu para entrega", titulo:"Saiu para entrega", sub:"A caminho.", pct:84},
+  {id:"entregue", rotulo:"Entregue", titulo:"Entregue com sucesso", sub:"Serviço executado com sucesso!", pct:100}
 ];
 var acompCodigoAtual = "", acompTimer = null;
 function renderAcomp(dados, pedidoLocal){
@@ -287,7 +283,7 @@ function renderAcomp(dados, pedidoLocal){
   $("acomp-titulo").textContent = cancelado ? "Pedido cancelado" : atual.titulo;
   $("acomp-titulo").style.color = entregue ? "#4ade80" : cancelado ? "#f87171" : "#fff";
   $("acomp-sub").textContent = cancelado
-    ? "Este pedido foi cancelado. Se precisar de novo, é só fazer um novo pedido ou chamar no WhatsApp."
+    ? "Pedido cancelado. Chame no WhatsApp se precisar."
     : atual.sub;
   $("acomp-barra").style.width = (cancelado ? 100 : atual.pct) + "%";
   $("acomp-barra").style.background = cancelado ? "#dc2626" : entregue ? "#1db954" : "";
@@ -307,7 +303,7 @@ function renderAcomp(dados, pedidoLocal){
       return "<p>" + esc(o.texto || "") +
         (o.em ? "<br><small>" + fmtDataHora(o.em) + "</small>" : "") +
         (o.foto && /^data:image\//.test(o.foto) ? '<img src="' + o.foto + '" alt="Foto da ocorrência">' : "") + "</p>";
-    }).join("") + "<p>Chama a gente no WhatsApp pra resolvermos juntos. As etapas continuam valendo.</p>";
+    }).join("") + "<p>Chame no WhatsApp pra resolver.</p>";
   } else ocBox.style.display = "none";
   var valor = Number(dados.valor || 0);
   var vBox = $("acomp-valor");
@@ -327,15 +323,15 @@ function renderAcomp(dados, pedidoLocal){
       (dados.modeloMoto ? " · " + esc(dados.modeloMoto) : "") +
       (dados.placaMoto ? " · Placa " + esc(dados.placaMoto) : "") + "</p>";
   }
-  $("acomp-resumo").innerHTML = "<h2>Resumo do seu pedido</h2>" +
+  $("acomp-resumo").innerHTML = "<h2>Resumo</h2>" +
     (origem ? "<p><b>Retirar em:</b> " + esc(origem) + "</p>" : "") +
     (destino ? "<p><b>Entregar em:</b> " + esc(destino) + "</p>" : "") +
-    (transportando ? "<p><b>O que vai ser entregue:</b> " + esc(transportando) + "</p>" : "") +
+    (transportando ? "<p><b>Entregar:</b> " + esc(transportando) + "</p>" : "") +
     transp +
     (dados.recebidoPor && entregue ? "<p><b>Recebido por:</b> " + esc(dados.recebidoPor) + "</p>" : "") +
     (dados.atualizadoEm ? "<p><b>Última atualização:</b> " + fmtDataHora(dados.atualizadoEm) + "</p>" : "") +
     botoesMapsHTML(origem, destino);
-  $("acomp-codigo").textContent = "Código do seu pedido: " + acompCodigoAtual;
+  $("acomp-codigo").textContent = "Código: " + acompCodigoAtual;
   if(dados.whatsapp) $("acomp-whats").href = "https://wa.me/" + String(dados.whatsapp).replace(/\D/g,"");
 }
 function buscarAcomp(){
@@ -375,10 +371,8 @@ function mostrarErro(pedido, motivo){
   var link = "https://wa.me/" + WHATS_SILVERIUS + "?text=" + encodeURIComponent(linhas);
   var box = $("erro");
   box.style.display = "block";
-  box.innerHTML = "<b>O pedido não chegou pelo link agora</b> (" + esc(motivo) + "). " +
-    "Pra não ficar esperando, envie o mesmo pedido direto no nosso WhatsApp: " +
-    '<a href="' + link + '" target="_blank" rel="noopener">tocar aqui e enviar no WhatsApp</a>. ' +
-    "Seus dados já vão preenchidos na mensagem.";
+  box.innerHTML = "<b>Não chegou pelo link.</b> " +
+    '<a href="' + link + '" target="_blank" rel="noopener">Enviar no WhatsApp</a> (já preenchido).';
   box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 $("form-pedido").addEventListener("submit", function(e){
@@ -459,18 +453,29 @@ function preencherClienteLink(){
   if(!CLIENTE_LINK) return;
   var aviso = $("aviso-cliente");
   aviso.style.display = "flex";
-  aviso.innerHTML = "<div>Link de pedido de <b>" + esc(CLIENTE_LINK.nome || "você") + "</b>. " +
-    "Já vem preenchido com os seus dados: confira, coloque entregar pra quem e o material, e envie. " +
-    "Este link é só seu.</div>";
+  aviso.innerHTML = "<div><b>" + esc(CLIENTE_LINK.nome || "Seu pedido") + "</b>" +
+    (CLIENTE_LINK.retirarEm ? " · Retirar em " + esc(CLIENTE_LINK.retirarEm) : "") + "</div>";
   if(CLIENTE_LINK.nome) $("nome").value = CLIENTE_LINK.nome;
   if(CLIENTE_LINK.telefone) $("telefone").value = CLIENTE_LINK.telefone;
   $("tipo").value = CLIENTE_LINK.tipoCliente;
   if(CLIENTE_LINK.retirarEm) $("retirar").value = CLIENTE_LINK.retirarEm;
   if(CLIENTE_LINK.entregarEm) $("entregar").value = CLIENTE_LINK.entregarEm;
-  /* Sem seletor de tipo: e cliente conhecido, e nenhuma outra
-     clinica/cliente aparece nesta tela. */
-  $("rotulo-tipo").style.display = "none";
-  $("tipo").style.display = "none";
+  /* v37 enxuto: cliente conhecido/clinica so coloca entregar pra
+     quem, o material e observacao curta. Nome, WhatsApp, tipo, peso
+     e tamanho somem da tela (valores continuam no envio). Nenhuma
+     outra clinica/cliente aparece nesta tela. */
+  ["rotulo-nome","nome","rotulo-telefone","telefone","rotulo-tipo","tipo","aviso-volumes"].forEach(function(id){
+    $(id).style.display = "none";
+  });
+  $("bloco-peso-tamanho").style.display = "none";
+  if(CLIENTE_LINK.retirarEm){
+    $("rotulo-retirar").style.display = "none";
+    $("retirar").style.display = "none";
+  }
+  $("rotulo-entregar").textContent = "Entregar para / em";
+  $("entregar").placeholder = "Nome e endereço";
+  $("rotulo-oque").textContent = "Material";
+  $("oque").placeholder = "O que vai entregar";
 }
 function preencherPerfil(){
   preencherClienteLink();
@@ -498,38 +503,90 @@ function mostrarFormulario(){
 }
 $("btn-outro").addEventListener("click", mostrarFormulario);
 $("btn-novo-pedido").addEventListener("click", mostrarFormulario);
-/* Atalho na tela inicial com nome/icone Silverius R1 (pedido.webmanifest). */
+/* Atalho na tela inicial com nome/icone Silverius R1 (pedido.webmanifest).
+   Ja salvou/instalou: o botao some. Nao instalou: continua aparecendo. */
 var promptInstalar = null;
-window.addEventListener("beforeinstallprompt", function(e){
-  e.preventDefault(); promptInstalar = e;
-});
-function jaInstalado(){
-  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+var CHAVE_INSTALADO = "silverius_r1_pedido_salvo_tela_inicial";
+function guardarInstalado(sim){
+  try{
+    if(sim) localStorage.setItem(CHAVE_INSTALADO, "1");
+    else localStorage.removeItem(CHAVE_INSTALADO);
+  }catch(e){}
+}
+function guardadoInstalado(){
+  try{ return localStorage.getItem(CHAVE_INSTALADO) === "1"; }catch(e){ return false; }
+}
+function abertoComoApp(){
+  return (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches ||
+         window.matchMedia("(display-mode: fullscreen)").matches ||
+         window.matchMedia("(display-mode: minimal-ui)").matches)) ||
          window.navigator.standalone === true;
+}
+function jaInstalado(){
+  return abertoComoApp() || guardadoInstalado();
+}
+function atualizarBotoesInstalar(){
+  var salvo = jaInstalado();
+  if(abertoComoApp()) guardarInstalado(true);
+  ["btn-instalar", "btn-instalar-acomp"].forEach(function(id){
+    var b = $(id); if(b) b.style.display = salvo ? "none" : "";
+  });
+  if(salvo){
+    ["instalar-ajuda", "instalar-ajuda-acomp"].forEach(function(id){
+      var a = $(id); if(a) a.style.display = "none";
+    });
+  }
+  return salvo;
+}
+window.addEventListener("beforeinstallprompt", function(e){
+  /* Se o celular oferece instalar, e porque ainda nao esta instalado:
+     limpa uma marcacao antiga e mostra o botao de novo. */
+  e.preventDefault(); promptInstalar = e;
+  if(!abertoComoApp()) guardarInstalado(false);
+  atualizarBotoesInstalar();
+});
+window.addEventListener("appinstalled", function(){
+  promptInstalar = null;
+  guardarInstalado(true);
+  atualizarBotoesInstalar();
+});
+if(window.matchMedia){
+  ["(display-mode: standalone)", "(display-mode: fullscreen)", "(display-mode: minimal-ui)"]
+  .forEach(function(q){
+    var mq = window.matchMedia(q);
+    if(mq.addEventListener) mq.addEventListener("change", atualizarBotoesInstalar);
+    else if(mq.addListener) mq.addListener(atualizarBotoesInstalar);
+  });
+}
+/* Android/Chrome: se o aplicativo ja estiver instalado, mesmo abrindo
+   pelo navegador o botao some. Onde nao existe, nao atrapalha. */
+if(navigator.getInstalledRelatedApps){
+  navigator.getInstalledRelatedApps().then(function(apps){
+    if(apps && apps.length){ guardarInstalado(true); atualizarBotoesInstalar(); }
+  }).catch(function(){});
 }
 function pedirInstalar(idAjuda){
   var ajuda = $(idAjuda);
-  if(jaInstalado()){
-    ajuda.style.display = "block";
-    ajuda.textContent = "Você já está usando o atalho Silverius R1 na tela inicial.";
-    return;
-  }
+  if(atualizarBotoesInstalar()) return;
   if(promptInstalar){
-    promptInstalar.prompt();
-    promptInstalar.userChoice.then(function(){ promptInstalar = null; });
+    var prompt = promptInstalar;
+    prompt.prompt();
+    prompt.userChoice.then(function(escolha){
+      promptInstalar = null;
+      if(escolha && escolha.outcome === "accepted"){
+        guardarInstalado(true);
+        atualizarBotoesInstalar();
+      }
+    }).catch(function(){ promptInstalar = null; });
     return;
   }
   ajuda.style.display = "block";
-  ajuda.innerHTML = "Pra deixar o atalho <b>Silverius R1</b> na tela inicial:<br>" +
-    "No <b>Android/Chrome</b>: toque nos três pontinhos do navegador e em <b>Adicionar à tela inicial</b> (ou Instalar app).<br>" +
-    "No <b>iPhone/Safari</b>: toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.";
+  ajuda.innerHTML = "<b>Android:</b> três pontinhos → Adicionar à tela inicial.<br>" +
+    "<b>iPhone:</b> Compartilhar → Adicionar à Tela de Início.";
 }
 $("btn-instalar").addEventListener("click", function(){ pedirInstalar("instalar-ajuda"); });
 $("btn-instalar-acomp").addEventListener("click", function(){ pedirInstalar("instalar-ajuda-acomp"); });
-if(jaInstalado()){
-  $("btn-instalar").style.display = "none";
-  $("btn-instalar-acomp").style.display = "none";
-}
+atualizarBotoesInstalar();
 /* Mesmo link sempre: codigo na URL ou ultimo pedido guardado neste
    aparelho abre direto no acompanhamento. */
 (function iniciar(){
