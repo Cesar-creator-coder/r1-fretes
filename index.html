@@ -8,8 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Silverius R1">
+<meta name="apple-mobile-web-app-title" content="R1 Fretes">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -439,7 +440,22 @@ a.btn{text-decoration:none}
 .parada-linha .pl-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#374151;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 .parada-linha.feita .pl-num{background:#16a34a}
 .parada-linha .pl-txt{flex:1;min-width:0;font-size:16px;word-break:break-word}
-.parada-linha .pl-btn{flex:0 0 auto;width:auto;margin-top:0;min-height:46px;padding:10px 14px;font-size:15px}
+.parada-linha .pl-btn{flex:0 1 auto;width:auto;margin-top:0;min-height:46px;padding:10px 14px;font-size:15px;text-align:center;line-height:1.2}
+/* v45 mapa, arrastar, valor por endereco, voz */
+.parada-arrastar{flex:0 0 auto;width:46px;min-height:64px;display:grid;place-items:center;font-size:24px;color:#7dd3fc;background:#0a1622;border:1.5px solid #155e86;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.parada-item.arrastando{opacity:.75;border-color:#38b6ff;box-shadow:0 0 18px rgba(56,182,255,.45)}
+.parada-end a{color:#fff;text-decoration:underline;text-decoration-color:#38b6ff;text-underline-offset:3px}
+.parada-valor-end{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:800}
+.parada-valor-end input{width:130px;min-height:48px;font-size:17px}
+.modo-valor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.modo-valor button{min-height:58px;border-radius:14px;font-size:16.5px;font-weight:900;background:#17181b;color:#ddd;border:2px solid #333;padding:10px}
+.modo-valor button.ativo-itinerario{background:#062b1a;border-color:#2ee66b;color:#eafff1;box-shadow:0 0 14px rgba(46,230,107,.35)}
+.modo-valor button.ativo-endereco{background:#0a1622;border-color:#38b6ff;color:#e0f2fe;box-shadow:0 0 14px rgba(56,182,255,.35)}
+#itMapaReal{height:340px;border-radius:16px;overflow:hidden;border:2px solid #155e86;margin-top:12px;background:#0a1622;z-index:0}
+@media(max-width:420px){#itMapaReal{height:300px}.modo-valor{grid-template-columns:1fr}.parada-item{gap:8px;padding:11px}}
+.pino-num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;color:#081018;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pino-coleta{background:#2ee66b}.pino-parada{background:#ffd23f}.pino-entrega{background:#ff3b4e;color:#fff}
+.voz-toggle{width:auto!important;min-height:46px!important;padding:9px 14px;font-size:15px;margin-top:8px}
 
 @media(max-width:560px){#listaPedidosNovos .fgrid{grid-template-columns:1fr}}
 .cli-hist{font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
@@ -493,6 +509,59 @@ details.grupo-motoca[open]{padding-bottom:4px}
 .escolha-motoca.selecionado b:after{content:"  ✓ escolhido";color:#22c55e;font-size:14px}
 .escolha-vazia{border:1px dashed #4b5563;border-radius:14px;padding:14px;font-size:15.5px;line-height:1.5;color:var(--silver)}
 .escolha-vazia .btn{width:100%;margin-top:10px;min-height:52px;font-size:16px}
+
+/* ===== v42 cores neon suaves (previa aprovada) =====
+   verde envia/confirma - vermelho apaga/cancela/problema -
+   amarelo aguardando - azul mapa/links - cinza voltar/fechar */
+.btn{border:2px solid #8b98a5}
+.btn-green,.neon-verde{background:#062b1a!important;border:2px solid #2ee66b!important;color:#eafff1!important;box-shadow:0 0 12px rgba(46,230,107,.25)}
+.btn-danger,.btn-problema,.neon-vermelho{background:#2b0a0e!important;border:2px solid #ff3b4e!important;color:#fff0f2!important;box-shadow:0 0 12px rgba(255,59,78,.25)}
+.btn-red{background:#2b0a0e;border:2px solid #ff3b4e;color:#fff0f2;box-shadow:0 0 12px rgba(255,59,78,.25)}
+.neon-amarelo{background:#2b2103!important;border:2px solid #ffd23f!important;color:#fff8d6!important;box-shadow:0 0 12px rgba(255,210,63,.22)}
+.neon-azul{background:#061a33!important;border:2px solid #38b6ff!important;color:#eaf7ff!important;box-shadow:0 0 12px rgba(56,182,255,.25)}
+.btn-dark,.btn-ghost,.neon-cinza{background:#1a1f26!important;border:2px solid #8b98a5!important;color:#f2f5f7!important;box-shadow:none}
+.selo-aguardando,.selo-novo{background:#2b2103;color:#ffe98a;border:1.5px solid #ffd23f;box-shadow:0 0 10px rgba(255,210,63,.22)}
+.selo-aprovado{background:#062b1a;color:#a7f3c0;border:1.5px solid #2ee66b}
+.selo-pedido{background:#2b2103;color:#ffe98a;border:1.5px solid #ffd23f}
+.selo-pedido.neon-verde{background:#062b1a!important;color:#a7f3c0!important;border-color:#2ee66b!important}
+.selo-recente,.selo-antigo{background:#1a1f26;color:#eef2f5;border:1.5px solid #8b98a5}
+.atalho-btn{border-left:8px solid #8b98a5}
+#atalhoPedidos,#atalhoOrcamentos{border-left-color:#ffd23f;box-shadow:inset 0 0 14px rgba(255,210,63,.07)}
+.atalho-btn[data-go="ativos"]{border-left-color:#2ee66b;box-shadow:inset 0 0 14px rgba(46,230,107,.07)}
+.atalho-btn[data-go="paradas"]{border-left-color:#38b6ff;box-shadow:inset 0 0 14px rgba(56,182,255,.07)}
+.atalho-cont{background:#2b2103;color:#ffe98a;border:1.5px solid #ffd23f}
+#contAtivos:not(.zero){background:#062b1a;color:#a7f3c0;border-color:#2ee66b}
+#contClientes:not(.zero),#contExecutados:not(.zero){background:#1a1f26;color:#eef2f5;border-color:#8b98a5}
+.atalho-cont.zero{background:#1a1f26;color:#aeb9c2;border:1.5px solid #55636f}
+.mapas-pedido a{background:#061a33;border:2px solid #38b6ff;color:#eaf7ff;box-shadow:0 0 12px rgba(56,182,255,.18)}
+.parada-tipo.ativo-coleta{background:#062b1a;border-color:#2ee66b;color:#eafff1;box-shadow:0 0 10px rgba(46,230,107,.3)}
+.parada-tipo.ativo-parada{background:#2b2103;border-color:#ffd23f;color:#fff8d6;box-shadow:0 0 10px rgba(255,210,63,.28)}
+.parada-tipo.ativo-entrega{background:#2b0a0e;border-color:#ff3b4e;color:#fff0f2;box-shadow:0 0 10px rgba(255,59,78,.3)}
+.parada-num{background:#2b2103;border:2px solid #ffd23f;color:#ffe98a}
+.parada-num.feita,.parada-linha.feita .pl-num{background:#062b1a;border:2px solid #2ee66b;color:#a7f3c0}
+.btn-etapa-atual{background:#2b2103!important;color:#fff8d6!important;border:2px solid #ffd23f!important;box-shadow:0 0 12px rgba(255,210,63,.3)}
+.btn-etapa-feita{background:#062b1a!important;color:#eafff1!important;border:2px solid #2ee66b!important}
+.ocorrencia-box{border-color:#ff3b4e;background:rgba(43,10,14,.55);box-shadow:0 0 12px rgba(255,59,78,.18)}
+.tag.ok{background:#062b1a;color:#a7f3c0;border:1px solid #2ee66b}
+
+/* ===== v43 motinhas em vetor + otimizar ordem ===== */
+.medal-parada{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#0a111d;border:2px solid currentColor}
+.medal-parada .ic-parada{width:36px;height:36px}
+.medal-parada .medal-num{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:currentColor;color:#081018;font-weight:900;font-size:14px;display:grid;place-items:center}
+.medal-coleta,.medal-feita{color:#2ee66b;box-shadow:0 0 14px rgba(46,230,107,.35)}
+.medal-parada-tipo,.medal-atual{color:#ffd23f;box-shadow:0 0 14px rgba(255,210,63,.35)}
+.medal-entrega{color:#ff4d5e;box-shadow:0 0 14px rgba(255,77,94,.35)}
+.medal-aguardando{color:#8b98a5}
+.parada-item{border-width:2px}
+.parada-item.tipo-coleta{border-color:rgba(46,230,107,.55)}
+.parada-item.tipo-parada{border-color:rgba(255,210,63,.5)}
+.parada-item.tipo-entrega{border-color:rgba(255,77,94,.55)}
+.parada-linha .medal-parada{width:46px;height:46px}
+.parada-linha .medal-parada .ic-parada{width:29px;height:29px}
+.parada-linha.atual{background:rgba(255,210,63,.07);border-radius:12px;padding-left:8px;padding-right:8px}
+.btn .ic-parada{width:28px;height:28px;vertical-align:-7px;margin-right:8px}
+#itOtimizarResultado{margin-top:10px}
+@media(max-width:430px){.medal-parada{width:50px;height:50px}.medal-parada .ic-parada{width:31px;height:31px}.parada-item{gap:9px;padding:11px}}
 </style>
 </head>
 <body>
@@ -838,11 +907,11 @@ details.grupo-motoca[open]{padding-bottom:4px}
           </div>
           <div class="field full sv-orc"><label>Forma de pagamento (observação pro cliente)</label>
             <select id="svFormaPagamento">
-              <option value="7030">70% antes + 30% na entrega</option>
+              <option value="sem" selected>Sem observação de pagamento (dentro da cidade)</option>
               <option value="avista">À vista</option>
-              <option value="sem">Sem observação de pagamento</option>
+              <option value="7030">70% antes + 30% na entrega (viagem fora da cidade)</option>
             </select>
-            <div class="transp-detalhe" style="margin-top:6px">Você decide na hora, por cliente. O cálculo sai automático do valor combinado e já vai certinho no WhatsApp e no PDF do orçamento. Fica lembrada a última forma usada.</div>
+            <div class="transp-detalhe" style="margin-top:6px">Dentro da cidade deixe Sem observação. O 70% antes + 30% na entrega é só pra viagem fora da cidade: escolha só quando for viagem. Nada entra sozinho no WhatsApp nem no PDF.</div>
           </div>
           <div class="field full oculto" id="svFechamento"><div class="fechamento-box"><b>Fechamento do serviço</b><div class="transp-detalhe" id="svFechamentoNota" style="margin:5px 0 10px">Km realizados, valor recebido e pagamento só entram aqui, no fechamento.</div><div class="fgrid">
           <div class="field"><label>Km realizados</label><input type="number" min="0" step="0.1" id="svKmReal" value="0"></div>
@@ -1061,9 +1130,9 @@ details.grupo-motoca[open]{padding-bottom:4px}
         <div class="field full"><label>Tempo estimado</label><input id="qTempo" placeholder="Ex.: ~ 6h30"></div>
         <div class="field full"><label>Forma de pagamento (observação pro cliente)</label>
           <select id="qFormaPagamento">
-            <option value="7030">70% antes + 30% na entrega</option>
+            <option value="sem" selected>Sem observação de pagamento (dentro da cidade)</option>
             <option value="avista">À vista</option>
-            <option value="sem">Sem observação de pagamento</option>
+            <option value="7030">70% antes + 30% na entrega (viagem fora da cidade)</option>
           </select>
           <div class="transp-detalhe" id="qFormaPagamentoNota" style="margin-top:6px"></div>
         </div>
@@ -1139,7 +1208,10 @@ details.grupo-motoca[open]{padding-bottom:4px}
         <div class="field full" style="margin-bottom:0"><label>Adicionar uma rua / parada</label><input id="itNovaRua" placeholder="Ex.: Rua XV de Novembro, 200 - Assis-SP" autocomplete="off"></div>
       </div>
       <button class="btn btn-dark" type="button" id="itAdicionar">+ Adicionar parada</button>
-      <p class="note">Use as setas pra mudar a ordem. Verde é coleta, amarelo é parada e vermelho é entrega.</p>
+      <p class="note">Segure no risquinho azul e arraste qualquer endereço com o dedo, inclusive coleta e entrega: você escolhe onde começa e onde termina. Toque no endereço pra abrir no mapa. Verde é coleta, amarelo é parada e vermelho é entrega.</p>
+      <button class="btn neon-azul" type="button" id="itOtimizar"><svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="50" r="6"/><circle cx="50" cy="14" r="6"/><path d="M14 44 V30 a8 8 0 0 1 8-8 h12 a8 8 0 0 0 8-8" stroke-dasharray="1 7"/></svg>Otimizar ordem (caminho mais curto)</button>
+      <div class="parada-resumo oculto" id="itOtimizarResultado" aria-live="polite"></div>
+      <p class="note">Otimizar respeita o começo e o fim que você escolheu e reorganiza só o meio pegando as mais próximas. A ordem manual fica do seu jeito; otimizar só quando tocar no botão.</p>
     </div>
     <div class="card">
       <h3 class="ctitle">3. Rota, km e valor</h3>
@@ -1147,7 +1219,17 @@ details.grupo-motoca[open]{padding-bottom:4px}
         <div class="field"><label>Quilometragem (km)</label><input type="number" id="itKm" inputmode="decimal" step="0.1" min="0" placeholder="Km da rota"></div>
         <div class="field"><label>Valor final (R$, pode mudar)</label><input type="number" id="itValor" inputmode="decimal" step="0.01" min="0" placeholder="Valor do serviço"></div>
       </div>
+      <div class="modo-valor" role="group" aria-label="Jeito de calcular o valor">
+        <button type="button" id="itModoItinerario">Pelo itinerário<br><small>km × seu preço</small></button>
+        <button type="button" id="itModoEndereco">Valor por endereço<br><small>um valor em cada um</small></button>
+      </div>
+      <div class="fgrid oculto" id="itValorIgualBox">
+        <div class="field"><label>Valor igual pra todos (R$)</label><input type="number" id="itValorIgual" inputmode="decimal" step="0.01" min="0" placeholder="Ex.: 7,00"></div>
+      </div>
       <button class="btn btn-dark" type="button" id="itCalcularKm">Calcular km automático</button>
+      <button class="btn neon-azul" type="button" id="itVerMapa">Ver mapinha com a rota</button>
+      <div id="itMapaReal" class="oculto" aria-label="Mapa da rota com paradas numeradas"></div>
+      <p class="note">Confira o mapinha antes de enviar: rota traçada, coleta verde, paradas amarelas e entrega vermelha, tudo numerado. Toque num pino pra abrir aquele endereço.</p>
       <div class="parada-valor" id="itResultado"></div>
       <div class="parada-resumo oculto" id="itResumo"></div>
       <a class="btn btn-green oculto" id="itMapa" target="_blank" rel="noopener">Abrir rota no Google Maps</a>
@@ -1558,6 +1640,7 @@ details.grupo-motoca[open]{padding-bottom:4px}
 </div></div>
 <div class="toast" id="toast"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 "use strict";
 /* ================= SILVERIUS R1 — base: código R1 Moto Viagem do usuário ================= */
@@ -1619,7 +1702,7 @@ var dados = {
     transportadorNome: "",
     transportadorPlaca: "",
     transportadorFoto: "",
-    formaPagamentoPadrao: "7030",
+    formaPagamentoPadrao: "sem",
     pix: ""
   }
 };
@@ -2175,6 +2258,7 @@ document.addEventListener("DOMContentLoaded", function(){
     dados.orcamentoAtualId = ""; pedidoAtualId = ""; paradasLigadasOrcamento = false;
     ["qCliente","qTelefone","qOrigem","qDestino","qTempo"].forEach(function(id){ $(id).value = ""; });
     $("qIda").value = 100; $("qVolta").value = 100; $("qPedagio").value = 0; $("qAdicional").value = 0;
+    $("qFormaPagamento").value = "sem"; /* novo orcamento: sem observacao; 70/30 so pra viagem, clicando */
     chuvaModo = "none";
     calcularOrcamento(); salvar();
     aviso("Novo orçamento em branco. O anterior continua guardado aguardando aprovação, na lista abaixo.");
@@ -2294,6 +2378,7 @@ function restaurarOrcamento(o){
     itinerarioParadas = clonarParadas(o.paradas);
     itinerarioKm = Number(o.kmParadas) || Number(o.ida) || 0;
     itinerarioValorBase = o.valorBaseParadas != null ? Number(o.valorBaseParadas) : null;
+    itinerarioModoValor = itinerarioParadas.some(function(p){ return Number(p.valor) > 0; }) ? "endereco" : "itinerario";
     paradasLigadasOrcamento = true;
     if($("itCliente")) $("itCliente").value = o.cliente || "";
     if($("itTelefone")) $("itTelefone").value = o.telefone || "";
@@ -2334,7 +2419,7 @@ function limparServico(){
   $("svValor").value = 0;
   $("svRecebido").value = 0;
   $("tituloServico").textContent = "Cadastrar serviço";
-  $("svFormaPagamento").value = formaPagamentoValida((dados.config||{}).formaPagamentoPadrao);
+  $("svFormaPagamento").value = "sem"; /* dentro da cidade: sem observacao; 70/30 so se ele escolher pra viagem */
   prefillTransportadorForm();
   esconderResumoOrcamento(); atualizarFechamentoForm(); atualizarResumoTransportador();
   var det = $("svTranspDetalhes"); if(det) det.classList.add("oculto");
@@ -2465,7 +2550,7 @@ $("formServico").addEventListener("submit", function(e){
     if(index >= 0) dados.servicos[index] = item; else dados.servicos.push(item);
     /* Só atualiza o MEU perfil quando sou eu mesmo transportando.
        Serviço passado pra outro motoqueiro nunca sobrescreve meu perfil. */
-    dados.config.formaPagamentoPadrao = item.formaPagamento;
+    dados.config.formaPagamentoPadrao = "sem"; /* nao lembrar 70/30 pro proximo: padrao sempre sem observacao */
     if(!item.motoqueiroId){
       if(item.transportador) dados.config.transportadorNome = item.transportador;
       if(item.placaMoto) dados.config.transportadorPlaca = item.placaMoto;
@@ -2553,7 +2638,7 @@ $("formServico").addEventListener("submit", function(e){
 /* ---------- itinerário e paradas (v39) ----------
    Soma sem desmanchar nada: cola endereços, marca coleta/parada/
    entrega, rota gratuita no Google Maps, km automático gratuito
-   (Nominatim/OpenStreetMap + OSRM, sem chave) com correção manual,
+   (mapa gratuito OpenStreetMap + OSRM, sem chave) com correção manual,
    valor pelo preço por km das configurações com valor final
    editável. Liga no orçamento aguardando e no serviço; as paradas
    aparecem no acompanhamento do cliente e no link do motoqueiro.
@@ -2562,19 +2647,40 @@ var itinerarioParadas = [];
 var itinerarioKm = 0;
 var itinerarioValorBase = null;
 var paradasLigadasOrcamento = false;
+var itinerarioModoValor = "itinerario"; /* v45: itinerario | endereco */
+var itinerarioValorIgual = 0;
+var mapaParadasObj = null, mapaParadasCamada = null;
 var PARADA_ROTULOS = {coleta:"Coleta", parada:"Parada", entrega:"Entrega"};
+/* v43: motinhas e pinos em vetor (previa aprovada), sem emoji */
+var ICONES_PARADA = {
+  motinha: '<svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="47" r="9"/><circle cx="52" cy="47" r="9"/><circle cx="14" cy="47" r="2.4" fill="currentColor" stroke="none"/><circle cx="52" cy="47" r="2.4" fill="currentColor" stroke="none"/><rect x="2" y="13" width="17" height="17" rx="3"/><path d="M19 30 L33 28 L43 34 L52 47"/><path d="M14 47 L28 38 L43 34 M28 38 L33 28"/><path d="M43 34 L46 20 M46 20 L40 17 M46 20 L52 23"/><path d="M25 38 L37 38 L35 46 L23 46 Z"/></svg>',
+  coleta: '<svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56 C32 56 13 40 13 25 a19 19 0 1 1 38 0 C51 40 32 56 32 56 Z"/><path d="M32 17 v15 M25 26 l7 7 7-7"/></svg>',
+  parada: '<svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56 C32 56 13 40 13 25 a19 19 0 1 1 38 0 C51 40 32 56 32 56 Z"/><circle cx="32" cy="25" r="6.5"/></svg>',
+  entrega: '<svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 56 C32 56 13 40 13 25 a19 19 0 1 1 38 0 C51 40 32 56 32 56 Z"/><path d="M24 25 l6 6 11-12"/></svg>',
+  rota: '<svg class="ic-parada" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="50" r="6"/><circle cx="50" cy="14" r="6"/><path d="M14 44 V30 a8 8 0 0 1 8-8 h12 a8 8 0 0 0 8-8" stroke-dasharray="1 7"/></svg>'
+};
+function medalhaParada(tipo, numero, estado){
+  var icone = estado === "atual" ? ICONES_PARADA.motinha
+    : (estado === "feita" ? ICONES_PARADA.entrega : (ICONES_PARADA[tipo] || ICONES_PARADA.parada));
+  return '<span class="medal-parada medal-' + (estado || (tipo === "parada" ? "parada-tipo" : tipo) || "parada-tipo") + '" aria-hidden="true">' +
+    icone + '<span class="medal-num">' + numero + "</span></span>";
+}
+
 function normalizarParadas(lista){
   return (Array.isArray(lista) ? lista : []).filter(function(p){
     return p && String(p.endereco || "").trim();
   }).slice(0, 20).map(function(p){
     return { endereco: String(p.endereco).trim().slice(0, 300),
       tipo: (p.tipo === "coleta" || p.tipo === "entrega") ? p.tipo : "parada",
-      feitoEm: p.feitoEm || "" };
+      feitoEm: p.feitoEm || "",
+      valor: (p.valor == null || isNaN(Number(p.valor))) ? null : Number(p.valor),
+      ponto: (Array.isArray(p.ponto) && p.ponto.length === 2 && isFinite(p.ponto[0]) && isFinite(p.ponto[1]))
+        ? [Number(p.ponto[0]), Number(p.ponto[1])] : null };
   });
 }
 function clonarParadas(lista){
   return normalizarParadas(lista).map(function(p){
-    return {endereco:p.endereco, tipo:p.tipo, feitoEm:p.feitoEm || ""};
+    return {endereco:p.endereco, tipo:p.tipo, feitoEm:p.feitoEm || "", valor:p.valor, ponto:p.ponto};
   });
 }
 function linkMapsParadas(lista){
@@ -2593,6 +2699,7 @@ function textoParadas(lista, km){
   if(!ps.length) return "";
   var linhas = ps.map(function(p, i){
     return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco +
+      (p.valor != null && Number(p.valor) > 0 ? " — " + dinheiro(p.valor) : "") +
       (p.feitoEm ? " (feito em " + new Date(p.feitoEm).toLocaleString("pt-BR") + ")" : "");
   });
   var txt = "ITINERÁRIO COM PARADAS\n" + linhas.join("\n");
@@ -2613,6 +2720,7 @@ function salvarItinerarioAtual(){
     cliente: ler("itCliente").trim(), telefone: ler("itTelefone").trim(),
     colar: ler("itColar"), paradas: clonarParadas(itinerarioParadas),
     km: Number(itinerarioKm) || 0,
+    modoValor: itinerarioModoValor, valorIgual: Number(itinerarioValorIgual) || 0,
     valorBase: itinerarioValorBase == null ? null : Number(itinerarioValorBase),
     atualizadoEm: new Date().toISOString()
   };
@@ -2626,27 +2734,115 @@ function restaurarItinerarioAtual(){
   if($("itColar")) $("itColar").value = it.colar || "";
   itinerarioParadas = normalizarParadas(it.paradas);
   itinerarioKm = Number(it.km) || 0;
+  itinerarioModoValor = it.modoValor === "endereco" ? "endereco" : "itinerario";
+  itinerarioValorIgual = Number(it.valorIgual) || 0;
+  if($("itValorIgual")) $("itValorIgual").value = itinerarioValorIgual || "";
   itinerarioValorBase = it.valorBase == null ? null : Number(it.valorBase);
   if($("itKm")) $("itKm").value = itinerarioKm || "";
   if($("itValor")) $("itValor").value = itinerarioValorBase == null ? "" : itinerarioValorBase.toFixed(2);
   renderParadas();
 }
+function totalValorEnderecos(){
+  return Math.round(itinerarioParadas.reduce(function(t,p){ return t + (Number(p.valor)||0); },0)*100)/100;
+}
 function atualizarValorParadas(manterManual){
   var km = numero("itKm");
   itinerarioKm = km;
-  if(!manterManual || itinerarioValorBase == null){
+  var bIt = $("itModoItinerario"), bEnd = $("itModoEndereco"), box = $("itValorIgualBox");
+  if(bIt) bIt.className = itinerarioModoValor === "itinerario" ? "ativo-itinerario" : "";
+  if(bEnd) bEnd.className = itinerarioModoValor === "endereco" ? "ativo-endereco" : "";
+  if(box) box.classList.toggle("oculto", itinerarioModoValor !== "endereco");
+  if(itinerarioModoValor === "endereco"){
+    itinerarioValorBase = itinerarioParadas.length ? totalValorEnderecos() : null;
+    if($("itValor")) $("itValor").value = itinerarioValorBase == null ? "" : itinerarioValorBase.toFixed(2);
+  } else if(!manterManual || itinerarioValorBase == null){
     itinerarioValorBase = km > 0 ? valorAutoParadas(km) : null;
     if($("itValor")) $("itValor").value = itinerarioValorBase == null ? "" : itinerarioValorBase.toFixed(2);
   }
   var res = $("itResultado");
   if(res){
-    res.innerHTML = itinerarioParadas.length >= 2 && km > 0
-      ? dinheiro(itinerarioValorBase || 0) +
-        "<small>" + String(km).replace(".", ",") + " km × " + dinheiro(precoKmParadas()) +
-        "/km das configurações · valor final editável acima</small>"
-      : (itinerarioParadas.length >= 2
-        ? "<small>Calcule o km automático ou digite o km na mão pra sair o valor.</small>" : "");
+    if(itinerarioParadas.length >= 2 && itinerarioModoValor === "endereco"){
+      res.innerHTML = dinheiro(itinerarioValorBase || 0) + "<small>" +
+        itinerarioParadas.map(function(p){ return dinheiro(Number(p.valor)||0); }).join(" + ") +
+        " · coleta conta · mude um por um ou o valor igual pra todos</small>";
+    } else {
+      res.innerHTML = itinerarioParadas.length >= 2 && km > 0
+        ? dinheiro(itinerarioValorBase || 0) +
+          "<small>" + String(km).replace(".", ",") + " km × " + dinheiro(precoKmParadas()) +
+          "/km das configurações · valor final editável acima</small>"
+        : (itinerarioParadas.length >= 2
+          ? "<small>Calcule o km automático ou digite o km na mão pra sair o valor.</small>" : "");
+    }
   }
+}
+function reaplicarTiposParadas(){
+  itinerarioParadas.forEach(function(p,i){
+    p.tipo = i === 0 ? "coleta" : (i === itinerarioParadas.length-1 && itinerarioParadas.length>1 ? "entrega" : "parada");
+  });
+}
+function vozMarchaLigada(){
+  try{ return localStorage.getItem("silveriusVozMarcha") !== "0"; }catch(e){ return true; }
+}
+var audioMarchaCtx = null;
+function prepararAudioMarcha(){
+  try{
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!audioMarchaCtx) audioMarchaCtx = new AC();
+    if(audioMarchaCtx.state === "suspended") audioMarchaCtx.resume();
+    return audioMarchaCtx;
+  }catch(e){ return null; }
+}
+function beepRadioMarcha(){
+  var ctx = prepararAudioMarcha(); if(!ctx) return;
+  try{
+    var agora = ctx.currentTime;
+    [0, 0.16].forEach(function(atraso){
+      var osc = ctx.createOscillator(), ganho = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = 1180;
+      ganho.gain.setValueAtTime(0.0001, agora + atraso);
+      ganho.gain.exponentialRampToValueAtTime(0.12, agora + atraso + 0.015);
+      ganho.gain.exponentialRampToValueAtTime(0.0001, agora + atraso + 0.11);
+      osc.connect(ganho); ganho.connect(ctx.destination);
+      osc.start(agora + atraso); osc.stop(agora + atraso + 0.12);
+    });
+  }catch(e){}
+}
+function falarFraseMarcha(frase){
+  if(!vozMarchaLigada()) return;
+  beepRadioMarcha();
+  if(!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(frase);
+    u.lang = "pt-BR"; u.rate = 0.98; u.pitch = 0.6; u.volume = 1;
+    var vozes = speechSynthesis.getVoices() || [];
+    var ptBR = vozes.filter(function(x){ return /^pt[-_]BR/i.test(x.lang||""); });
+    var v = ptBR.filter(function(x){ return /male|masculin|antonio|daniel|felipe|ricardo|thiago/i.test(x.name||""); })[0] ||
+            ptBR[0] || vozes.filter(function(x){ return /^pt/i.test(x.lang||""); })[0];
+    if(v) u.voice = v;
+    u.onend = function(){ beepRadioMarcha(); };
+    setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 330);
+  }catch(e){}
+}
+function fraseMarchaGirando(endereco){
+  var giro = 0;
+  try{ giro = parseInt(localStorage.getItem("silveriusVozMarchaGiro") || "0", 10) || 0;
+       localStorage.setItem("silveriusVozMarchaGiro", String(giro + 1)); }catch(e){}
+  var aberturas = [
+    "É isso aí, motoca! Marcha pra próxima, próxima parada: ",
+    "Pode pá, é nóis! Marcha pra próxima, próxima parada: ",
+    "Marcha pra próxima, motoca! Próxima parada: "
+  ];
+  return aberturas[giro % aberturas.length] + endereco;
+}
+function falarMarchaProxima(paradas){
+  if(!vozMarchaLigada()) return;
+  var ps = normalizarParadas(paradas), prox = -1;
+  ps.forEach(function(p,i){ if(prox < 0 && !p.feitoEm) prox = i; });
+  var frase = prox < 0 ? "Já deu certo, já terminou! Serviço concluído com sucesso!"
+    : fraseMarchaGirando(ps[prox].endereco);
+  falarFraseMarcha(frase);
 }
 function renderParadas(){
   var lista = $("itLista"); if(!lista) return;
@@ -2658,10 +2854,15 @@ function renderParadas(){
         return '<button type="button" class="parada-tipo' + (p.tipo === t ? " ativo-" + t : "") +
           '" data-parada-tipo="' + t + '" data-parada-idx="' + i + '">' + PARADA_ROTULOS[t] + "</button>";
       }).join("");
-      return '<div class="parada-item"><div class="parada-num' + (p.feitoEm ? " feita" : "") + '">' +
-        (p.feitoEm ? "✓" : (i + 1)) + '</div><div class="parada-meio">' +
-        '<div class="parada-end">' + textoSeguro(p.endereco) + "</div>" +
-        '<div class="parada-tipos">' + botoes + "</div></div>" +
+      return '<div class="parada-item tipo-' + p.tipo + '" data-parada-item="' + i + '">' +
+        '<div class="parada-arrastar" data-parada-arrastar="' + i + '" role="button" aria-label="Segure e arraste pra mudar a ordem" title="Segure e arraste">☰</div>' +
+        medalhaParada(p.tipo, i + 1, p.feitoEm ? "feita" : "") + '<div class="parada-meio">' +
+        '<div class="parada-end"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(p.endereco) + '">' + textoSeguro(p.endereco) + "</a></div>" +
+        '<div class="parada-tipos">' + botoes + "</div>" +
+        (itinerarioModoValor === "endereco"
+          ? '<label class="parada-valor-end">Valor R$ <input type="number" inputmode="decimal" step="0.01" min="0" data-parada-valor="' + i + '" value="' + (p.valor == null ? "" : Number(p.valor).toFixed(2)) + '" placeholder="0,00"></label>' : "") +
+        "</div>" +
         '<div class="parada-acoes">' +
         '<button type="button" data-parada-mover="-1" data-parada-idx="' + i + '" aria-label="Subir">↑</button>' +
         '<button type="button" data-parada-mover="1" data-parada-idx="' + i + '" aria-label="Descer">↓</button>' +
@@ -2682,6 +2883,8 @@ function renderParadas(){
     if(resumo) resumo.classList.add("oculto");
     if(mapa) mapa.classList.add("oculto");
   }
+  if($("itValorIgual") && document.activeElement !== $("itValorIgual"))
+    $("itValorIgual").value = itinerarioValorIgual || "";
   atualizarValorParadas(true);
 }
 function tipoParadaPadrao(i, total){
@@ -2695,67 +2898,362 @@ function montarParadasDaColagem(){
   }).filter(Boolean);
   if(!linhas.length){ aviso("Cole pelo menos um endereço, um por linha."); return; }
   itinerarioParadas = linhas.slice(0, 20).map(function(end, i){
-    return {endereco: end, tipo: tipoParadaPadrao(i, linhas.length), feitoEm: ""};
+    return {endereco: end, tipo: tipoParadaPadrao(i, linhas.length), feitoEm: "", valor: itinerarioValorIgual || null, ponto: null};
   });
   renderParadas(); salvarItinerarioAtual();
   aviso(itinerarioParadas.length + " endereço(s) na lista. Confira coleta, paradas e entrega.");
 }
-function geocodificarParada(endereco){
-  var url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
-    encodeURIComponent(endereco);
+function normalizarBuscaKm(s){
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+function cidadeDoEnderecoKm(endereco){
+  var m = String(endereco || "").match(/[, ]\s*([A-Za-zÀ-ÿ' ]+?)\s*[-/]\s*[A-Z]{2}\s*$/);
+  return m ? m[1].trim() : "";
+}
+function variacoesEnderecoKm(endereco){
+  var base = String(endereco || "").trim().replace(/\s*-\s*([A-Z]{2})\s*$/, ", $1, Brasil");
+  var semNumero = base.replace(/,\s*\d+[A-Za-z]?\b/g, "").replace(/\s+\d+[A-Za-z]?(?=,)/g, "");
+  var lista = [base, semNumero];
+  lista.slice().forEach(function(v){
+    if(v.indexOf(" de ") >= 0) lista.push(v.replace(" de ", " da "));
+    if(v.indexOf(" da ") >= 0) lista.push(v.replace(" da ", " de "));
+  });
+  lista.push(semNumero.replace(/^(Rua|Av\.?|Avenida|Estrada|Rodovia)\s+/i, ""));
+  var unicas = [];
+  lista.forEach(function(v){ v = v.replace(/\s+/g, " ").trim(); if(v && unicas.indexOf(v) < 0) unicas.push(v); });
+  return unicas;
+}
+function esperarKm(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function buscarPhotonKm(consulta, cidade, tentativa){
+  tentativa = tentativa || 0;
+  var url = "https://photon.komoot.io/api/?limit=5&q=" + encodeURIComponent(consulta);
+  return fetch(url, {headers: {"Accept": "application/json"}})
+    .then(function(r){ if(!r.ok) throw new Error("photon"); return r.json(); })
+    .then(function(d){
+      var feats = (d && d.features) || [];
+      if(cidade){
+        var alvo = normalizarBuscaKm(cidade);
+        feats = feats.filter(function(f){
+          return f.properties && normalizarBuscaKm(f.properties.city || "") === alvo;
+        });
+      }
+      if(!feats.length) return null;
+      var f = feats[0];
+      return {ponto: f.geometry.coordinates, achado: (f.properties && f.properties.name) || consulta};
+    })
+    .catch(function(){
+      if(tentativa >= 2) return null;
+      return esperarKm(700 * (tentativa + 1)).then(function(){
+        return buscarPhotonKm(consulta, cidade, tentativa + 1);
+      });
+    });
+}
+function buscarNominatimKm(consulta, cidade){
+  var url = "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=br&q=" +
+    encodeURIComponent(consulta);
   return fetch(url, {headers: {"Accept": "application/json"}})
     .then(function(r){ if(!r.ok) throw new Error("geo"); return r.json(); })
     .then(function(d){
-      if(!d || !d.length) throw new Error("nao-achou");
-      return [parseFloat(d[0].lon), parseFloat(d[0].lat)];
+      var lista = d || [];
+      if(cidade){
+        var alvo = normalizarBuscaKm(cidade);
+        lista = lista.filter(function(x){
+          return normalizarBuscaKm(x.display_name || "").indexOf(alvo) >= 0;
+        });
+      }
+      if(!lista.length) return null;
+      return {ponto: [parseFloat(lista[0].lon), parseFloat(lista[0].lat)],
+              achado: lista[0].display_name || consulta};
+    })
+    .catch(function(){ return null; });
+}
+function geocodificarParada(endereco){
+  var cidade = cidadeDoEnderecoKm(endereco);
+  var variacoes = variacoesEnderecoKm(endereco);
+  var fila = Promise.resolve(null);
+  variacoes.slice(0, 2).forEach(function(v){
+    fila = fila.then(function(achou){
+      if(achou) return achou;
+      return buscarPhotonKm(v, cidade);
     });
+  });
+  variacoes.forEach(function(v){
+    fila = fila.then(function(achou){
+      if(achou) return achou;
+      return esperarKm(1100).then(function(){ return buscarNominatimKm(v, cidade); });
+    });
+  });
+  return fila.then(function(achou){
+    if(!achou){
+      var erro = new Error("nao-achou");
+      erro.endereco = endereco;
+      throw erro;
+    }
+    return achou;
+  });
+}
+function localizarParadas(mostrar){
+  var pontos = [], falhas = [], fila = Promise.resolve();
+  itinerarioParadas.forEach(function(p, i){
+    fila = fila.then(function(){
+      if(mostrar) mostrar(i, p);
+      if(p.ponto){ pontos.push(p.ponto); return; }
+      return geocodificarParada(p.endereco)
+        .then(function(achou){ p.ponto = achou.ponto; pontos.push(achou.ponto); })
+        .catch(function(){ falhas.push(p.endereco); pontos.push(null); });
+    });
+  });
+  return fila.then(function(){
+    if(falhas.length){ var e = new Error("enderecos"); e.falhas = falhas; throw e; }
+    return pontos;
+  });
+}
+function rotaCompletaParadas(pontos){
+  var coords = pontos.map(function(p){ return p[0] + "," + p[1]; }).join(";");
+  var url = "https://router.project-osrm.org/route/v1/driving/" + coords +
+    "?overview=full&geometries=geojson";
+  return fetch(url).then(function(r){ if(!r.ok) throw new Error("rota"); return r.json(); })
+    .then(function(d){
+      if(!d.routes || !d.routes.length) throw new Error("sem-rota");
+      return d.routes[0];
+    });
+}
+function desenharMapaParadas(pontos, rota){
+  var caixa = $("itMapaReal"); if(!caixa) return;
+  caixa.classList.remove("oculto");
+  if(typeof L === "undefined"){
+    caixa.innerHTML = '<div class="empty">Mapinha não carregou. Confira a internet ou abra a rota completa no Google Maps.</div>';
+    return;
+  }
+  if(!mapaParadasObj){
+    mapaParadasObj = L.map("itMapaReal", {scrollWheelZoom:false});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: "© OpenStreetMap"
+    }).addTo(mapaParadasObj);
+  }
+  if(mapaParadasCamada) mapaParadasCamada.remove();
+  mapaParadasCamada = L.layerGroup().addTo(mapaParadasObj);
+  var latlngs = [];
+  if(rota && rota.geometry && rota.geometry.coordinates){
+    latlngs = rota.geometry.coordinates.map(function(c){ return [c[1], c[0]]; });
+    L.polyline(latlngs, {color:"#38b6ff", weight:6, opacity:.95}).addTo(mapaParadasCamada);
+  }
+  var limites = latlngs.slice();
+  pontos.forEach(function(ponto, i){
+    var p = itinerarioParadas[i], ll = [ponto[1], ponto[0]];
+    limites.push(ll);
+    var icone = L.divIcon({className:"", iconSize:[36,36], iconAnchor:[18,18],
+      html:'<div class="pino-num pino-' + p.tipo + '">' + (i+1) + "</div>"});
+    L.marker(ll, {icon:icone}).addTo(mapaParadasCamada)
+      .bindPopup("<b>" + (i+1) + ". " + PARADA_ROTULOS[p.tipo] + "</b><br>" + textoSeguro(p.endereco) +
+        '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(p.endereco) + '">Abrir este endereço</a>');
+  });
+  setTimeout(function(){
+    mapaParadasObj.invalidateSize();
+    if(limites.length) mapaParadasObj.fitBounds(limites, {padding:[28,28]});
+  }, 60);
+}
+function verMapaParadas(){
+  if(itinerarioParadas.length < 2){ aviso("Monte a lista com pelo menos coleta e entrega."); return; }
+  var botao = $("itVerMapa"), res = $("itResultado");
+  if(botao) botao.disabled = true;
+  localizarParadas(function(i,p){
+    if(res) res.innerHTML = "<small>Localizando endereço " + (i+1) + " de " + itinerarioParadas.length + ": " + textoSeguro(p.endereco) + "…</small>";
+  }).then(function(pontos){
+    return rotaCompletaParadas(pontos).then(function(rota){
+      var km = Math.round((rota.distance/1000)*10)/10;
+      $("itKm").value = km;
+      if(itinerarioModoValor === "itinerario") itinerarioValorBase = null;
+      atualizarValorParadas(itinerarioModoValor === "endereco");
+      desenharMapaParadas(pontos, rota);
+      salvarItinerarioAtual();
+      aviso("Mapinha pronto: " + String(km).replace(".",",") + " km. Confira antes de enviar.");
+    });
+  }).catch(function(erro){
+    if(erro && erro.falhas) aviso("Não achei no mapa: " + erro.falhas.join("; ") + ". Confira rua e cidade.");
+    else aviso("Não consegui montar o mapinha agora. Confira a internet e tente de novo.");
+    atualizarValorParadas(true);
+  }).then(function(){ if(botao) botao.disabled = false; });
 }
 function calcularKmParadas(){
   if(itinerarioParadas.length < 2){ aviso("Coloque pelo menos 2 endereços pra calcular o km."); return; }
   var res = $("itResultado");
-  if(res) res.innerHTML = "Calculando o km da rota…";
-  var pontos = [];
-  var fila = Promise.resolve();
-  itinerarioParadas.forEach(function(p){
-    fila = fila.then(function(){
-      return geocodificarParada(p.endereco).then(function(pt){ pontos.push(pt); });
+  var botao = $("itCalcularKm");
+  if(botao) botao.disabled = true;
+  var pontosMapa = [];
+  localizarParadas(function(i, p){
+    if(res) res.innerHTML = "<small>Localizando endereço " + (i + 1) + " de " +
+      itinerarioParadas.length + ": " + textoSeguro(p.endereco) + "…</small>";
+  }).then(function(pontos){
+    pontosMapa = pontos;
+    if(res) res.innerHTML = "<small>Endereços achados. Traçando a rota e somando os km…</small>";
+    return rotaCompletaParadas(pontos).catch(function(){
+      return esperarKm(1000).then(function(){ return rotaCompletaParadas(pontos); });
     });
-  });
-  fila.then(function(){
-    var coords = pontos.map(function(p){ return p[0] + "," + p[1]; }).join(";");
-    return fetch("https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=false");
-  }).then(function(r){
-    if(!r.ok) throw new Error("rota");
-    return r.json();
-  }).then(function(d){
-    if(!d.routes || !d.routes.length) throw new Error("sem-rota");
-    var km = Math.round((d.routes[0].distance / 1000) * 10) / 10;
-    var min = Math.round(d.routes[0].duration / 60);
+  }).then(function(rota){
+    var km = Math.round((rota.distance / 1000) * 10) / 10;
+    var min = Math.round(rota.duration / 60);
+    desenharMapaParadas(pontosMapa, rota);
     $("itKm").value = km;
     itinerarioValorBase = null;
     atualizarValorParadas(false);
-    if(res) res.innerHTML = dinheiro(itinerarioValorBase || 0) +
+    if(itinerarioModoValor === "endereco") atualizarValorParadas(true);
+    else if(res) res.innerHTML = dinheiro(itinerarioValorBase || 0) +
       "<small>" + String(km).replace(".", ",") + " km estimados, cerca de " + min +
       " min · " + dinheiro(precoKmParadas()) + "/km das configurações · confira e corrija se precisar</small>";
     salvarItinerarioAtual();
     aviso("Km calculado: " + String(km).replace(".", ",") + " km. Valor " + dinheiro(itinerarioValorBase || 0) + ".");
-  }).catch(function(){
-    if(res) res.innerHTML = "<small>Não consegui calcular sozinho. Confira os endereços com cidade ou digite o km na mão.</small>";
-    aviso("Não consegui calcular o km sozinho. Confira os endereços ou digite o km na mão.");
+  }).catch(function(erro){
+    if(erro && erro.falhas && erro.falhas.length){
+      var lista = erro.falhas.map(function(e){ return textoSeguro(e); }).join("<br>");
+      if(res) res.innerHTML = "<small>Não achei no mapa:<br><b>" + lista + "</b><br>" +
+        "Confira o nome da rua e a cidade, ou digite o km na mão.</small>";
+      aviso("Não achei no mapa: " + erro.falhas.join("; ") + ". Confira a rua e a cidade ou digite o km na mão.");
+    } else {
+      if(res) res.innerHTML = "<small>Não consegui traçar a rota agora. Confira a internet, tente de novo ou digite o km na mão.</small>";
+      aviso("Não consegui calcular o km agora. Confira a internet, tente de novo ou digite o km na mão.");
+    }
+  }).then(function(){
+    if(botao) botao.disabled = false;
+  });
+}
+
+/* v43: otimizar ordem das paradas pelo caminho mais curto.
+   Mantem coleta primeiro e entrega final; reorganiza so o meio
+   com OSRM trip (source=first, destination=last) e, se o trip
+   falhar, vizinho mais proximo pelas coordenadas localizadas.
+   Mostra km antes/depois; ordem manual continua nas setas. */
+function rotaKmParadas(pontos){
+  var coords = pontos.map(function(p){ return p[0] + "," + p[1]; }).join(";");
+  var url = "https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=false";
+  return fetch(url).then(function(r){ if(!r.ok) throw new Error("rota"); return r.json(); })
+    .then(function(d){
+      if(!d.routes || !d.routes.length) throw new Error("sem-rota");
+      return {km: d.routes[0].distance / 1000, min: Math.round(d.routes[0].duration / 60)};
+    });
+}
+function ordemVizinhoMaisProximo(pontos){
+  var restantes = [];
+  for(var i = 1; i < pontos.length - 1; i++) restantes.push(i);
+  var ordem = [0], atual = 0;
+  function dist(a, b){
+    var dx = pontos[a][0] - pontos[b][0], dy = pontos[a][1] - pontos[b][1];
+    return dx * dx + dy * dy;
+  }
+  while(restantes.length){
+    var melhor = 0;
+    for(var j = 1; j < restantes.length; j++){
+      if(dist(atual, restantes[j]) < dist(atual, restantes[melhor])) melhor = j;
+    }
+    atual = restantes.splice(melhor, 1)[0];
+    ordem.push(atual);
+  }
+  ordem.push(pontos.length - 1);
+  return ordem;
+}
+function otimizarOrdemParadas(){
+  if(itinerarioParadas.length < 4){
+    aviso("Pra otimizar, coloque coleta, pelo menos 2 paradas e a entrega.");
+    return;
+  }
+  var caixa = $("itOtimizarResultado");
+  var botao = $("itOtimizar");
+  if(botao) botao.disabled = true;
+  function mostrar(html){
+    if(caixa){ caixa.innerHTML = html; caixa.classList.remove("oculto"); }
+  }
+  localizarParadas(function(i, p){
+    mostrar("Localizando endereço " + (i + 1) + " de " + itinerarioParadas.length +
+      ": " + textoSeguro(p.endereco) + "…");
+  }).then(function(pontos){
+    mostrar("Endereços achados. Comparando a ordem atual com a mais curta…");
+    return rotaKmParadas(pontos).then(function(antes){
+      var coords = pontos.map(function(p){ return p[0] + "," + p[1]; }).join(";");
+      var urlTrip = "https://router.project-osrm.org/trip/v1/driving/" + coords +
+        "?source=first&destination=last&roundtrip=false&overview=false";
+      return fetch(urlTrip).then(function(r){
+        if(!r.ok) throw new Error("trip"); return r.json();
+      }).then(function(d){
+        if(!d.trips || !d.trips.length || !d.waypoints) throw new Error("sem-trip");
+        var ordem = d.waypoints.map(function(w, idx){
+          return {origem: idx, posicao: w.waypoint_index};
+        }).sort(function(a, b){ return a.posicao - b.posicao; })
+          .map(function(w){ return w.origem; });
+        if(ordem[0] !== 0 || ordem[ordem.length - 1] !== pontos.length - 1){
+          throw new Error("trip-fora");
+        }
+        return {antes: antes, ordem: ordem,
+                depoisKm: d.trips[0].distance / 1000,
+                depoisMin: Math.round(d.trips[0].duration / 60)};
+      }).catch(function(){
+        var ordem = ordemVizinhoMaisProximo(pontos);
+        var pontosNovos = ordem.map(function(i){ return pontos[i]; });
+        return rotaKmParadas(pontosNovos).then(function(depois){
+          return {antes: antes, ordem: ordem, depoisKm: depois.km, depoisMin: depois.min};
+        });
+      });
+    });
+  }).then(function(r){
+    var mudou = r.ordem.some(function(origem, posicao){ return origem !== posicao; });
+    var antesKm = Math.round(r.antes.km * 100) / 100;
+    var depoisKm = Math.round(r.depoisKm * 100) / 100;
+    function fmtKm(v){ return String(v.toFixed(2)).replace(".", ",") + " km"; }
+    if(!mudou || depoisKm >= antesKm){
+      mostrar("<b>Sua ordem já é a mais curta.</b><br>Rota atual: " + fmtKm(antesKm) +
+        " · cerca de " + r.antes.min + " min. Nada foi mudado.");
+      aviso("Sua ordem já é a mais curta: " + fmtKm(antesKm) + ". Nada foi mudado.");
+      return;
+    }
+    var economia = Math.round((antesKm - depoisKm) * 100) / 100;
+    itinerarioParadas = r.ordem.map(function(origem, posicao){
+      var p = itinerarioParadas[origem];
+      return {endereco: p.endereco,
+              tipo: posicao === 0 ? "coleta"
+                : (posicao === r.ordem.length - 1 ? "entrega" : "parada"),
+              feitoEm: p.feitoEm || "", valor: p.valor, ponto: p.ponto};
+    });
+    $("itKm").value = Math.round(depoisKm * 10) / 10;
+    itinerarioValorBase = null;
+    atualizarValorParadas(false);
+    renderParadas(); salvarItinerarioAtual();
+    verMapaParadas();
+    mostrar("<b>Ordem otimizada pelo caminho mais curto.</b><br>" +
+      "Antes: " + fmtKm(antesKm) + " · Depois: " + fmtKm(depoisKm) +
+      " · Economia: " + fmtKm(economia) + " · cerca de " + r.depoisMin + " min.<br>" +
+      "Começo e fim que você escolheu ficaram no lugar. Se quiser outra ordem, arraste com o dedo.");
+    aviso("Ordem otimizada: de " + fmtKm(antesKm) + " pra " + fmtKm(depoisKm) + ".");
+  }).catch(function(erro){
+    if(erro && erro.falhas && erro.falhas.length){
+      mostrar("<b>Não achei no mapa:</b><br>" +
+        erro.falhas.map(function(e){ return textoSeguro(e); }).join("<br>") +
+        "<br>Confira o nome da rua e a cidade. A ordem não foi mudada.");
+      aviso("Não achei no mapa: " + erro.falhas.join("; ") + ". A ordem não foi mudada.");
+    } else {
+      mostrar("Não consegui otimizar agora. Confira a internet e tente de novo. A ordem não foi mudada.");
+      aviso("Não consegui otimizar agora. Confira a internet e tente de novo.");
+    }
+  }).then(function(){
+    if(botao) botao.disabled = false;
   });
 }
 function validarItinerario(){
   if(itinerarioParadas.length < 2){ aviso("Monte a lista com pelo menos coleta e entrega."); ir("paradas"); return false; }
-  if(!(numero("itKm") > 0)){ aviso("Calcule o km automático ou digite a quilometragem."); ir("paradas"); return false; }
+  if(itinerarioModoValor === "endereco"){
+    if(!(totalValorEnderecos() > 0)){ aviso("Coloque o valor de cada endereço."); ir("paradas"); return false; }
+  } else if(!(numero("itKm") > 0)){ aviso("Calcule o km automático ou digite a quilometragem."); ir("paradas"); return false; }
   return true;
 }
 function levarParadasProOrcamento(){
   if(!validarItinerario()) return false;
   var km = numero("itKm");
   itinerarioKm = km;
-  if(itinerarioValorBase == null) itinerarioValorBase = valorAutoParadas(km);
-  var valorCampo = numero("itValor");
-  if(valorCampo > 0) itinerarioValorBase = valorCampo;
+  if(itinerarioModoValor === "endereco") itinerarioValorBase = totalValorEnderecos();
+  else {
+    if(itinerarioValorBase == null) itinerarioValorBase = valorAutoParadas(km);
+    var valorCampo = numero("itValor");
+    if(valorCampo > 0) itinerarioValorBase = valorCampo;
+  }
   paradasLigadasOrcamento = true;
   dados.orcamentoAtualId = "";
   pedidoAtualId = "";
@@ -2769,6 +3267,7 @@ function levarParadasProOrcamento(){
   $("qCobraVolta").checked = false;
   $("qPedagio").value = 0;
   $("qAdicional").value = 0;
+  $("qFormaPagamento").value = "sem"; /* paradas dentro da cidade: sem 70/30 sozinho */
   chuvaModo = "none";
   calcularOrcamento();
   snapshotOrcamento(false);
@@ -2782,15 +3281,16 @@ function paradasChecklistHTML(x){
   var proxima = -1;
   ps.forEach(function(p, i){ if(proxima < 0 && !p.feitoEm) proxima = i; });
   return '<div class="paradas-check"><div class="pc-tit">Itinerário com paradas (' + ps.length + ' endereços)</div>' +
+    '<button type="button" class="btn btn-dark voz-toggle" data-acao="voz-marcha" aria-pressed="' + vozMarchaLigada() + '">Voz Marcha pra próxima, motoca: ' + (vozMarchaLigada() ? "ligada" : "desligada") + "</button>" +
     ps.map(function(p, i){
       var feita = !!p.feitoEm;
       var rotulo = feita ? "✓ Feito" + (p.feitoEm ? " · " + new Date(p.feitoEm).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : "")
-        : (i === proxima ? "● Marcar feito" : "Marcar feito");
-      return '<div class="parada-linha' + (feita ? " feita" : "") + '">' +
-        '<span class="pl-num">' + (feita ? "✓" : (i + 1)) + "</span>" +
+        : ICONES_PARADA.motinha + "Marcha pra próxima"; /* v44 */
+      return '<div class="parada-linha' + (feita ? " feita" : (i === proxima ? " atual" : "")) + '">' +
+        medalhaParada(p.tipo, i + 1, feita ? "feita" : (i === proxima ? "atual" : "aguardando")) +
         '<span class="pl-txt"><b>' + PARADA_ROTULOS[p.tipo] + ":</b> " + textoSeguro(p.endereco) + "</span>" +
         (feita ? "" : '<button type="button" class="btn ' + (i === proxima ? "btn-green" : "btn-dark") +
-          ' pl-btn" data-acao="parada-feita" data-idx="' + i + '" data-id="' + x.id + '">' + rotulo + "</button>") +
+          ' pl-btn" data-acao="parada-feita" data-idx="' + i + '" data-id="' + x.id + '" aria-label="Marcar parada ' + (i + 1) + ' como feita e marchar pra próxima">' + rotulo + "</button>") +
         "</div>";
     }).join("") +
     '<div class="btnrow"><a class="btn btn-dark" target="_blank" rel="noopener" href="' +
@@ -2806,24 +3306,91 @@ document.addEventListener("DOMContentLoaded", function(){
     var bApagar = e.target.closest("[data-parada-apagar]");
     if(bTipo){
       var i1 = Number(bTipo.getAttribute("data-parada-idx"));
-      if(itinerarioParadas[i1]) itinerarioParadas[i1].tipo = bTipo.getAttribute("data-parada-tipo");
+      var tipoEscolhido = bTipo.getAttribute("data-parada-tipo");
+      if(itinerarioParadas[i1]){
+        var itemTipo = itinerarioParadas.splice(i1, 1)[0];
+        if(tipoEscolhido === "coleta") itinerarioParadas.unshift(itemTipo);
+        else if(tipoEscolhido === "entrega") itinerarioParadas.push(itemTipo);
+        else itinerarioParadas.splice(Math.min(Math.max(i1,1), Math.max(itinerarioParadas.length-1,1)), 0, itemTipo);
+        reaplicarTiposParadas();
+      }
     } else if(bMover){
       var i2 = Number(bMover.getAttribute("data-parada-idx"));
       var j = i2 + Number(bMover.getAttribute("data-parada-mover"));
       if(j < 0 || j >= itinerarioParadas.length) return;
       var t = itinerarioParadas[i2]; itinerarioParadas[i2] = itinerarioParadas[j]; itinerarioParadas[j] = t;
+      reaplicarTiposParadas();
     } else if(bApagar){
       itinerarioParadas.splice(Number(bApagar.getAttribute("data-parada-idx")), 1);
+      reaplicarTiposParadas();
     } else return;
     renderParadas(); salvarItinerarioAtual();
   });
+  if(lista) lista.addEventListener("input", function(e){
+    var campo = e.target.closest("[data-parada-valor]"); if(!campo) return;
+    var i = Number(campo.getAttribute("data-parada-valor"));
+    if(itinerarioParadas[i]){
+      itinerarioParadas[i].valor = campo.value === "" ? null : Number(String(campo.value).replace(",","."));
+      atualizarValorParadas(true); salvarItinerarioAtual();
+    }
+  });
+  if(lista) lista.addEventListener("pointerdown", function(e){
+    var alca = e.target.closest("[data-parada-arrastar]"); if(!alca) return;
+    e.preventDefault();
+    var item = alca.closest("[data-parada-item]"); if(!item) return;
+    item.classList.add("arrastando");
+    try{ alca.setPointerCapture(e.pointerId); }catch(err){}
+    function mover(ev){
+      var alvo = document.elementFromPoint(ev.clientX, ev.clientY);
+      var outro = alvo && alvo.closest ? alvo.closest("[data-parada-item]") : null;
+      if(!outro || outro === item) return;
+      var rect = outro.getBoundingClientRect();
+      var depois = ev.clientY > rect.top + rect.height/2;
+      lista.insertBefore(item, depois ? outro.nextSibling : outro);
+    }
+    function soltar(){
+      alca.removeEventListener("pointermove", mover);
+      alca.removeEventListener("pointerup", soltar);
+      alca.removeEventListener("pointercancel", soltar);
+      var nova = Array.prototype.map.call(lista.querySelectorAll("[data-parada-item]"), function(el){
+        return itinerarioParadas[Number(el.getAttribute("data-parada-item"))];
+      }).filter(Boolean);
+      if(nova.length === itinerarioParadas.length) itinerarioParadas = nova;
+      reaplicarTiposParadas();
+      renderParadas(); salvarItinerarioAtual();
+      aviso("Ordem do seu jeito guardada. Toque em Calcular km ou Ver mapinha pra atualizar km e valor.");
+    }
+    alca.addEventListener("pointermove", mover);
+    alca.addEventListener("pointerup", soltar);
+    alca.addEventListener("pointercancel", soltar);
+  });
+  var modoIt = $("itModoItinerario"), modoEnd = $("itModoEndereco");
+  if(modoIt) modoIt.addEventListener("click", function(){
+    itinerarioModoValor = "itinerario"; itinerarioValorBase = null;
+    renderParadas(); salvarItinerarioAtual();
+  });
+  if(modoEnd) modoEnd.addEventListener("click", function(){
+    itinerarioModoValor = "endereco";
+    itinerarioParadas.forEach(function(p){ if(p.valor == null) p.valor = itinerarioValorIgual || null; });
+    renderParadas(); salvarItinerarioAtual();
+    aviso("Valor por endereço: coleta conta. Mude o valor igual pra todos ou um por um.");
+  });
+  var valorIgual = $("itValorIgual");
+  if(valorIgual) valorIgual.addEventListener("input", function(){
+    itinerarioValorIgual = Number(String(valorIgual.value).replace(",",".")) || 0;
+    itinerarioParadas.forEach(function(p){ p.valor = itinerarioValorIgual || null; });
+    renderParadas(); salvarItinerarioAtual();
+    var campo = $("itValorIgual"); if(campo){ campo.focus(); campo.setSelectionRange(campo.value.length, campo.value.length); }
+  });
+  var verMapa = $("itVerMapa");
+  if(verMapa) verMapa.addEventListener("click", verMapaParadas);
   var adicionar = $("itAdicionar");
   if(adicionar) adicionar.addEventListener("click", function(){
     var rua = ler("itNovaRua").trim();
     if(!rua){ aviso("Escreva a rua ou endereço da parada."); $("itNovaRua").focus(); return; }
     var tipo = itinerarioParadas.length === 0 ? "coleta"
       : (itinerarioParadas.length === 1 ? "entrega" : "parada");
-    var nova = {endereco: rua, tipo: tipo, feitoEm: ""};
+    var nova = {endereco: rua, tipo: tipo, feitoEm: "", valor: itinerarioValorIgual || null, ponto: null};
     if(itinerarioParadas.length >= 2 &&
        itinerarioParadas[itinerarioParadas.length - 1].tipo === "entrega"){
       itinerarioParadas.splice(itinerarioParadas.length - 1, 0, nova);
@@ -2834,13 +3401,17 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   var calc = $("itCalcularKm");
   if(calc) calc.addEventListener("click", calcularKmParadas);
+  var otimizar = $("itOtimizar");
+  if(otimizar) otimizar.addEventListener("click", otimizarOrdemParadas);
   var kmCampo = $("itKm");
   if(kmCampo) kmCampo.addEventListener("input", function(){
-    itinerarioValorBase = null; atualizarValorParadas(false); salvarItinerarioAtual();
+    if(itinerarioModoValor === "itinerario") itinerarioValorBase = null;
+    atualizarValorParadas(false); salvarItinerarioAtual();
   });
   var valorCampo = $("itValor");
   if(valorCampo) valorCampo.addEventListener("input", function(){
-    itinerarioValorBase = numero("itValor"); atualizarValorParadas(true); salvarItinerarioAtual();
+    if(itinerarioModoValor === "itinerario") itinerarioValorBase = numero("itValor");
+    atualizarValorParadas(true); salvarItinerarioAtual();
   });
   ["itCliente","itTelefone","itColar"].forEach(function(id){
     var el = $(id);
@@ -2850,14 +3421,16 @@ document.addEventListener("DOMContentLoaded", function(){
   if(copiar) copiar.addEventListener("click", function(){
     if(itinerarioParadas.length < 2){ aviso("Monte a lista primeiro."); return; }
     copiarTexto(textoParadas(itinerarioParadas, numero("itKm")) +
-      "\nValor: " + dinheiro(itinerarioValorBase || valorAutoParadas(numero("itKm"))));
+      "\nValor: " + dinheiro(itinerarioModoValor === "endereco" ? totalValorEnderecos() : (itinerarioValorBase || valorAutoParadas(numero("itKm")))));
   });
   var limpar = $("itLimpar");
   if(limpar) limpar.addEventListener("click", function(){
     confirmar("Limpar o itinerário desta tela? Orçamentos e serviços já guardados não são apagados.", function(){
       itinerarioParadas = []; itinerarioKm = 0; itinerarioValorBase = null;
       paradasLigadasOrcamento = false;
-      ["itCliente","itTelefone","itColar","itNovaRua","itKm","itValor"].forEach(function(id){ if($(id)) $(id).value = ""; });
+      ["itCliente","itTelefone","itColar","itNovaRua","itKm","itValor","itValorIgual"].forEach(function(id){ if($(id)) $(id).value = ""; });
+      itinerarioModoValor = "itinerario"; itinerarioValorIgual = 0;
+      if($("itMapaReal")) $("itMapaReal").classList.add("oculto");
       if($("itResultado")) $("itResultado").innerHTML = "";
       renderParadas(); salvarItinerarioAtual();
       aviso("Itinerário limpo. O que já estava guardado continua guardado.");
@@ -4098,6 +4671,12 @@ $("servicoAtivo").addEventListener("click", function(e){
     aviso("Saiu para entrega. O cliente já vê essa etapa no link dele.");
     return;
   }
+  if(acao === "voz-marcha"){
+    try{ localStorage.setItem("silveriusVozMarcha", vozMarchaLigada() ? "0" : "1"); }catch(e){}
+    aviso("Voz Marcha pra próxima, motoca " + (vozMarchaLigada() ? "ligada." : "desligada."));
+    if(vozMarchaLigada()) falarFraseMarcha("Marcha pra próxima, motoca!");
+    renderServicoAtivo(); return;
+  }
   if(acao === "parada-feita"){
     var idxParada = Number(b.getAttribute("data-idx"));
     x.paradas = normalizarParadas(x.paradas || []);
@@ -4105,7 +4684,8 @@ $("servicoAtivo").addEventListener("click", function(e){
       x.paradas[idxParada].feitoEm = new Date().toISOString();
       salvar();
       if(x.acompCodigo) sincronizarAcomp(x, false);
-      aviso("Parada marcada como feita. O cliente já vê no acompanhamento dele.");
+      aviso("Marcha pra próxima, motoca! Parada marcada como feita. O cliente já vê no acompanhamento dele.");
+      falarMarchaProxima(x.paradas);
       renderServicoAtivo();
     }
     return;
@@ -4562,7 +5142,7 @@ function calcularOrcamento(){
       ? "No orçamento do cliente sai automático: 70% antes da retirada = " + dinheiro(partesNota.antes) + " e 30% na entrega = " + dinheiro(partesNota.resto) + "."
       : ultimoOrcamento.formaPagamento === "avista"
         ? "No orçamento do cliente sai automático: pagamento à vista de " + dinheiro(total) + "."
-        : "Nenhuma observação de pagamento vai no orçamento do cliente.";
+        : "Dentro da cidade: nenhuma observação de pagamento vai no orçamento do cliente. O 70/30 é só pra viagem fora da cidade.";
   }
   atualizarBotoesChuva();
   var pr = $("qPrecoResumo");
@@ -4587,17 +5167,14 @@ function calcularOrcamento(){
 document.querySelectorAll("[data-chuva]").forEach(function(b){
   b.addEventListener("click", function(){ chuvaModo = b.getAttribute("data-chuva"); calcularOrcamento(); });
 });
+/* Escolha por orcamento/servico, sem lembrar pro proximo:
+   dentro da cidade fica Sem observacao; 70/30 so quando ele
+   clicar, em viagem fora da cidade. */
 $("qFormaPagamento").addEventListener("change", function(){
-  dados.config.formaPagamentoPadrao = formaPagamentoValida(ler("qFormaPagamento"));
-  var svForma = $("svFormaPagamento"); if(svForma) svForma.value = dados.config.formaPagamentoPadrao;
-  salvar();
   calcularOrcamento();
 });
 $("svFormaPagamento").addEventListener("change", function(){
-  dados.config.formaPagamentoPadrao = formaPagamentoValida(ler("svFormaPagamento"));
-  var qForma = $("qFormaPagamento"); if(qForma) qForma.value = dados.config.formaPagamentoPadrao;
-  salvar();
-  calcularOrcamento();
+  if(typeof atualizarFechamentoForm === "function") atualizarFechamentoForm();
 });
 $("qRetorna").addEventListener("change", calcularOrcamento);
 $("qCobraVolta").addEventListener("change", calcularOrcamento);
@@ -4644,7 +5221,9 @@ var docAtual = null, docOrigem = "orcamento";
    automático do total; nunca confundir com valor a pagar ao
    motoqueiro, que é interno e o cliente nunca vê. */
 function formaPagamentoValida(v){
-  return (v === "avista" || v === "sem" || v === "7030") ? v : "7030";
+  /* Sem escolha expressa = sem observacao (dentro da cidade).
+     70/30 so entra quando ele clica, pra viagem fora da cidade. */
+  return (v === "avista" || v === "sem" || v === "7030") ? v : "sem";
 }
 function partesPagamento(total, forma){
   var t = Math.round(Number(total || 0) * 100) / 100;
@@ -5021,6 +5600,44 @@ function pdfDesenharFotos(ctx, y, fotos){
   });
 }
 /* Monta o layout do cliente; com desenhar=false só mede a altura total. */
+function pdfMapaParadas(ctx, x, y, w, d, desenhar, escuro){
+  var h = 430, ps = normalizarParadas(d.paradas || []);
+  if(ps.length < 2) return 0;
+  if(desenhar){
+    ctx.fillStyle = escuro ? "#0a1622" : "#eef6ff"; pdfRR(ctx, x, y, w, h, 20); ctx.fill();
+    ctx.strokeStyle = escuro ? "#155e86" : "#bcd9f5"; ctx.lineWidth = 3; pdfRR(ctx, x, y, w, h, 20); ctx.stroke();
+    ctx.strokeStyle = escuro ? "rgba(125,211,252,.18)" : "rgba(56,182,255,.22)"; ctx.lineWidth = 8;
+    for(var g=1; g<6; g++){ ctx.beginPath(); ctx.moveTo(x, y+h*g/6); ctx.lineTo(x+w, y+h*g/6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x+w*g/6, y); ctx.lineTo(x+w*g/6, y+h); ctx.stroke(); }
+    var pts = ps.map(function(p,i){
+      if(p.ponto) return {lon:p.ponto[0], lat:p.ponto[1]};
+      return {lon:i, lat:Math.sin(i*1.15)*0.7 + i*0.22};
+    });
+    var minLon=Math.min.apply(null,pts.map(function(p){return p.lon;})),
+        maxLon=Math.max.apply(null,pts.map(function(p){return p.lon;})),
+        minLat=Math.min.apply(null,pts.map(function(p){return p.lat;})),
+        maxLat=Math.max.apply(null,pts.map(function(p){return p.lat;}));
+    if(maxLon-minLon < .0001){ maxLon+=.001; minLon-=.001; }
+    if(maxLat-minLat < .0001){ maxLat+=.001; minLat-=.001; }
+    var xy = pts.map(function(p){ return {
+      x:x+70+(p.lon-minLon)/(maxLon-minLon)*(w-140),
+      y:y+h-65-(p.lat-minLat)/(maxLat-minLat)*(h-130)}; });
+    ctx.strokeStyle="#38b6ff"; ctx.lineWidth=11; ctx.lineJoin="round"; ctx.lineCap="round";
+    ctx.beginPath(); xy.forEach(function(p,i){ if(i) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y); }); ctx.stroke();
+    xy.forEach(function(p,i){
+      ctx.beginPath(); ctx.arc(p.x,p.y,34,0,Math.PI*2);
+      ctx.fillStyle = ps[i].tipo==="coleta" ? "#2ee66b" : (ps[i].tipo==="entrega" ? "#ff3b4e" : "#ffd23f");
+      ctx.fill(); ctx.lineWidth=6; ctx.strokeStyle="#fff"; ctx.stroke();
+      ctx.fillStyle = ps[i].tipo==="entrega" ? "#fff" : "#081018";
+      ctx.font=pdfFonte(38,900); ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(String(i+1), p.x, p.y+2);
+    });
+    ctx.textBaseline="alphabetic"; ctx.textAlign="left";
+    ctx.fillStyle=escuro?"#bae6fd":"#075985"; ctx.font=pdfFonte(34,800);
+    ctx.fillText("Mapa da rota · coleta verde · paradas amarelas · entrega vermelha", x+28, y+48);
+  }
+  return h + 24;
+}
 function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
   var x = PDF_M, w = PDF_W - PDF_M*2, y = 52;
   if(desenhar){ ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, PDF_W, PDF_H); }
@@ -5055,8 +5672,10 @@ function pdfLayoutCliente(ctx, d, logo, fotos, desenhar){
     y += pdfCampo(ctx, x + 8, y, w - 16, "Itinerário com paradas",
       d.paradas.map(function(p, i){
         return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco +
+          (p.valor != null && Number(p.valor) > 0 ? " — " + dinheiro(p.valor) : "") +
           (p.feitoEm ? " (feito em " + new Date(p.feitoEm).toLocaleString("pt-BR") + ")" : "");
       }).join("\n"), "#6b7280", "#111", desenhar);
+    y += pdfMapaParadas(ctx, x + 8, y, w - 16, d, desenhar, false);
   }
   var metade = (w - 16 - 36) / 2;
   var hDist = pdfCampo(ctx, x + 8, y, metade, "Distância estimada", d.distancia + " km", "#6b7280", "#111", desenhar);
@@ -5254,8 +5873,12 @@ function pdfLayoutInterno(ctx, d, logo, fotos, desenhar){
     }
     if(d.paradas && d.paradas.length >= 2)
       yy += pdfCampo(ctx2, cx, yy, cw, "Itinerário com paradas",
-        d.paradas.map(function(p, i){ return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco; }).join("\n"),
+        d.paradas.map(function(p, i){ return (i + 1) + ". " + PARADA_ROTULOS[p.tipo] + ": " + p.endereco +
+          (p.valor != null && Number(p.valor) > 0 ? " — " + dinheiro(p.valor) : "") +
+          (p.feitoEm ? " (feito em " + new Date(p.feitoEm).toLocaleString("pt-BR") + ")" : ""); }).join("\n") +
+        "\nDistância: " + (d.distancia || c.km || 0) + " km · Valor cobrado: " + dinheiro(d.total),
         "#a8a29e", "#fff", des);
+      yy += pdfMapaParadas(ctx2, cx, yy, cw, d, des, true);
     if(d.transportando) yy += pdfCampo(ctx2, cx, yy, cw, "Transportando", d.transportando, "#a8a29e", "#fff", des);
     if(d.retirarCom) yy += pdfCampo(ctx2, cx, yy, cw, "Retirar com", d.retirarCom, "#a8a29e", "#fff", des);
     if(d.entregarPara) yy += pdfCampo(ctx2, cx, yy, cw, "Entregar para", d.entregarPara, "#a8a29e", "#fff", des);
@@ -5641,8 +6264,8 @@ function carregarConfig(){
   atualizarBotoesChuva();
   $("qPrecoIda").value = c.precoIda;
   $("qPrecoVolta").value = c.precoVolta;
-  $("qFormaPagamento").value = formaPagamentoValida(c.formaPagamentoPadrao);
-  $("svFormaPagamento").value = formaPagamentoValida(c.formaPagamentoPadrao);
+  /* forma de pagamento nao vem de padrao guardado: comeca sempre
+     em Sem observacao e ele escolhe 70/30 so pra viagem. */
   motoPreview();
 }
 function motoPreview(){
@@ -6321,9 +6944,9 @@ function cardPedidoHTML(p){
         '<input type="number" min="0" step="0.01" id="ped-manual-' + p.id + '" value="' + (p.valorManual || "") + '" placeholder="Deixe vazio pro automático" data-ped-campo="' + p.id + '"></div>' +
       '<div class="field full"><label>Forma de pagamento</label>' +
         '<select id="ped-forma-' + p.id + '" data-ped-campo="' + p.id + '">' +
-          '<option value="7030"' + (forma === "7030" ? " selected" : "") + '>70% antes + 30% na entrega</option>' +
+          '<option value="sem"' + (forma === "sem" ? " selected" : "") + '>Sem observação de pagamento (dentro da cidade)</option>' +
           '<option value="avista"' + (forma === "avista" ? " selected" : "") + '>À vista</option>' +
-          '<option value="sem"' + (forma === "sem" ? " selected" : "") + '>Sem observação de pagamento</option>' +
+          '<option value="7030"' + (forma === "7030" ? " selected" : "") + '>70% antes + 30% na entrega (viagem fora da cidade)</option>' +
         '</select></div>' +
     '</div>' +
     '<div style="margin-top:10px"><small style="color:var(--muted)" id="ped-calc-' + p.id + '">' +
@@ -6393,7 +7016,7 @@ function importarPedidos(remotos){
               criadoEm: r.criadoEm || new Date().toISOString(),
               acompCodigo: /^[A-Za-z0-9_-]{16,64}$/.test(String(r.acompCodigo || "")) ? String(r.acompCodigo) : "",
               status: "novo", km: 0, valorManual: 0,
-              formaPagamento: formaPagamentoValida((dados.config || {}).formaPagamentoPadrao) };
+              formaPagamento: "sem" }; /* pedido novo: sem observacao; 70/30 so se ele escolher pra viagem */
     pedidosLista().push(p);
     dados.pedidosVistos.push(id);
     var donoLink = clientePorLinkCodigo(p.clienteLinkCodigo);
@@ -7319,5 +7942,46 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+
+<script>
+/* v42: cor neon pelo significado do botao, sem mudar funcao.
+   verde envia/confirma, vermelho apaga/cancela/problema,
+   amarelo aguardando, azul mapa/links, cinza voltar/fechar. */
+(function(){
+  function classeNeon(t){
+    t = " " + String(t||"").toLowerCase().replace(/\s+/g," ") + " ";
+    if(/apagar|cancelar|excluir|remover|problema|ocorr/.test(t)) return "neon-vermelho";
+    if(/mapa|maps|rota|link|copiar|pdf|waze/.test(t)) return "neon-azul";
+    if(/aguardando|esperando/.test(t)) return "neon-amarelo";
+    if(/voltar|fechar|minimizar|esconder|corrigir|ajustar|trocar|escolher|detalhes/.test(t)) return "neon-cinza";
+    if(/enviar|confirmar|salvar|montar|calcular|levar|criar|novo|nova|aprovou|marcar feito|retirado|buscar|adicionar|cadastrar|entrar|instalar|compartilhar|whatsapp|aprovar|finalizar|concluir|aceitar|chamar|abrir e continuar|continuar/.test(t)) return "neon-verde";
+    if(/limpar/.test(t)) return "neon-vermelho";
+    return "";
+  }
+  var todas = ["neon-verde","neon-vermelho","neon-amarelo","neon-azul","neon-cinza"];
+  function pintar(raiz){
+    (raiz||document).querySelectorAll("button.btn, a.btn, label.btn, .selo-pedido").forEach(function(el){
+      var c = classeNeon(el.textContent);
+      if(el.classList.contains("selo-pedido") && /aprovado/.test(el.textContent.toLowerCase())) c = "neon-verde";
+      if(!c) return;
+      if(el.classList.contains(c)) return;
+      todas.forEach(function(x){ el.classList.remove(x); });
+      el.classList.add(c);
+    });
+  }
+  function iniciar(){
+    pintar(document);
+    if(window.MutationObserver){
+      var pendente = false;
+      new MutationObserver(function(){
+        if(pendente) return; pendente = true;
+        setTimeout(function(){ pendente = false; pintar(document); }, 60);
+      }).observe(document.body, {childList:true, subtree:true});
+    }
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
 </body>
 </html>
