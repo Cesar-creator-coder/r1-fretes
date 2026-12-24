@@ -134,6 +134,13 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
       <div class="btnrow" id="botoesContato"></div>
     </section>
 
+    <section class="card oculto" id="cardParadas">
+      <h2>Itinerário com paradas</h2>
+      <p class="sub">Siga na ordem. Ao passar por cada parada, toque em Marcar feito: o cliente vê na hora no link dele.</p>
+      <div id="paradasLista"></div>
+      <div class="btnrow" id="paradasMapa"></div>
+    </section>
+
     <section class="card" id="cardRetirada">
       <h2><span class="passo-num">1</span>Retirada<span class="etapa-tag atual" id="tagRetirada">Você está aqui</span></h2>
       <p class="sub">Tire a foto do material e confirme. O nome de quem entregou na coleta é opcional, escreva se souber. O cliente recebe a etapa Coletado.</p>
@@ -332,6 +339,46 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
     function maps(lugar){
       return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(lugar || "");
     }
+    (function(){
+      var ps = (dados.paradas || []).filter(function(p){ return p && p.endereco; });
+      var card = $("cardParadas");
+      if(ps.length < 2){ card.classList.add("oculto"); return; }
+      card.classList.remove("oculto");
+      var rotulos = {coleta:"Coleta", parada:"Parada", entrega:"Entrega"};
+      var proxima = -1;
+      ps.forEach(function(p, i){ if(proxima < 0 && !p.feitoEm) proxima = i; });
+      $("paradasLista").innerHTML = ps.map(function(p, i){
+        var feita = !!p.feitoEm || etapa === "entregue";
+        return '<div class="linha"><span>' + (feita ? "✓ " : (i === proxima ? "● " : "")) +
+          (i + 1) + ". " + (rotulos[p.tipo] || "Parada") + '</span><b>' + seguro(p.endereco) +
+          (p.feitoEm ? "<br><small>Feito · " + fmtDataHora(p.feitoEm) + "</small>" : "") + "</b></div>" +
+          (!feita && p.tipo === "parada"
+            ? '<button class="btn ' + (i === proxima ? "btn-green" : "btn-dark") +
+              '" type="button" data-parada-feita="' + i + '">Marcar parada ' + (i + 1) + " como feita</button>"
+            : "");
+      }).join("");
+      var meio = ps.slice(1, -1).map(function(p){ return encodeURIComponent(p.endereco); }).join("%7C");
+      $("paradasMapa").innerHTML = '<a class="btn btn-green" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=' +
+        encodeURIComponent(ps[0].endereco) + "&destination=" +
+        encodeURIComponent(ps[ps.length - 1].endereco) +
+        (meio ? "&waypoints=" + meio : "") +
+        '&travelmode=driving">Abrir rota completa com paradas</a>';
+      var botoes = document.querySelectorAll("[data-parada-feita]");
+      for(var bi = 0; bi < botoes.length; bi++){
+        botoes[bi].addEventListener("click", function(){
+          var idx = Number(this.getAttribute("data-parada-feita"));
+          var agora = new Date().toISOString();
+          var novas = (dados.paradas || []).map(function(p, i){
+            return {endereco: p.endereco, tipo: p.tipo,
+              feitoEm: i === idx ? agora : (p.feitoEm || "")};
+          });
+          gravar({paradas: novas, atualizadoEm: agora}, dados.etapa || "recebido", function(){
+            aviso("Parada marcada como feita. O cliente já vê no link dele.");
+            buscar();
+          });
+        });
+      }
+    })();
     $("botoesMapa").innerHTML =
       (dados.origem ? '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + maps(dados.origem) + '">Mapa da retirada</a>' : "") +
       (dados.destino ? '<a class="btn btn-dark" target="_blank" rel="noopener" href="' + maps(dados.destino) + '">Mapa da entrega</a>' : "");
@@ -547,6 +594,7 @@ opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 32px 
           var etapas = Object.assign({}, dados.etapas || {}, mudancas.etapas || {});
           var corpo = { etapa: etapaAcomp, etapas: etapas, atualizadoEm: agora };
           if(mudancas.ocorrencias) corpo.ocorrencias = mudancas.ocorrencias;
+          if(mudancas.paradas) corpo.paradas = mudancas.paradas;
           if(mudancas.retirada && mudancas.retirada.em) corpo.retiradaEm = mudancas.retirada.em;
           if(mudancas.entrega && mudancas.entrega.em){
             corpo.entregueEm = mudancas.entrega.em;
