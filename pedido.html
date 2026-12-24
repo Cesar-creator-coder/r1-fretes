@@ -237,8 +237,16 @@ function textoMaps(origem, destino){
   if(String(origem || "").trim() && String(destino || "").trim()) linhas.push("Rota completa: " + m.rota);
   return linhas.join("\n");
 }
-function botoesMapsHTML(origem, destino){
+function botoesMapsHTML(origem, destino, paradas){
   var m = mapsLinks(origem, destino), b = [];
+  var ps = (paradas || []).filter(function(p){ return p && p.endereco; });
+  if(ps.length >= 2){
+    var meio = ps.slice(1, -1).map(function(p){ return encodeURIComponent(p.endereco); }).join("%7C");
+    m.rota = "https://www.google.com/maps/dir/?api=1&origin=" +
+      encodeURIComponent(ps[0].endereco) + "&destination=" +
+      encodeURIComponent(ps[ps.length - 1].endereco) +
+      (meio ? "&waypoints=" + meio : "") + "&travelmode=driving";
+  }
   if(String(origem || "").trim())
     b.push('<a href="' + m.origem + '" target="_blank" rel="noopener">Retirada no mapa</a>');
   if(String(destino || "").trim())
@@ -330,7 +338,14 @@ function renderAcomp(dados, pedidoLocal){
     transp +
     (dados.recebidoPor && entregue ? "<p><b>Recebido por:</b> " + esc(dados.recebidoPor) + "</p>" : "") +
     (dados.atualizadoEm ? "<p><b>Última atualização:</b> " + fmtDataHora(dados.atualizadoEm) + "</p>" : "") +
-    botoesMapsHTML(origem, destino);
+    ((dados.paradas && dados.paradas.length >= 2)
+      ? "<p><b>Itinerário:</b><br>" + dados.paradas.map(function(p, i){
+          var rot = {coleta:"Coleta", parada:"Parada", entrega:"Entrega"}[p.tipo] || "Parada";
+          return (i + 1) + ". " + rot + ": " + esc(p.endereco) +
+            (p.feitoEm ? " · ✓ feito " + fmtDataHora(p.feitoEm) : "");
+        }).join("<br>") + "</p>"
+      : "") +
+    botoesMapsHTML(origem, destino, dados.paradas);
   $("acomp-codigo").textContent = "Código: " + acompCodigoAtual;
   if(dados.whatsapp) $("acomp-whats").href = "https://wa.me/" + String(dados.whatsapp).replace(/\D/g,"");
 }
