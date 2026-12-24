@@ -1,4 +1,4 @@
-const CACHE = "r1-fretes-v34-sem-primeira-vez";
+const CACHE = "r1-fretes-v38-salvar-some";
 const ASSETS = ["./", "./index.html", "./rastreio.html", "./executor.html", "./pedido.html", "./manifest.webmanifest", "./pedido.webmanifest", "./logo-r1.png", "./moto-hero.webp", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
