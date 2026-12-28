@@ -441,14 +441,14 @@ function medalhaParada(tipo, numero, estado){
         try{
           speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(frase);
-          u.lang = "pt-BR"; u.rate = 0.98; u.pitch = 0.6; u.volume = 1;
+          u.lang = "pt-BR"; u.rate = 1.18; u.pitch = 0.75; u.volume = 1; /* v50: voz agitada, grave sem bonequinho */
           var vozes = speechSynthesis.getVoices() || [];
           var ptBR = vozes.filter(function(x){ return /^pt[-_]BR/i.test(x.lang||""); });
           var v = ptBR.filter(function(x){ return /male|masculin|antonio|daniel|felipe|ricardo|thiago/i.test(x.name||""); })[0] ||
                   ptBR[0] || vozes.filter(function(x){ return /^pt/i.test(x.lang||""); })[0];
           if(v) u.voice = v;
           u.onend = function(){ beepRadioMarcha(); };
-          setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 330);
+          setTimeout(function(){ try{ speechSynthesis.speak(u); }catch(e){} }, 220);
         }catch(e){}
       }
       function fraseMarchaGirando(endereco){
@@ -462,10 +462,18 @@ function medalhaParada(tipo, numero, estado){
         ];
         return aberturas[giro % aberturas.length] + endereco;
       }
-      function falarProxima(lista){
+      function falarProxima(lista, idxFeita){
         if(!vozLigada()) return;
+        /* v50: fala a rua seguinte na sequencia depois da que foi
+           clicada (coleta -> parada 1 -> parada 2 -> entrega).
+           Antes procurava a primeira sem feitoEm e, como a coleta
+           nunca era marcada, repetia sempre o endereco da retirada. */
         var prox = -1;
-        lista.forEach(function(p,i){ if(prox < 0 && !p.feitoEm) prox = i; });
+        if(typeof idxFeita === "number" && idxFeita >= 0){
+          if(idxFeita + 1 < lista.length) prox = idxFeita + 1;
+        } else {
+          lista.forEach(function(p,i){ if(prox < 0 && !p.feitoEm) prox = i; });
+        }
         var frase = prox < 0 ? "Já deu certo, já terminou! Serviço concluído com sucesso!"
           : fraseMarchaGirando(lista[prox].endereco);
         falarFraseMarcha(frase);
@@ -489,7 +497,7 @@ function medalhaParada(tipo, numero, estado){
           '<span class="pe-txt"><b>' + (rotulos[p.tipo] || "Parada") + ":</b> " + seguro(p.endereco) +
           (p.feitoEm ? "<br><small>Feito · " + fmtDataHora(p.feitoEm) + "</small>"
             : (i === proxima ? "<br><small>Você está aqui</small>" : "")) + "</span></div>" +
-          (!feita && p.tipo === "parada"
+          (!feita /* v50: coleta e entrega tambem tem Marcha, mesmo botao */
             ? '<button class="btn ' + (i === proxima ? "btn-green" : "btn-dark") +
               '" type="button" data-parada-feita="' + i + '" aria-label="Marcar parada ' + (i + 1) + ' como feita e marchar pra próxima">' + ICONES_PARADA.motinha + "Marcha pra próxima</button>"
             : "");
@@ -506,15 +514,17 @@ function medalhaParada(tipo, numero, estado){
           if(vozLigada()) prepararAudioMarcha();
           var idx = Number(this.getAttribute("data-parada-feita"));
           var agora = new Date().toISOString();
-          var novas = (dados.paradas || []).map(function(p, i){
+          var novas = ps.map(function(p, i){ /* v50: indice igual ao da lista na tela */
             return {endereco: p.endereco, tipo: p.tipo,
               feitoEm: i === idx ? agora : (p.feitoEm || ""),
               valor: p.valor == null ? null : Number(p.valor),
               ponto: Array.isArray(p.ponto) ? p.ponto : null};
           });
+          /* v50: voz na hora do toque, falando a proxima rua da
+             sequencia; nao espera a gravacao online voltar. */
+          falarProxima(novas, idx);
           gravar({paradas: novas, atualizadoEm: agora}, dados.etapa || "recebido", function(){
             aviso("Marcha pra próxima, motoca! Parada marcada como feita. O cliente já vê no link dele.");
-            falarProxima(novas);
             buscar();
           });
         });
