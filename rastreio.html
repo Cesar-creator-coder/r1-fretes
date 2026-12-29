@@ -215,25 +215,68 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
     $("invalido").classList.remove("oculto");
   }
 
-  function geocodificar(lugar){
-    return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(lugar))
+  function geocodificarUma(consulta){
+    return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=" + encodeURIComponent(consulta))
       .then(function(r){ return r.json(); })
       .then(function(lista){
-        if(!lista || !lista.length) throw new Error("sem resultado");
+        if(!lista || !lista.length) return null;
         return [parseFloat(lista[0].lat), parseFloat(lista[0].lon)];
-      });
+      }).catch(function(){ return null; });
+  }
+  function geocodificar(lugar){
+    /* v50: tolerante igual ao aplicativo (de/da, sem numero) */
+    var base = String(lugar || "").trim()
+      .replace(/[, ]\s*([A-Za-zÀ-ÿ' ]+?)\s*(?:[-/]\s*|,\s*|\s+)([A-Z]{2})\s*$/, ", $1, $2, Brasil")
+      .replace(/\s*-\s*([A-Z]{2})\s*$/, ", $1, Brasil");
+    if(!/brasil\s*$/i.test(base)) base += /[, ]assis\s*$/i.test(base) ? ", SP, Brasil" : ", Brasil";
+    var semNumero = base.replace(/,\s*\d+[A-Za-z]?\b/g, "");
+    function trocaEI(v){ return v.replace(/([A-Za-zÀ-ÿ]{3,})([ei])(?=,)/, function(m, n, l){
+      return n + (l.toLowerCase() === "e" ? "i" : "e"); }); }
+    var tentativas = [base, semNumero];
+    [base, semNumero].forEach(function(v){
+      if(v.indexOf(" de ") >= 0) tentativas.push(v.replace(" de ", " da "));
+      if(v.indexOf(" da ") >= 0) tentativas.push(v.replace(" da ", " de "));
+      tentativas.push(trocaEI(v));
+    });
+    var semTipo = semNumero.replace(/^(Rua|R\.|Av\.?|Avenida|Estrada|Rodovia)\s+/i, "");
+    tentativas.push(semTipo, trocaEI(semTipo));
+    tentativas = tentativas.filter(function(v, i){ return v && tentativas.indexOf(v) === i; });
+    var fila = Promise.resolve(null);
+    tentativas.forEach(function(t){
+      fila = fila.then(function(achou){ return achou || geocodificarUma(t); });
+    });
+    return fila.then(function(achou){
+      if(!achou) throw new Error("sem resultado");
+      return achou;
+    });
   }
 
-  function desenharMapa(origem, destino){
-    var chave = origem + "|" + destino;
+  function desenharMapa(origem, destino, paradas){
+    /* v50: com paradas anotadas, a rota passa por TODAS elas na
+       ordem, nao so origem -> destino */
+    var ps = (paradas || []).filter(function(p){ return p && p.endereco; });
+    var enderecos = ps.length >= 2 ? ps.map(function(p){ return p.endereco; }) : [origem, destino];
+    var rotulosMapa = {coleta:"Coleta", parada:"Parada", entrega:"Entrega"};
+    var chave = enderecos.join("|");
     if(mapaPronto && chave === rotaChave) return;
     rotaChave = chave;
     if(typeof L === "undefined"){
       $("mapa-fallback").textContent = "Rota de " + origem + " até " + destino + ".";
       return;
     }
-    Promise.all([geocodificar(origem), geocodificar(destino)]).then(function(pontos){
-      var a = pontos[0], b = pontos[1];
+    Promise.all(enderecos.map(function(end, i){
+      var p = ps[i];
+      if(p && Array.isArray(p.ponto) && p.ponto.length === 2 && isFinite(p.ponto[0]) && isFinite(p.ponto[1]))
+        return Promise.resolve([Number(p.ponto[1]), Number(p.ponto[0])]);
+      return geocodificar(end).catch(function(){ return null; });
+    })).then(function(todos){
+      /* v50: um endereco que nao acha nao apaga a rota dos outros */
+      var pontos = [], enderecosAchados = [], indicesAchados = [];
+      todos.forEach(function(pt, i){
+        if(pt){ pontos.push(pt); enderecosAchados.push(enderecos[i]); indicesAchados.push(i); }
+      });
+      if(!pontos.length) throw new Error("nenhum ponto");
+      var a = pontos[0], b = pontos[pontos.length - 1];
       if(!mapaPronto){
         $("mapa").innerHTML = "";
         window._mapaRastreio = L.map("mapa", {scrollWheelZoom:false});
@@ -245,10 +288,16 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
       var mapa = window._mapaRastreio;
       if(window._camadaRota) mapa.removeLayer(window._camadaRota);
       window._camadaRota = L.layerGroup().addTo(mapa);
-      L.marker(a).addTo(window._camadaRota).bindPopup("Coleta: " + origem);
-      L.marker(b).addTo(window._camadaRota).bindPopup("Entrega: " + destino);
+      pontos.forEach(function(pt, j){
+        var i = indicesAchados[j];
+        var rotulo = ps.length >= 2 ? ((i + 1) + ". " + (rotulosMapa[ps[i].tipo] || "Parada"))
+          : (i === 0 ? "Coleta" : "Entrega");
+        L.marker(pt).addTo(window._camadaRota).bindPopup(rotulo + ": " + enderecosAchados[j]);
+      });
+      if(pontos.length < 2){ mapa.fitBounds(pontos, {padding:[28,28]}); return; }
       var url = "https://router.project-osrm.org/route/v1/driving/" +
-        a[1] + "," + a[0] + ";" + b[1] + "," + b[0] + "?overview=full&geometries=geojson";
+        pontos.map(function(pt){ return pt[1] + "," + pt[0]; }).join(";") +
+        "?overview=full&geometries=geojson";
       return fetch(url).then(function(r){ return r.json(); }).then(function(res){
         var coords = res && res.routes && res.routes[0] && res.routes[0].geometry.coordinates;
         if(coords){
@@ -256,12 +305,14 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 34px}
           L.polyline(linha, {color:"#1faa59", weight:5, opacity:.95}).addTo(window._camadaRota);
           mapa.fitBounds(L.latLngBounds(linha), {padding:[28,28]});
         } else {
-          L.polyline([a,b], {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
-          mapa.fitBounds([a,b], {padding:[28,28]});
+          L.polyline(pontos, {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
+          mapa.fitBounds(pontos, {padding:[28,28]});
         }
+        setTimeout(function(){ mapa.invalidateSize(); }, 350);
       }).catch(function(){
-        L.polyline([a,b], {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
-        mapa.fitBounds([a,b], {padding:[28,28]});
+        L.polyline(pontos, {color:"#1faa59", weight:5, dashArray:"8 8"}).addTo(window._camadaRota);
+        mapa.fitBounds(pontos, {padding:[28,28]});
+        setTimeout(function(){ mapa.invalidateSize(); }, 350);
       });
     }).catch(function(){
       if(!mapaPronto) $("mapa-fallback").textContent = "Rota de " + origem + " até " + destino + ". O mapa não carregou agora, mas as etapas abaixo estão atualizadas.";
@@ -385,7 +436,7 @@ function medalhaParada(tipo, numero, estado){
       }).join("");
     } else $("ocorrencia-alerta").classList.add("oculto");
     if(dados.whatsapp) $("btn-whats").href = "https://wa.me/" + String(dados.whatsapp).replace(/\D/g,"");
-    if(dados.origem && dados.destino) desenharMapa(dados.origem, dados.destino);
+    if(dados.origem && dados.destino) desenharMapa(dados.origem, dados.destino, dados.paradas);
     else $("mapa-fallback").textContent = "Rota a confirmar.";
   }
 
