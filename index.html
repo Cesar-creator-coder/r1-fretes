@@ -332,21 +332,26 @@ nav#tabbar button.active{color:#fff;background:#342027}
 .weather-actions button{background:#e11d2e;color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:900;cursor:pointer;min-height:44px}
 .weather-actions button.secondary{background:#1c1c1c;border:1px solid #3a3a3a}
 .weather-source{color:#888;font-size:11px;text-align:center;margin-top:10px}
-@media(max-width:380px){.weather-clock{font-size:34px}.weather-temp{font-size:52px}.weather-icon{width:76px;height:76px;flex-basis:76px}.weather-actions{flex-wrap:wrap}.weather-actions input{flex-basis:100%}}
+@media(max-width:380px){.weather-clock{font-size:34px}.weather-temp{font-size:52px}.weather-icon{width:76px;height:76px;flex-basis:76px}.weather-actions{flex-wrap:wrap}.weather-actions input{flex-basis:100%}.weather-fx{top:96px}.weather-fx .wx-sun{width:72px;height:72px}.weather-city{min-width:0}}
 
 
 
 .weather-card>*{position:relative;z-index:1}
-.weather-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.weather-fx{position:absolute;left:0;right:0;top:108px;bottom:0;z-index:0;pointer-events:none;overflow:hidden}
 .weather-fx .wx-drop{position:absolute;top:-24px;width:2px;height:20px;border-radius:2px;background:linear-gradient(#7dd3fc,transparent);animation:wxFall .75s linear infinite}
 @keyframes wxFall{to{transform:translateY(560px)}}
-.weather-fx .wx-sun{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fde68a 0 32%,#f59e0b55 55%,transparent 72%);animation:wxPulse 4s ease-in-out infinite}
+.weather-fx .wx-sun{position:absolute;right:10px;top:4px;width:88px;height:88px;border-radius:50%;opacity:.58;background:radial-gradient(circle,#fde68a 0 30%,rgba(245,158,11,.28) 55%,transparent 72%);animation:wxPulse 4s ease-in-out infinite}
+.weather-fx .wx-moon{position:absolute;right:24px;top:8px;width:54px;height:54px;border-radius:50%;opacity:.5;box-shadow:14px 6px 0 0 #e5e7eb;transform:rotate(-18deg)}
 @keyframes wxPulse{50%{transform:scale(1.12);opacity:.85}}
-.weather-fx .wx-cloud{position:absolute;top:18px;width:150px;height:46px;border-radius:999px;background:#ffffff22;filter:blur(2px);animation:wxDrift 9s ease-in-out infinite alternate}
+.weather-fx .wx-cloud{position:absolute;top:10px;width:128px;height:40px;border-radius:999px;background:rgba(255,255,255,.13);filter:blur(2px);animation:wxDrift 9s ease-in-out infinite alternate}
 @keyframes wxDrift{from{left:-40px}to{left:55%}}
 .weather-fx .wx-flash{position:absolute;inset:0;background:#fef9c3;opacity:0;animation:wxFlash 3.4s infinite}
-@keyframes wxFlash{0%,88%,100%{opacity:0}90%,94%{opacity:.28}}
+@keyframes wxFlash{0%,88%,100%{opacity:0}90%,94%{opacity:.13}}
 .weather-alert.temporal{background:#7f1d1d;border:2px solid #ef4444;color:#fff;animation:wxAlert 1.6s infinite}
+.weather-alert,.weather-watch{overflow-wrap:anywhere}
+#wWatch{display:grid;gap:6px;margin-top:7px;line-height:1.4}
+.weather-watch-line{background:rgba(255,255,255,.06);border-radius:10px;padding:7px 9px}
+@media(max-width:380px){.weather-alert,.weather-watch{font-size:12.5px}.weather-watch label{margin-right:6px}}
 @keyframes wxAlert{50%{box-shadow:0 0 0 6px #ef444433}}
 .weather-watch{margin-top:10px;background:#0d0d0dcc;border:1px solid #333;border-radius:14px;padding:10px 12px;font-size:13px}
 .weather-watch.temporal{background:#7f1d1d;border-color:#ef4444;color:#fff}
@@ -679,7 +684,7 @@ details.grupo-motoca[open]{padding-bottom:4px}
         <div class="weather-metric"><small>Umidade</small><b id="wHum">--%</b></div>
       </div>
       <div class="weather-hours" id="wHours"></div>
-      <div class="weather-alert"><b>Atenção na rua:</b> <span id="wAlert">conferindo a previsão das próximas horas.</span></div>
+      <div class="weather-alert"><b id="wAlertTitle">Atenção na rua:</b> <span id="wAlert">conferindo a previsão das próximas horas.</span></div>
       <div class="weather-watch" id="wWatchBox"><b>Regiões vigiadas</b><div><label><input type="checkbox" id="wWatchAssis" checked> Assis-SP</label><label><input type="checkbox" id="wWatchDestino" checked> Destino</label><label><input type="checkbox" id="wWatchParana" checked> Paraná</label> <button type="button" id="wNotify">Ativar avisos</button></div><div id="wWatch">Conferindo temporal nas regiões vigiadas...</div></div>
       <div class="weather-actions">
         <input id="wCityInput" type="text" placeholder="Buscar cidade do destino" autocomplete="off">
@@ -687,7 +692,7 @@ details.grupo-motoca[open]{padding-bottom:4px}
         <button id="wLocate" type="button" class="secondary">Minha localização</button>
         <button id="wRefresh" type="button" class="secondary">Atualizar</button>
       </div>
-      <div class="weather-source">Tempo gratuito em tempo real (Open-Meteo) · atualiza a cada 15 minutos · alerta pela previsão, confira também avisos oficiais</div>
+      <div class="weather-source">Tempo gratuito em tempo real (Open-Meteo) · atualiza a cada 15 minutos · alerta mostra dia e validade e sai sozinho ao expirar · confira também avisos oficiais</div>
     </div>
 
     <button class="cta-novo" data-go="orcamento">
@@ -5275,7 +5280,7 @@ function calcularOrcamento(){
       ". Vale o maior entre a porcentagem e o mínimo de " + dinheiro(chuvaMinimo) + ", então o adicional é " + dinheiro(adicionalChuva) + ". Pedágio não entra nessa conta.";
   try{
     var tempoSalvo = JSON.parse(localStorage.getItem("r1_tempo_ultimo") || "null");
-    if(tempoSalvo && ((tempoSalvo.codigo >= 51 && tempoSalvo.codigo <= 67) || (tempoSalvo.codigo >= 80 && tempoSalvo.codigo <= 99) || tempoSalvo.chuva >= 60)){
+    if(tempoSalvo && tempoSalvo.atualizadoEpoch && Date.now()-tempoSalvo.atualizadoEpoch<60*60*1000 && ((tempoSalvo.codigo >= 51 && tempoSalvo.codigo <= 67) || (tempoSalvo.codigo >= 80 && tempoSalvo.codigo <= 99) || tempoSalvo.chuva >= 60)){
       $("qChuvaDica").textContent = "O tempo agora indica chuva em " + (tempoSalvo.nome || "sua região") + ". Se quiser, escolha chuva leve ou forte abaixo. Nada é ligado automaticamente.";
     }
   }catch(e){}
@@ -7745,6 +7750,61 @@ if ("serviceWorker" in navigator) {
   var $w=function(id){return document.getElementById(id)};
   if(!$w("weatherCard")) return;
   var codigos={0:"Céu limpo",1:"Quase limpo",2:"Parcialmente nublado",3:"Nublado",45:"Neblina",48:"Neblina",51:"Garoa leve",53:"Garoa",55:"Garoa forte",56:"Garoa gelada",57:"Garoa gelada",61:"Chuva leve",63:"Chuva",65:"Chuva forte",66:"Chuva gelada",67:"Chuva gelada",71:"Neve leve",73:"Neve",75:"Neve forte",77:"Neve",80:"Pancadas de chuva",81:"Pancadas de chuva",82:"Pancadas fortes",85:"Pancadas de neve",86:"Pancadas de neve",95:"Tempestade",96:"Tempestade com granizo",99:"Tempestade com granizo"};
+
+  /* ALERTA-VALIDADE-INICIO */
+  function tempoParseApi(txt,offsetSeg){
+    var m=String(txt||"").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/); if(!m) return NaN;
+    return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-(Number(offsetSeg)||0)*1000;
+  }
+  function tempoNivel(p,limiarChuva){
+    if(!p) return 0;
+    if(Number(p.codigo)>=95 || Number(p.rajada)>=60) return 2;
+    if([65,67,82].indexOf(Number(p.codigo))>=0 || Number(p.chuva)>=(limiarChuva||80) || Number(p.vento)>=50) return 1;
+    return 0;
+  }
+  function tempoDetectarEvento(pontos,agora,horizonteMs,limiarChuva){
+    var lista=(pontos||[]).filter(function(p){return p&&isFinite(p.inicio)&&isFinite(p.fim)&&p.fim>p.inicio}).slice().sort(function(a,b){return a.inicio-b.inicio});
+    for(var i=0;i<lista.length;i++){
+      var p=lista[i], nivel=tempoNivel(p,limiarChuva);
+      if(!nivel || p.fim<=agora) continue;
+      if(p.inicio>=agora+horizonteMs) break;
+      var inicio=p.inicio, fim=p.fim, nivelMax=nivel;
+      for(var j=i+1;j<lista.length;j++){
+        var q=lista[j], nq=tempoNivel(q,limiarChuva);
+        if(!nq || q.inicio>fim+60000) break;
+        fim=Math.max(fim,q.fim); nivelMax=Math.max(nivelMax,nq);
+      }
+      if(fim<=agora) return null;
+      return {inicio:inicio,fim:fim,nivel:nivelMax,agora:inicio<=agora};
+    }
+    return null;
+  }
+  function tempoPartes(epoch,tz){
+    try{
+      var o={}; new Intl.DateTimeFormat("pt-BR",{timeZone:tz||"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"}).formatToParts(new Date(epoch)).forEach(function(x){o[x.type]=x.value});
+      return o;
+    }catch(e){ return tempoPartes(epoch,"America/Sao_Paulo"); }
+  }
+  function tempoFmtHora(epoch,tz){var p=tempoPartes(epoch,tz);return p.hour+":"+p.minute;}
+  function tempoFmtDia(epoch,tz,agora){
+    var p=tempoPartes(epoch,tz), a=tempoPartes(agora,tz);
+    var base=Date.UTC(+a.year,+a.month-1,+a.day), alvo=Date.UTC(+p.year,+p.month-1,+p.day);
+    var dif=Math.round((alvo-base)/86400000);
+    var rotulo=dif===0?"hoje":dif===1?"amanhã":dif===-1?"ontem":"";
+    return (rotulo?rotulo+" (":"")+String(p.weekday||"").replace(".","")+", "+p.day+"/"+p.month+(rotulo?")":"");
+  }
+  function tempoFmtPeriodo(ev,tz,agora){
+    var ini=tempoFmtDia(ev.inicio,tz,agora)+", das "+tempoFmtHora(ev.inicio,tz);
+    var pi=tempoPartes(ev.inicio,tz), pf=tempoPartes(ev.fim,tz);
+    var mesmoDia=pi.year===pf.year&&pi.month===pf.month&&pi.day===pf.day;
+    return ini+" às "+(mesmoDia?"":tempoFmtDia(ev.fim,tz,agora)+", ")+tempoFmtHora(ev.fim,tz);
+  }
+  function tempoFmtAtualizado(epoch){
+    if(!epoch) return "sem horário de atualização";
+    var p=tempoPartes(epoch,"America/Sao_Paulo");
+    return "atualizado "+p.day+"/"+p.month+" às "+p.hour+":"+p.minute;
+  }
+  /* ALERTA-VALIDADE-FIM */
   function icone(codigo,isDay){
     var sol='<circle cx="34" cy="30" r="16" fill="#ffc928"/>';
     var lua='<path d="M42 12a20 20 0 1 0 14 30A24 24 0 0 1 42 12Z" fill="#f4f6f8"/>';
@@ -7752,8 +7812,8 @@ if ("serviceWorker" in navigator) {
     var chuva='<path d="M35 76l-4 10M52 76l-4 10M69 76l-4 10" stroke="#39a7ff" stroke-width="5" stroke-linecap="round"/>';
     var raio='<path d="M52 68 42 86h10l-5 12 18-22H54l7-8Z" fill="#ffc928"/>';
     var corpo="";
-    if(codigo===0||codigo===1) corpo=(isDay?sol:lua)+(codigo===1?nuvem:"");
-    else if(codigo===2) corpo=(isDay?sol:lua)+nuvem;
+    if(codigo===0) corpo=isDay?sol:lua;
+    else if(codigo===1||codigo===2) corpo=nuvem;
     else if(codigo>=95) corpo=nuvem+raio;
     else if((codigo>=51&&codigo<=67)||(codigo>=80&&codigo<=82)) corpo=nuvem+chuva;
     else corpo=nuvem;
@@ -7773,6 +7833,7 @@ if ("serviceWorker" in navigator) {
     if(salvo&&salvo.lat&&salvo.lon&&salvo.nome) localAtual=salvo;
   }catch(e){}
   function salvarLocal(){ try{localStorage.setItem("r1_tempo_local",JSON.stringify(localAtual))}catch(e){} }
+  var timerAlertaPrincipal=null;
   function mostrar(dados){
     $w("wCity").textContent=dados.nome;
     $w("wTemp").textContent=Math.round(dados.temp)+"°";
@@ -7788,40 +7849,66 @@ if ("serviceWorker" in navigator) {
     });
     $w("wHours").innerHTML=html;
     var maiorChuva=Math.max.apply(null,(dados.horas||[{chuva:dados.chuva||0}]).map(function(h){return h.chuva||0}));
-    $w("wAlert").textContent=dados.codigo>=95?"tempestade na região. Evita sair agora se der, e redobra o cuidado na rua.":
-      maiorChuva>=60?"chance alta de chuva nas próximas horas. Leva a capa e cuidado com pista molhada.":
-      maiorChuva>=30?"pode chover nas próximas horas. Leva a capa por segurança.":
-      "sem chuva forte prevista nas próximas horas. Boa rua!";
-    var fx=$w("wFx"); if(fx){ var cod=dados.codigo; if(cod>=95){fx.innerHTML='<div class="wx-cloud"></div><div class="wx-flash"></div>'+gotas(26);}else if((cod>=51&&cod<=67)||(cod>=80&&cod<=82)){fx.innerHTML='<div class="wx-cloud"></div>'+gotas(22);}else if(cod===0||cod===1){fx.innerHTML='<div class="wx-sun"></div>';}else{fx.innerHTML='<div class="wx-cloud"></div>';} }
-    var alertaBox=document.querySelector(".weather-alert"); if(alertaBox) alertaBox.classList.toggle("temporal",dados.codigo>=95||maiorChuva>=80||dados.vento>=50);
-    $w("wUpdated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    var agoraMs=Date.now();
+    var desatualizado=!dados.atualizadoEpoch || agoraMs-dados.atualizadoEpoch>20*60*1000;
+    var evento=desatualizado?null:tempoDetectarEvento(dados.pontosAlerta||[],agoraMs,4*60*60*1000,80);
+    var alertaBox=document.querySelector(".weather-alert");
+    var titulo=$w("wAlertTitle");
+    if(timerAlertaPrincipal){clearTimeout(timerAlertaPrincipal);timerAlertaPrincipal=null;}
+    if(evento){
+      var nomeEvento=evento.nivel>=2?"TEMPORAL":"CHUVA FORTE";
+      if(titulo) titulo.textContent="ALERTA DE "+nomeEvento+" — "+(evento.agora?"AGORA":"PREVISÃO")+":";
+      $w("wAlert").textContent=dados.nome+" · "+tempoFmtPeriodo(evento,dados.timezone,agoraMs)+" (hora local) · "+tempoFmtAtualizado(dados.atualizadoEpoch)+". "+(evento.agora?"Evita sair agora se der e redobra o cuidado na rua.":"É previsão para esse horário, não é o tempo deste momento; se a previsão mudar, o alerta sai na próxima atualização.");
+      timerAlertaPrincipal=setTimeout(function(){
+        if(alertaBox) alertaBox.classList.remove("temporal");
+        if(titulo) titulo.textContent="Atenção na rua:";
+        $w("wAlert").textContent="alerta anterior encerrado às "+tempoFmtHora(evento.fim,dados.timezone)+". Conferindo a previsão nova...";
+        atualizarTempo();
+      },Math.max(1000,Math.min(evento.fim-agoraMs+1000,2147483647)));
+    }else{
+      if(titulo) titulo.textContent="Atenção na rua:";
+      $w("wAlert").textContent=desatualizado?"sem atualização recente do tempo; nenhum alerta antigo foi mantido na tela.":
+        maiorChuva>=60?"chance alta de chuva em "+dados.nome+" nas próximas 4 horas, sem temporal/chuva forte no critério do alerta · "+tempoFmtAtualizado(dados.atualizadoEpoch)+". Leva a capa e cuidado com pista molhada.":
+        maiorChuva>=30?"pode chover em "+dados.nome+" nas próximas 4 horas · "+tempoFmtAtualizado(dados.atualizadoEpoch)+". Leva a capa por segurança.":
+        "sem temporal/chuva forte em "+dados.nome+" nas próximas 4 horas · "+tempoFmtAtualizado(dados.atualizadoEpoch)+". Boa rua!";
+    }
+    var fx=$w("wFx"); if(fx){ var cod=dados.codigo; if(cod>=95){fx.innerHTML='<div class="wx-cloud"></div><div class="wx-flash"></div>'+gotas(26);}else if((cod>=51&&cod<=67)||(cod>=80&&cod<=82)){fx.innerHTML='<div class="wx-cloud"></div>'+gotas(22);}else if(cod===0&&dados.isDay){fx.innerHTML='<div class="wx-sun"></div>';}else if(cod===0){fx.innerHTML='<div class="wx-moon"></div>';}else{fx.innerHTML='<div class="wx-cloud"></div>';} }
+    if(alertaBox) alertaBox.classList.toggle("temporal",!!evento);
+    $w("wUpdated").textContent=dados.atualizadoEpoch?("Atualizado "+tempoPartes(dados.atualizadoEpoch,"America/Sao_Paulo").day+"/"+tempoPartes(dados.atualizadoEpoch,"America/Sao_Paulo").month+" às "+tempoFmtHora(dados.atualizadoEpoch,"America/Sao_Paulo")):"Sem horário de atualização";
     try{localStorage.setItem("r1_tempo_ultimo",JSON.stringify(dados))}catch(e){}
   }
   function mostrarUltimoSalvo(){
     try{
       var ultimo=JSON.parse(localStorage.getItem("r1_tempo_ultimo")||"null");
-      if(ultimo){ mostrar(ultimo); $w("wUpdated").textContent="Sem conexão · último tempo salvo"; return true; }
+      if(ultimo){ mostrar(ultimo); $w("wUpdated").textContent="Sem conexão · último tempo salvo"+(ultimo.atualizadoEpoch?" de "+tempoFmtHora(ultimo.atualizadoEpoch,"America/Sao_Paulo"):""); return true; }
     }catch(e){}
     return false;
   }
   function buscarOpenMeteo(){
     var url="https://api.open-meteo.com/v1/forecast?latitude="+localAtual.lat+"&longitude="+localAtual.lon+
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m"+
-      "&hourly=temperature_2m,precipitation_probability,weather_code"+
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_gusts_10m"+
+      "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m"+
       "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=2&timezone=auto";
     return fetch(url).then(function(r){ if(!r.ok) throw new Error("tempo"); return r.json(); }).then(function(d){
       if(d.error||!d.current) throw new Error("tempo");
       var idx=d.hourly.time.indexOf(d.current.time.slice(0,13)+":00");
       if(idx<0) idx=0;
-      var horas=[];
+      var horas=[], pontosAlerta=[];
       for(var i=0;i<4;i++){
         var j=idx+i;
         if(d.hourly.time[j]) horas.push({hora:d.hourly.time[j].slice(11,16),temp:d.hourly.temperature_2m[j],chuva:d.hourly.precipitation_probability[j]||0});
       }
+      for(var k=idx;k<Math.min(idx+36,d.hourly.time.length);k++){
+        var ini=tempoParseApi(d.hourly.time[k],d.utc_offset_seconds);
+        pontosAlerta.push({inicio:ini,fim:ini+3600000,codigo:k===idx?Math.max(d.hourly.weather_code[k]||0,d.current.weather_code||0):d.hourly.weather_code[k],
+          chuva:d.hourly.precipitation_probability[k]||0,vento:k===idx?Math.max(d.hourly.wind_speed_10m[k]||0,d.current.wind_speed_10m||0):d.hourly.wind_speed_10m[k],
+          rajada:k===idx?Math.max(d.hourly.wind_gusts_10m[k]||0,d.current.wind_gusts_10m||0):d.hourly.wind_gusts_10m[k]});
+      }
       mostrar({nome:localAtual.nome,temp:d.current.temperature_2m,sensacao:d.current.apparent_temperature,
         cond:codigos[d.current.weather_code]||"Tempo atual",codigo:d.current.weather_code,isDay:d.current.is_day===1,
         chuva:d.hourly.precipitation_probability[idx],vento:d.current.wind_speed_10m,umidade:d.current.relative_humidity_2m,
-        min:d.daily.temperature_2m_min[0],max:d.daily.temperature_2m_max[0],horas:horas});
+        min:d.daily.temperature_2m_min[0],max:d.daily.temperature_2m_max[0],horas:horas,pontosAlerta:pontosAlerta,
+        timezone:d.timezone||"America/Sao_Paulo",atualizadoEpoch:Date.now()});
     });
   }
   function buscarReserva(){
@@ -7829,6 +7916,15 @@ if ("serviceWorker" in navigator) {
     return fetch(url).then(function(r){ if(!r.ok) throw new Error("tempo"); return r.json(); }).then(function(d){
       var c=d.current_condition[0], hoje=d.weather[0];
       var horaAtual=new Date().getHours();
+      var pontosAlerta=[];
+      (d.weather||[]).slice(0,2).forEach(function(dia){
+        (dia.hourly||[]).forEach(function(h){
+          var ini=new Date(dia.date+"T"+String(parseInt(h.time,10)/100).padStart(2,"0")+":00:00").getTime();
+          var wc=parseInt(h.weatherCode,10);
+          pontosAlerta.push({inicio:ini,fim:ini+3*3600000,codigo:[200,386,389,392,395].indexOf(wc)>=0?95:[308,359,314].indexOf(wc)>=0?65:3,
+            chuva:parseInt(h.chanceofrain,10)||0,vento:parseFloat(h.windspeedKmph)||0,rajada:parseFloat(h.WindGustKmph)||0});
+        });
+      });
       var horas=hoje.hourly.filter(function(h){return parseInt(h.time,10)/100>=horaAtual}).slice(0,4).map(function(h){
         var hh=String(parseInt(h.time,10)/100).padStart(2,"0")+":00";
         return {hora:hh,temp:parseFloat(h.tempC),chuva:parseInt(h.chanceofrain,10)||0};
@@ -7837,7 +7933,8 @@ if ("serviceWorker" in navigator) {
       mostrar({nome:localAtual.nome,temp:parseFloat(c.temp_C),sensacao:parseFloat(c.FeelsLikeC),
         cond:"Tempo atual",codigo:parseInt(c.weatherCode,10)===113?0:3,isDay:horaAtual>=6&&horaAtual<18,
         chuva:horas[0].chuva,vento:parseFloat(c.windspeedKmph),umidade:parseFloat(c.humidity),
-        min:parseFloat(hoje.mintempC),max:parseFloat(hoje.maxtempC),horas:horas});
+        min:parseFloat(hoje.mintempC),max:parseFloat(hoje.maxtempC),horas:horas,pontosAlerta:pontosAlerta,
+        timezone:"America/Sao_Paulo",atualizadoEpoch:Date.now()});
     });
   }
   function atualizarTempo(){
@@ -7886,15 +7983,25 @@ if ("serviceWorker" in navigator) {
     var el=$w(par[0]); if(!el) return; el.checked=!!vigia[par[1]];
     el.addEventListener("change",function(){vigia[par[1]]=el.checked;try{localStorage.setItem("r1_tempo_vigia",JSON.stringify(vigia))}catch(e){} vigiar();});
   });
-  var ultimoAviso="";
+  var ultimoAviso="", timerAlertaVigia=null;
   function risco(lat,lon,nome){
-    var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability,weather_code,wind_gusts_10m&forecast_days=1&timezone=auto";
+    var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m&forecast_days=2&timezone=auto";
     return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      if(d.error||!d.current||!d.hourly) throw 0;
       var idx=Math.max(0,d.hourly.time.indexOf(d.current.time.slice(0,13)+":00"));
-      var grave=d.current.weather_code>=95||d.current.wind_gusts_10m>=60, chuva=0;
-      for(var i=idx;i<Math.min(idx+6,d.hourly.time.length);i++){chuva=Math.max(chuva,d.hourly.precipitation_probability[i]||0); if(d.hourly.weather_code[i]>=95||d.hourly.wind_gusts_10m[i]>=60) grave=true;}
-      return {nome:nome,grave:grave||chuva>=85,chuva:chuva};
-    }).catch(function(){return {nome:nome,grave:false,erro:true}});
+      var pontos=[];
+      for(var i=idx;i<Math.min(idx+36,d.hourly.time.length);i++){
+        var ini=tempoParseApi(d.hourly.time[i],d.utc_offset_seconds);
+        pontos.push({inicio:ini,fim:ini+3600000,
+          codigo:i===idx?Math.max(d.hourly.weather_code[i]||0,d.current.weather_code||0):d.hourly.weather_code[i],
+          chuva:d.hourly.precipitation_probability[i]||0,
+          vento:i===idx?Math.max(d.hourly.wind_speed_10m[i]||0,d.current.wind_speed_10m||0):d.hourly.wind_speed_10m[i],
+          rajada:i===idx?Math.max(d.hourly.wind_gusts_10m[i]||0,d.current.wind_gusts_10m||0):d.hourly.wind_gusts_10m[i]});
+      }
+      var agora=Date.now();
+      return {nome:nome,evento:tempoDetectarEvento(pontos,agora,6*60*60*1000,85),
+        timezone:d.timezone||"America/Sao_Paulo",atualizadoEpoch:agora,erro:false};
+    }).catch(function(){return {nome:nome,evento:null,erro:true,atualizadoEpoch:Date.now()}});
   }
   function vigiar(){
     var jobs=[];
@@ -7904,27 +8011,48 @@ if ("serviceWorker" in navigator) {
     var destinoTxt=destinoEl?destinoEl.value.trim():"";
     function fim(){
       Promise.all(jobs).then(function(rs){
-        var graves=rs.filter(function(r){return r.grave});
         var box=$w("wWatchBox"), txt=$w("wWatch"); if(!box||!txt) return;
+        var agora=Date.now();
+        rs.forEach(function(r){ if(r.evento && r.evento.fim<=agora) r.evento=null; });
+        var graves=rs.filter(function(r){return r.evento});
+        var erros=rs.filter(function(r){return r.erro});
         box.classList.toggle("temporal",graves.length>0);
-        var hora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-        if(graves.length){
-          var msg="ALERTA DE TEMPORAL: "+graves.map(function(r){return r.nome}).join(", ")+" · chuva forte/vento/raios nas próximas horas · atualizado "+hora;
-          txt.textContent=msg;
-          if(msg!==ultimoAviso && "Notification" in window && Notification.permission==="granted"){try{new Notification("Silverius R1 · Temporal",{body:msg})}catch(e){}}
-          ultimoAviso=msg;
-        }else{
-          txt.textContent=rs.length?("Sem temporal nas regiões vigiadas agora · atualizado "+hora):"Nenhuma região vigiada ligada.";
-          ultimoAviso="";
+        txt.innerHTML="";
+        function linha(texto){
+          var div=document.createElement("div"); div.className="weather-watch-line"; div.textContent=texto; txt.appendChild(div);
         }
+        graves.forEach(function(r){
+          linha("ALERTA DE "+(r.evento.nivel>=2?"TEMPORAL":"CHUVA FORTE")+" — "+(r.evento.agora?"AGORA":"PREVISÃO")+" em "+r.nome+": "+
+            tempoFmtPeriodo(r.evento,r.timezone,agora)+" (hora local) · "+tempoFmtAtualizado(r.atualizadoEpoch)+
+            (r.evento.agora?".":" · ainda não está acontecendo; vale só para esse horário."));
+        });
+        erros.forEach(function(r){ linha(r.nome+": não consegui atualizar agora; alerta anterior removido até a nova conferência."); });
+        if(!graves.length && rs.length && !erros.length)
+          linha("Sem temporal/chuva forte nas regiões vigiadas nas próximas 6 horas · "+tempoFmtAtualizado(agora)+".");
+        if(!rs.length) linha("Nenhuma região vigiada ligada.");
+        if(timerAlertaVigia){clearTimeout(timerAlertaVigia);timerAlertaVigia=null;}
+        if(graves.length){
+          var chave=graves.map(function(r){return r.nome+"|"+r.evento.nivel+"|"+r.evento.inicio+"|"+r.evento.fim}).join(";");
+          if(chave!==ultimoAviso && "Notification" in window && Notification.permission==="granted"){
+            try{new Notification("Silverius R1 · Alerta do tempo",{body:txt.textContent})}catch(e){}
+          }
+          ultimoAviso=chave;
+          var proximoFim=Math.min.apply(null,graves.map(function(r){return r.evento.fim}));
+          timerAlertaVigia=setTimeout(function(){
+            box.classList.remove("temporal"); ultimoAviso="";
+            txt.innerHTML=""; linha("Alerta anterior encerrado. Conferindo a previsão nova...");
+            vigiar();
+          },Math.max(1000,Math.min(proximoFim-agora+1000,2147483647)));
+        }else ultimoAviso="";
       }).catch(function(){});
     }
     if(vigia.destino && destinoTxt){
       fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(destinoTxt.split("-")[0].trim())+"&count=1&language=pt&format=json")
       .then(function(r){return r.json()}).then(function(d){
         var p=(d.results||[])[0];
-        if(p) jobs.push(risco(p.latitude,p.longitude,"Destino: "+p.name));
-      }).catch(function(){}).then(fim);
+        if(p) jobs.push(risco(p.latitude,p.longitude,"Destino: "+p.name+(p.admin1?" - "+p.admin1:"")));
+        else jobs.push(Promise.resolve({nome:"Destino",evento:null,erro:true,atualizadoEpoch:Date.now()}));
+      }).catch(function(){jobs.push(Promise.resolve({nome:"Destino",evento:null,erro:true,atualizadoEpoch:Date.now()}));}).then(fim);
     }else fim();
   }
   var btnN=$w("wNotify");
@@ -7936,7 +8064,7 @@ if ("serviceWorker" in navigator) {
   if(qd){var tDest; qd.addEventListener("change",vigiar); qd.addEventListener("input",function(){clearTimeout(tDest);tDest=setTimeout(vigiar,1500);});}
   vigiar(); setInterval(vigiar,15*60*1000);
 
-  document.addEventListener("visibilitychange",function(){ if(!document.hidden) atualizarTempo(); });
+  document.addEventListener("visibilitychange",function(){ if(!document.hidden){atualizarTempo();vigiar();} });
 })();
 </script>
 
