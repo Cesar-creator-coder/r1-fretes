@@ -305,7 +305,7 @@ nav#tabbar button.active{color:#fff;background:#342027}
 }
 
 /* ===== Tempo real / relógio ===== */
-.weather-card{background:linear-gradient(145deg,#171717,#0a0a0a);border:1px solid #333;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
+.weather-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#171717,#0a0a0a);border:1px solid #333;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#fff}
 .weather-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1px solid #2b2b2b;padding-bottom:12px;margin-bottom:14px}
 .weather-clock{font-size:40px;line-height:1;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums}
 .weather-date{color:#d6d6d6;font-size:13px;margin-top:6px;text-transform:capitalize}
@@ -335,6 +335,24 @@ nav#tabbar button.active{color:#fff;background:#342027}
 @media(max-width:380px){.weather-clock{font-size:34px}.weather-temp{font-size:52px}.weather-icon{width:76px;height:76px;flex-basis:76px}.weather-actions{flex-wrap:wrap}.weather-actions input{flex-basis:100%}}
 
 
+
+.weather-card>*{position:relative;z-index:1}
+.weather-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.weather-fx .wx-drop{position:absolute;top:-24px;width:2px;height:20px;border-radius:2px;background:linear-gradient(#7dd3fc,transparent);animation:wxFall .75s linear infinite}
+@keyframes wxFall{to{transform:translateY(560px)}}
+.weather-fx .wx-sun{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fde68a 0 32%,#f59e0b55 55%,transparent 72%);animation:wxPulse 4s ease-in-out infinite}
+@keyframes wxPulse{50%{transform:scale(1.12);opacity:.85}}
+.weather-fx .wx-cloud{position:absolute;top:18px;width:150px;height:46px;border-radius:999px;background:#ffffff22;filter:blur(2px);animation:wxDrift 9s ease-in-out infinite alternate}
+@keyframes wxDrift{from{left:-40px}to{left:55%}}
+.weather-fx .wx-flash{position:absolute;inset:0;background:#fef9c3;opacity:0;animation:wxFlash 3.4s infinite}
+@keyframes wxFlash{0%,88%,100%{opacity:0}90%,94%{opacity:.28}}
+.weather-alert.temporal{background:#7f1d1d;border:2px solid #ef4444;color:#fff;animation:wxAlert 1.6s infinite}
+@keyframes wxAlert{50%{box-shadow:0 0 0 6px #ef444433}}
+.weather-watch{margin-top:10px;background:#0d0d0dcc;border:1px solid #333;border-radius:14px;padding:10px 12px;font-size:13px}
+.weather-watch.temporal{background:#7f1d1d;border-color:#ef4444;color:#fff}
+.weather-watch label{display:inline-flex;gap:6px;align-items:center;margin:4px 10px 4px 0;min-height:32px}
+.weather-watch button{background:#1c1c1c;color:#fff;border:1px solid #444;border-radius:10px;padding:8px 10px;font-weight:800;min-height:40px}
+@media(prefers-reduced-motion:reduce){.weather-fx *,.weather-alert.temporal{animation:none!important}}
 /* ===== Adicional de chuva opcional ===== */
 .rain-box{background:#101010;border:1px solid #333;border-radius:16px;padding:14px;margin:14px 0}
 .rain-title{font-weight:900;font-size:15px;margin-bottom:4px}
@@ -635,7 +653,7 @@ details.grupo-motoca[open]{padding-bottom:4px}
     <div id="ativosBotao"></div>
     <div id="executadosBotao"></div>
 
-    <div class="weather-card" id="weatherCard">
+    <div class="weather-card" id="weatherCard"><div class="weather-fx" id="wFx" aria-hidden="true"></div>
       <div class="weather-top">
         <div>
           <div class="weather-clock" id="wClock">--:--:--</div>
@@ -662,13 +680,14 @@ details.grupo-motoca[open]{padding-bottom:4px}
       </div>
       <div class="weather-hours" id="wHours"></div>
       <div class="weather-alert"><b>Atenção na rua:</b> <span id="wAlert">conferindo a previsão das próximas horas.</span></div>
+      <div class="weather-watch" id="wWatchBox"><b>Regiões vigiadas</b><div><label><input type="checkbox" id="wWatchAssis" checked> Assis-SP</label><label><input type="checkbox" id="wWatchDestino" checked> Destino</label><label><input type="checkbox" id="wWatchParana" checked> Paraná</label> <button type="button" id="wNotify">Ativar avisos</button></div><div id="wWatch">Conferindo temporal nas regiões vigiadas...</div></div>
       <div class="weather-actions">
         <input id="wCityInput" type="text" placeholder="Buscar cidade do destino" autocomplete="off">
         <button id="wSearch" type="button">Buscar</button>
         <button id="wLocate" type="button" class="secondary">Minha localização</button>
         <button id="wRefresh" type="button" class="secondary">Atualizar</button>
       </div>
-      <div class="weather-source">Tempo gratuito em tempo real · atualiza a cada 15 minutos</div>
+      <div class="weather-source">Tempo gratuito em tempo real (Open-Meteo) · atualiza a cada 15 minutos · alerta pela previsão, confira também avisos oficiais</div>
     </div>
 
     <button class="cta-novo" data-go="orcamento">
@@ -7740,6 +7759,7 @@ if ("serviceWorker" in navigator) {
     else corpo=nuvem;
     return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">'+corpo+'</svg>';
   }
+  function gotas(n){var h="";for(var i=0;i<n;i++){h+='<span class="wx-drop" style="left:'+(i*97%n*4+2)+'%;animation-delay:'+((i%7)*0.11)+'s"></span>';}return h;}
   function relogio(){
     var agora=new Date();
     $w("wClock").textContent=agora.toLocaleTimeString("pt-BR");
@@ -7772,6 +7792,8 @@ if ("serviceWorker" in navigator) {
       maiorChuva>=60?"chance alta de chuva nas próximas horas. Leva a capa e cuidado com pista molhada.":
       maiorChuva>=30?"pode chover nas próximas horas. Leva a capa por segurança.":
       "sem chuva forte prevista nas próximas horas. Boa rua!";
+    var fx=$w("wFx"); if(fx){ var cod=dados.codigo; if(cod>=95){fx.innerHTML='<div class="wx-cloud"></div><div class="wx-flash"></div>'+gotas(26);}else if((cod>=51&&cod<=67)||(cod>=80&&cod<=82)){fx.innerHTML='<div class="wx-cloud"></div>'+gotas(22);}else if(cod===0||cod===1){fx.innerHTML='<div class="wx-sun"></div>';}else{fx.innerHTML='<div class="wx-cloud"></div>';} }
+    var alertaBox=document.querySelector(".weather-alert"); if(alertaBox) alertaBox.classList.toggle("temporal",dados.codigo>=95||maiorChuva>=80||dados.vento>=50);
     $w("wUpdated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
     try{localStorage.setItem("r1_tempo_ultimo",JSON.stringify(dados))}catch(e){}
   }
@@ -7858,6 +7880,62 @@ if ("serviceWorker" in navigator) {
   });
   atualizarTempo();
   setInterval(atualizarTempo,15*60*1000);
+  var vigia={assis:true,destino:true,parana:true};
+  try{var vg=JSON.parse(localStorage.getItem("r1_tempo_vigia")||"null"); if(vg) vigia=vg;}catch(e){}
+  [["wWatchAssis","assis"],["wWatchDestino","destino"],["wWatchParana","parana"]].forEach(function(par){
+    var el=$w(par[0]); if(!el) return; el.checked=!!vigia[par[1]];
+    el.addEventListener("change",function(){vigia[par[1]]=el.checked;try{localStorage.setItem("r1_tempo_vigia",JSON.stringify(vigia))}catch(e){} vigiar();});
+  });
+  var ultimoAviso="";
+  function risco(lat,lon,nome){
+    var url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability,weather_code,wind_gusts_10m&forecast_days=1&timezone=auto";
+    return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      var idx=Math.max(0,d.hourly.time.indexOf(d.current.time.slice(0,13)+":00"));
+      var grave=d.current.weather_code>=95||d.current.wind_gusts_10m>=60, chuva=0;
+      for(var i=idx;i<Math.min(idx+6,d.hourly.time.length);i++){chuva=Math.max(chuva,d.hourly.precipitation_probability[i]||0); if(d.hourly.weather_code[i]>=95||d.hourly.wind_gusts_10m[i]>=60) grave=true;}
+      return {nome:nome,grave:grave||chuva>=85,chuva:chuva};
+    }).catch(function(){return {nome:nome,grave:false,erro:true}});
+  }
+  function vigiar(){
+    var jobs=[];
+    if(vigia.assis) jobs.push(risco(-22.661,-50.412,"Assis-SP"));
+    if(vigia.parana) jobs.push(risco(-25.429,-49.271,"Paraná (Curitiba)"));
+    var destinoEl=document.getElementById("qDestino");
+    var destinoTxt=destinoEl?destinoEl.value.trim():"";
+    function fim(){
+      Promise.all(jobs).then(function(rs){
+        var graves=rs.filter(function(r){return r.grave});
+        var box=$w("wWatchBox"), txt=$w("wWatch"); if(!box||!txt) return;
+        box.classList.toggle("temporal",graves.length>0);
+        var hora=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+        if(graves.length){
+          var msg="ALERTA DE TEMPORAL: "+graves.map(function(r){return r.nome}).join(", ")+" · chuva forte/vento/raios nas próximas horas · atualizado "+hora;
+          txt.textContent=msg;
+          if(msg!==ultimoAviso && "Notification" in window && Notification.permission==="granted"){try{new Notification("Silverius R1 · Temporal",{body:msg})}catch(e){}}
+          ultimoAviso=msg;
+        }else{
+          txt.textContent=rs.length?("Sem temporal nas regiões vigiadas agora · atualizado "+hora):"Nenhuma região vigiada ligada.";
+          ultimoAviso="";
+        }
+      }).catch(function(){});
+    }
+    if(vigia.destino && destinoTxt){
+      fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(destinoTxt.split("-")[0].trim())+"&count=1&language=pt&format=json")
+      .then(function(r){return r.json()}).then(function(d){
+        var p=(d.results||[])[0];
+        if(p) jobs.push(risco(p.latitude,p.longitude,"Destino: "+p.name));
+      }).catch(function(){}).then(fim);
+    }else fim();
+  }
+  var btnN=$w("wNotify");
+  if(btnN) btnN.addEventListener("click",function(){
+    if(!("Notification" in window)){$w("wWatch").textContent="Este aparelho não aceita aviso fechado; o alerta vermelho fica aqui no aplicativo.";return;}
+    Notification.requestPermission().then(function(p){$w("wWatch").textContent=p==="granted"?"Avisos ligados neste celular.":"Aviso não autorizado; o alerta vermelho fica aqui no aplicativo."; vigiar();});
+  });
+  var qd=document.getElementById("qDestino");
+  if(qd){var tDest; qd.addEventListener("change",vigiar); qd.addEventListener("input",function(){clearTimeout(tDest);tDest=setTimeout(vigiar,1500);});}
+  vigiar(); setInterval(vigiar,15*60*1000);
+
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) atualizarTempo(); });
 })();
 </script>
